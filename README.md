@@ -159,6 +159,8 @@ optional extra is installed:
     Pierce Anda. EC8ABench: scoring harness for Form EC8A result sheets.
     AndaLabX, 2026. https://github.com/andalabx/ec8abench
 
+Co-authored with Anda Usman <anda@andalabx.com>.
+
 ## Licence
 
 Apache-2.0. See `LICENSE`.
