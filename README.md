@@ -78,6 +78,26 @@ path order. If any file name contains the role token (`gold` or `pred`), only
 those files are read, so one directory can hold both roles without mixing.
 Records are concatenated in that order. Duplicate sheet ids are an error.
 
+One gold record per line, one line per sheet:
+
+    {"sheet_id": "S-1", "status": "COMPLETE",
+     "fields": {"total_cast": {"value": 10, "state": "PRESENT"}},
+     "rows": [{"party": "APC", "votes": 10, "state": "PRESENT"}]}
+
+One prediction record per line, in the plan's output-contract shape:
+
+    {"sheet_id": "S-1", "status": "COMPLETE",
+     "fields": {"total_cast": {"value": 10, "confidence": 0.9}},
+     "rows": [{"party": "APC", "votes": 10, "confidence": 0.9}],
+     "checks": {"rows_sum_matches_total_valid": true,
+                "valid_plus_rejected_matches_cast": true,
+                "cast_within_accredited": true}}
+
+Gold `state` is `PRESENT` or `UNREAD`. A gold row with no `state` key is read
+as UNREAD and any predicted value on it counts as a hallucination, so write
+`state` explicitly. Optional gold keys `quality.band`, `quality.form_era`,
+`context.state` and `transformations[].type` add the slices in the report.
+
 Other commands: `ec8abench fixtures` prints the bundled file paths and their
 hashes, `ec8abench version` prints the version.
 
@@ -121,7 +141,7 @@ The full definitions are in `docs/SCORING_SPEC.md`. In short:
 
     python -m unittest discover -s tests
 
-35 tests, standard library only. Ten image-byte checks skip unless the
+45 tests, standard library only. Ten image-byte checks skip unless the
 optional extra is installed:
 
     pip install "ec8abench[test] @ git+https://github.com/andalabx/ec8abench"

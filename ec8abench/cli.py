@@ -89,7 +89,7 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def table(report: Dict, payload: str, fixture_note: str) -> str:
+def table(report: Dict, digest: str, fixture_note: str) -> str:
     """Render the score table. Plain text, fixed width, no dependencies."""
     meta = report["meta"]
     field = report["field_exact_match"]["micro"]
@@ -109,7 +109,7 @@ def table(report: Dict, payload: str, fixture_note: str) -> str:
         ("status accuracy", "%.6f" % comp["status_accuracy"]),
         ("arithmetic F1", "%.6f" % arith["f1"]),
         ("ECE (%d bins, n=%d)" % (cal["bins"], cal["n"]), "%.6f" % cal["ece"]),
-        ("report sha256", sha256_bytes(payload.encode("utf-8"))),
+        ("report sha256", digest),
     ]
     width = max(len(k) for k, _ in pairs)
     out = [fixture_note, ""]
@@ -163,35 +163,34 @@ def _cmd_score(args) -> int:
         return 2
 
     payload = to_json(report)
+    digest = sha256_bytes(payload.encode("utf-8"))
 
-    if not args.quiet:
-        if args.verbose:
-            sys.stderr.write("gold: %d records from %d file(s)\n"
-                             % (len(golds), len(gold_files)))
-            for name in gold_files:
-                sys.stderr.write("  %s\n" % name)
-            sys.stderr.write("pred: %d records from %d file(s)\n"
-                             % (len(preds), len(pred_files)))
-            for name in pred_files:
-                sys.stderr.write("  %s\n" % name)
-        if args.out:
-            sys.stderr.write("wrote %s\n" % args.out)
+    if args.verbose:
+        sys.stderr.write("gold: %d records from %d file(s)\n"
+                         % (len(golds), len(gold_files)))
+        for name in gold_files:
+            sys.stderr.write("  %s\n" % name)
+        sys.stderr.write("pred: %d records from %d file(s)\n"
+                         % (len(preds), len(pred_files)))
+        for name in pred_files:
+            sys.stderr.write("  %s\n" % name)
+
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+        sys.stderr.write("wrote %s\n" % args.out)
 
     if args.json or args.quiet:
         sys.stdout.write(payload)
-        return 0
+    else:
+        note = (_bundle_note(report) if bundled
+                else "EC8ABench run on %s" % gold_path)
+        sys.stdout.write(table(report, digest, note))
 
-    note = _bundle_note(report) if bundled else "EC8ABench run on %s" % gold_path
-    if not args.quiet:
-        sys.stdout.write(table(report, payload, note))
-
-    if bundled and not args.out:
-        digest = sha256_bytes(payload.encode("utf-8"))
-        if digest != RECORDED_SHA256:
-            sys.stderr.write(
-                "ec8abench: bundle drift, sha256 %s != recorded %s\n"
-                % (digest, RECORDED_SHA256))
-            return 1
+    if bundled and digest != RECORDED_SHA256:
+        sys.stderr.write("ec8abench: bundle drift, sha256 %s != recorded %s\n"
+                         % (digest, RECORDED_SHA256))
+        return 1
     return 0
 
 
