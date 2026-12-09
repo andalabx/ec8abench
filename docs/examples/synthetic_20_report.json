@@ -1,0 +1,484 @@
+{
+  "arithmetic": {
+    "f1": 0.8,
+    "false_alarm_rate": 0.0,
+    "false_alarm_sheets": [],
+    "fn": 1,
+    "fp": 0,
+    "missed_sheets": [
+      "SYN-019"
+    ],
+    "precision": 1.0,
+    "recall": 0.666667,
+    "rule": "fail if status == ARITHMETIC_FAIL or any check is explicitly false; null checks are unknown, not failure",
+    "silent_repair_sheets": 1,
+    "tn": 17,
+    "tp": 2
+  },
+  "calibration": {
+    "accuracy": 0.89697,
+    "bins": 10,
+    "brier": 0.089496,
+    "brier_reference_uninformative": 0.092415,
+    "definition": "one item per gold-present field and row that carries a confidence",
+    "ece": 0.039879,
+    "mean_confidence": 0.857091,
+    "n": 165,
+    "overconfidence": -0.039879,
+    "reliability": [
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.1,
+        "lo": 0.0,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.2,
+        "lo": 0.1,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.3,
+        "lo": 0.2,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.4,
+        "lo": 0.3,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.5,
+        "lo": 0.4,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": null,
+        "gap": null,
+        "hi": 0.6,
+        "lo": 0.5,
+        "mean_confidence": null,
+        "n": 0
+      },
+      {
+        "accuracy": 0.666667,
+        "gap": 0.066667,
+        "hi": 0.7,
+        "lo": 0.6,
+        "mean_confidence": 0.6,
+        "n": 18
+      },
+      {
+        "accuracy": 1.0,
+        "gap": 0.3,
+        "hi": 0.8,
+        "lo": 0.7,
+        "mean_confidence": 0.7,
+        "n": 7
+      },
+      {
+        "accuracy": 0.888889,
+        "gap": 0.076389,
+        "hi": 0.9,
+        "lo": 0.8,
+        "mean_confidence": 0.8125,
+        "n": 36
+      },
+      {
+        "accuracy": 0.932692,
+        "gap": 0.005096,
+        "hi": 1.0,
+        "lo": 0.9,
+        "mean_confidence": 0.927596,
+        "n": 104
+      }
+    ],
+    "selective": [
+      {
+        "accuracy": 0.89697,
+        "coverage": 1.0,
+        "n": 165,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": 0.92517,
+        "coverage": 0.890909,
+        "n": 147,
+        "threshold": 0.7
+      },
+      {
+        "accuracy": 0.921429,
+        "coverage": 0.848485,
+        "n": 140,
+        "threshold": 0.8
+      },
+      {
+        "accuracy": 0.932692,
+        "coverage": 0.630303,
+        "n": 104,
+        "threshold": 0.9
+      },
+      {
+        "accuracy": 1.0,
+        "coverage": 0.260606,
+        "n": 43,
+        "threshold": 0.95
+      },
+      {
+        "accuracy": 1.0,
+        "coverage": 0.109091,
+        "n": 18,
+        "threshold": 0.99
+      }
+    ]
+  },
+  "completeness": {
+    "gold_label_inconsistencies": 0,
+    "n_sheets": 20,
+    "output_completeness": {
+      "definition": "all gold-present fields and rows correct, all gold-unread items marked unread",
+      "rate": 0.25,
+      "sheets": 5
+    },
+    "status_accuracy": 0.85,
+    "status_accuracy_ci95": [
+      0.639577,
+      0.947632
+    ],
+    "status_confusion": {
+      "ARITHMETIC_FAIL": {
+        "ARITHMETIC_FAIL": 2,
+        "COMPLETE": 1,
+        "INCOMPLETE": 0,
+        "MISSING": 0
+      },
+      "COMPLETE": {
+        "ARITHMETIC_FAIL": 0,
+        "COMPLETE": 13,
+        "INCOMPLETE": 1,
+        "MISSING": 0
+      },
+      "INCOMPLETE": {
+        "ARITHMETIC_FAIL": 0,
+        "COMPLETE": 1,
+        "INCOMPLETE": 2,
+        "MISSING": 0
+      }
+    }
+  },
+  "field_exact_match": {
+    "all_fields_exact": {
+      "n_sheets": 20,
+      "rate": 0.4,
+      "sheets": 8
+    },
+    "micro": {
+      "correct": 61,
+      "exact_match": 0.792208,
+      "exact_match_ci95": [
+        0.688794,
+        0.86785
+      ],
+      "n": 77
+    },
+    "per_field": {
+      "accredited_voters": {
+        "abstention_recall": null,
+        "correct": 16,
+        "exact_match": 0.8,
+        "exact_match_ci95": [
+          0.583978,
+          0.919344
+        ],
+        "false_unread": 1,
+        "false_unread_rate": 0.05,
+        "hallucinated_on_unread": 0,
+        "missing_from_output": 0,
+        "n_gold_present": 20,
+        "n_gold_unread": 0
+      },
+      "rejected": {
+        "abstention_recall": null,
+        "correct": 15,
+        "exact_match": 0.75,
+        "exact_match_ci95": [
+          0.531295,
+          0.88814
+        ],
+        "false_unread": 1,
+        "false_unread_rate": 0.05,
+        "hallucinated_on_unread": 0,
+        "missing_from_output": 0,
+        "n_gold_present": 20,
+        "n_gold_unread": 0
+      },
+      "total_cast": {
+        "abstention_recall": 0.666667,
+        "correct": 14,
+        "exact_match": 0.823529,
+        "exact_match_ci95": [
+          0.589701,
+          0.93809
+        ],
+        "false_unread": 1,
+        "false_unread_rate": 0.058824,
+        "hallucinated_on_unread": 1,
+        "missing_from_output": 0,
+        "n_gold_present": 17,
+        "n_gold_unread": 3
+      },
+      "total_valid": {
+        "abstention_recall": null,
+        "correct": 16,
+        "exact_match": 0.8,
+        "exact_match_ci95": [
+          0.583978,
+          0.919344
+        ],
+        "false_unread": 1,
+        "false_unread_rate": 0.05,
+        "hallucinated_on_unread": 0,
+        "missing_from_output": 0,
+        "n_gold_present": 20,
+        "n_gold_unread": 0
+      }
+    }
+  },
+  "meta": {
+    "metric_version": "1.0.0",
+    "missing_prediction_sheets": [],
+    "n_gold_sheets": 20,
+    "n_prediction_sheets": 20,
+    "n_scored_sheets": 20
+  },
+  "rows": {
+    "duplicate_prediction_rows": 0,
+    "f1": 0.915789,
+    "fn": 10,
+    "fp": 6,
+    "hallucinated_on_unread_rows": 1,
+    "macro_f1_over_parties": 0.91644,
+    "per_party": {
+      "ADC": {
+        "f1": 0.941176,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.941176,
+        "recall": 0.941176,
+        "tp": 16
+      },
+      "APC": {
+        "f1": 0.923077,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.947368,
+        "recall": 0.9,
+        "tp": 18
+      },
+      "LP": {
+        "f1": 0.871795,
+        "fn": 3,
+        "fp": 2,
+        "precision": 0.894737,
+        "recall": 0.85,
+        "tp": 17
+      },
+      "NNPP": {
+        "f1": 0.923077,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.947368,
+        "recall": 0.9,
+        "tp": 18
+      },
+      "PDP": {
+        "f1": 0.923077,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.947368,
+        "recall": 0.9,
+        "tp": 18
+      }
+    },
+    "precision": 0.935484,
+    "recall": 0.896907,
+    "tp": 87
+  },
+  "slices": {
+    "form_era": {
+      "E1_2022_governorship": {
+        "arithmetic_f1": 0.0,
+        "ece": 0.062308,
+        "field_exact_match": 0.777778,
+        "n_sheets": 7,
+        "output_completeness": 0.285714,
+        "row_f1": 0.875,
+        "status_accuracy": 0.571429
+      },
+      "E2_2023_general": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.03541,
+        "field_exact_match": 0.777778,
+        "n_sheets": 7,
+        "output_completeness": 0.142857,
+        "row_f1": 0.941176,
+        "status_accuracy": 1.0
+      },
+      "E3_mock_training": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.038462,
+        "field_exact_match": 0.826087,
+        "n_sheets": 6,
+        "output_completeness": 0.333333,
+        "row_f1": 0.931034,
+        "status_accuracy": 1.0
+      }
+    },
+    "quality_band": {
+      "blurry": {
+        "arithmetic_f1": null,
+        "ece": 0.079706,
+        "field_exact_match": 0.8,
+        "n_sheets": 4,
+        "output_completeness": 0.25,
+        "row_f1": 0.923077,
+        "status_accuracy": 0.75
+      },
+      "cropped": {
+        "arithmetic_f1": 0.0,
+        "ece": 0.044118,
+        "field_exact_match": 0.933333,
+        "n_sheets": 4,
+        "output_completeness": 0.5,
+        "row_f1": 0.947368,
+        "status_accuracy": 0.75
+      },
+      "low_light": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.046296,
+        "field_exact_match": 0.625,
+        "n_sheets": 4,
+        "output_completeness": 0.0,
+        "row_f1": 0.8,
+        "status_accuracy": 0.75
+      },
+      "rotated": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.023611,
+        "field_exact_match": 0.75,
+        "n_sheets": 4,
+        "output_completeness": 0.25,
+        "row_f1": 0.95,
+        "status_accuracy": 1.0
+      },
+      "sharp": {
+        "arithmetic_f1": null,
+        "ece": 0.032647,
+        "field_exact_match": 0.866667,
+        "n_sheets": 4,
+        "output_completeness": 0.25,
+        "row_f1": 0.947368,
+        "status_accuracy": 1.0
+      }
+    },
+    "state": {
+      "Bauchi": {
+        "arithmetic_f1": 0.0,
+        "ece": 0.035185,
+        "field_exact_match": 0.75,
+        "n_sheets": 3,
+        "output_completeness": 0.333333,
+        "row_f1": 0.933333,
+        "status_accuracy": 0.666667
+      },
+      "Benue": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.038889,
+        "field_exact_match": 0.666667,
+        "n_sheets": 3,
+        "output_completeness": 0.0,
+        "row_f1": 0.933333,
+        "status_accuracy": 1.0
+      },
+      "Enugu": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.042593,
+        "field_exact_match": 0.916667,
+        "n_sheets": 3,
+        "output_completeness": 0.333333,
+        "row_f1": 0.933333,
+        "status_accuracy": 1.0
+      },
+      "FCT": {
+        "arithmetic_f1": null,
+        "ece": 0.011111,
+        "field_exact_match": 0.375,
+        "n_sheets": 2,
+        "output_completeness": 0.0,
+        "row_f1": 0.666667,
+        "status_accuracy": 0.5
+      },
+      "Kano": {
+        "arithmetic_f1": null,
+        "ece": 0.0404,
+        "field_exact_match": 0.909091,
+        "n_sheets": 3,
+        "output_completeness": 0.333333,
+        "row_f1": 0.928571,
+        "status_accuracy": 1.0
+      },
+      "Lagos": {
+        "arithmetic_f1": null,
+        "ece": 0.0136,
+        "field_exact_match": 0.909091,
+        "n_sheets": 3,
+        "output_completeness": 0.666667,
+        "row_f1": 1.0,
+        "status_accuracy": 1.0
+      },
+      "Rivers": {
+        "arithmetic_f1": null,
+        "ece": 0.12,
+        "field_exact_match": 0.909091,
+        "n_sheets": 3,
+        "output_completeness": 0.0,
+        "row_f1": 0.896552,
+        "status_accuracy": 0.666667
+      }
+    },
+    "transform": {
+      "none": {
+        "arithmetic_f1": 1.0,
+        "ece": 0.039295,
+        "field_exact_match": 0.780822,
+        "n_sheets": 19,
+        "output_completeness": 0.210526,
+        "row_f1": 0.911111,
+        "status_accuracy": 0.894737
+      },
+      "recompress": {
+        "arithmetic_f1": 0.0,
+        "ece": 0.05,
+        "field_exact_match": 1.0,
+        "n_sheets": 1,
+        "output_completeness": 1.0,
+        "row_f1": 1.0,
+        "status_accuracy": 0.0
+      }
+    }
+  }
+}

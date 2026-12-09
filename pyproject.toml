@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ec8abench"
+version = "1.0.0"
+description = "EC8ABench: scoring harness for Form EC8A polling-unit result sheets (field exact match, row F1, completeness, arithmetic, calibration)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Pierce Anda", email = "pierce@andalabx.com" },
+]
+maintainers = [
+  { name = "AndaLabX", email = "hello@andalabx.com" },
+]
+keywords = ["ocr", "benchmark", "evaluation", "nigeria", "elections", "ec8a"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Only the image-byte checks (C1p) and the JSON Schema checks need these.
+# Scoring, the bundled fixtures and `ec8abench verify` are standard library only.
+image = ["pillow>=9"]
+test = ["pillow>=9", "jsonschema>=4"]
+
+[project.urls]
+Homepage = "https://github.com/andalabx/ec8abench"
+Issues = "https://github.com/andalabx/ec8abench/issues"
+
+[project.scripts]
+ec8abench = "ec8abench.cli:main"
+
+[tool.setuptools]
+packages = ["ec8abench"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+ec8abench = ["data/*.jsonl", "data/*.json"]

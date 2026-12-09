@@ -1,0 +1,73 @@
+{
+  "fixture_set": "naijaocr-bench/synthetic-20",
+  "fixture_version": "1.0.0",
+  "ticket": "T319",
+  "created_utc": "2026-12-08T15:46:19Z",
+  "immutable": true,
+  "note": "Frozen copy of the T308 synthetic result. Synthetic sheets only; real sheets remain blocked by docs/IREV_TERMS_CHECK.md. Do not edit the .jsonl files or report.recorded.json to make a check pass - regenerate through tests/make_fixtures.py in T308 and freeze a new fixture version instead.",
+  "frozen_from": {
+    "ticket": "T308",
+    "source_dir": "tests/fixtures",
+    "generator": "tests/make_fixtures.py",
+    "generator_note": "Deterministic, stdlib only, no seed or network; every headline metric is derivable by hand from the table in the generator docstring.",
+    "recorded_report_source": "report.json (repo root at freeze time)"
+  },
+  "files": [
+    {
+      "path": "synthetic_20.gold.jsonl",
+      "role": "gold",
+      "format": "jsonl",
+      "records": 20,
+      "bytes": 16571,
+      "sha256": "7fbf8259c505c279e1d7f44ef759434b7681cdb170d656405c2070128d0ed7bf"
+    },
+    {
+      "path": "synthetic_20.pred.jsonl",
+      "role": "predictions",
+      "format": "jsonl",
+      "records": 20,
+      "bytes": 12386,
+      "sha256": "39a72f48b3f147d67825a7bfefcfb40d4ce36d2612404a8c0502f15197250117"
+    },
+    {
+      "path": "report.recorded.json",
+      "role": "recorded report from T308, comparison target",
+      "format": "json",
+      "bytes": 11079,
+      "sha256": "f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6"
+    }
+  ],
+  "recompute": {
+    "command": "make fixtures",
+    "script": "fixtures/verify.py",
+    "writes": "report.json",
+    "comparison": "byte-identical to report.recorded.json, plus exact equality of the three headline numbers",
+    "python": "standard library only"
+  },
+  "headline": {
+    "rows": {
+      "metric": "row_f1",
+      "tp": 87,
+      "fp": 6,
+      "fn": 10,
+      "value": 0.915789
+    },
+    "field_exact_match": {
+      "metric": "field micro exact match",
+      "correct": 61,
+      "n": 77,
+      "value": 0.792208
+    },
+    "calibration": {
+      "metric": "ece",
+      "n": 165,
+      "value": 0.039879,
+      "value_at_recorded_precision": 0.0399
+    }
+  },
+  "secondary": {
+    "status_accuracy": 0.85,
+    "arithmetic_f1": 0.8,
+    "brier": 0.089496
+  }
+}

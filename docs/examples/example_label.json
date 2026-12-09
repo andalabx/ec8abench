@@ -1,0 +1,118 @@
+{
+  "label_version": "1.0.0",
+  "sheet_id": "LG-13-04-006",
+  "created_at": "2026-12-08T15:30:00Z",
+  "image": {
+    "sha256": "9f2c1d7be4a05c6f8d3e1a2b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f",
+    "phash": "c3a5f0e1b2d49876",
+    "width": 3024,
+    "height": 4032,
+    "bytes": 2841931,
+    "mime": "image/jpeg",
+    "source_id": "S1",
+    "source_ref": "IReV/2023-presidential/Lagos/024-13-04-006",
+    "retrieved_at": "2026-12-08T14:02:11Z",
+    "redactions": [
+      {"region": [120, 3120, 640, 180], "reason": "presiding officer name and signature"}
+    ]
+  },
+  "context": {
+    "election": "presidential_2023",
+    "state": "Lagos",
+    "lga": "Eti-Osa",
+    "ward": "Ikoyi I",
+    "pu_code": "024-13-04-006",
+    "form_code": "EC8A",
+    "form_era": "E2_2023_general",
+    "party_count_observed": 18,
+    "revision_marker": "EC8A/2022"
+  },
+  "quality": {
+    "band": "sharp",
+    "rotation_deg": 0.4,
+    "laplacian_variance": 412.7,
+    "mean_luminance": 168.2,
+    "clipped_fraction": 0.004,
+    "crop_fraction": 0.0,
+    "occlusions": []
+  },
+  "fields": {
+    "accredited_voters": {
+      "value": 412,
+      "value_words": "four hundred and twelve",
+      "state": "PRESENT",
+      "bbox": [1180, 740, 260, 84],
+      "ink": "hand",
+      "figure_word_agreement": true,
+      "note": ""
+    },
+    "total_valid": {
+      "value": 398,
+      "value_words": "three hundred and ninety eight",
+      "state": "PRESENT",
+      "bbox": [1180, 1180, 260, 84],
+      "ink": "hand",
+      "figure_word_agreement": true,
+      "note": ""
+    },
+    "rejected": {
+      "value": 6,
+      "value_words": "six",
+      "state": "PRESENT",
+      "bbox": [1180, 1420, 180, 84],
+      "ink": "hand",
+      "figure_word_agreement": true,
+      "note": ""
+    },
+    "total_cast": {
+      "value": 404,
+      "value_words": "four hundred and four",
+      "state": "PRESENT",
+      "bbox": [1180, 1660, 260, 84],
+      "ink": "hand",
+      "figure_word_agreement": true,
+      "note": ""
+    }
+  },
+  "rows": [
+    {"position": 1, "party": "APC", "party_printed": "APC", "votes": 141, "state": "PRESENT", "bbox": [520, 1880, 200, 72], "ink": "hand", "note": ""},
+    {"position": 2, "party": "PDP", "party_printed": "PDP", "votes": 120, "state": "PRESENT", "bbox": [520, 1960, 200, 72], "ink": "hand", "note": ""},
+    {"position": 3, "party": "LP", "party_printed": "LP", "votes": 98, "state": "PRESENT", "bbox": [520, 2040, 200, 72], "ink": "hand", "note": ""},
+    {"position": 4, "party": "NNPP", "party_printed": "NNPP", "votes": 24, "state": "PRESENT", "bbox": [520, 2120, 200, 72], "ink": "hand", "note": ""},
+    {"position": 5, "party": "ADC", "party_printed": "ADC", "votes": 15, "state": "PRESENT", "bbox": [520, 2200, 200, 72], "ink": "hand", "note": ""}
+  ],
+  "checks": {
+    "rows_sum_matches_total_valid": true,
+    "valid_plus_rejected_matches_cast": true,
+    "cast_within_accredited": true
+  },
+  "status": "COMPLETE",
+  "annotations": [
+    {
+      "annotator_id": "ann-01",
+      "pass": 1,
+      "started_at": "2026-12-08T09:00:00Z",
+      "finished_at": "2026-12-08T09:06:00Z",
+      "minutes": 6,
+      "tool_version": "labeltool-0.1.0"
+    },
+    {
+      "annotator_id": "ann-02",
+      "pass": 2,
+      "started_at": "2026-12-08T09:40:00Z",
+      "finished_at": "2026-12-08T09:46:00Z",
+      "minutes": 6,
+      "tool_version": "labeltool-0.1.0"
+    }
+  ],
+  "double_annotated": true,
+  "adjudication": {
+    "required": false,
+    "adjudicator_id": "ann-03",
+    "decided_at": "2026-12-08T10:00:00Z",
+    "final_source": "pass1",
+    "disagreements": []
+  },
+  "transformations": [],
+  "notes": "Example only. Values are fabricated to demonstrate the schema."
+}

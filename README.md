@@ -1,0 +1,144 @@
+# EC8ABench
+
+A scoring harness for Nigerian polling-unit result sheets, Form EC8A.
+
+It turns one JSONL of predicted sheets and one JSONL of gold labels into one
+JSON report: field exact match, row F1, sheet completeness and status,
+arithmetic-consistency detection, calibration (ECE, Brier), with Wilson 95%
+intervals and per-state, per-party, per-quality-band slices. Standard library
+only. No model call, no network, no GPU.
+
+Twenty frozen synthetic fixtures ship inside the package, so the benchmark
+scores itself from a clean install with one command and no arguments.
+
+## Install
+
+    pip install git+https://github.com/andalabx/ec8abench
+
+Python 3.9 or newer. The install builds with setuptools and pulls nothing at
+runtime.
+
+## Score the 20 fixtures
+
+    ec8abench score
+
+Output on a clean machine, Python 3.14.9, from a directory outside the repo:
+
+    EC8ABench synthetic-20, 20 sheets (bundled fixture set v1.0.0)
+
+      sheets scored              20
+      field exact match (micro)  61/77 = 0.792208
+      row F1                     0.915789  (TP 87, FP 6, FN 10)
+      row precision / recall     0.935484 / 0.896907
+      status accuracy            0.850000
+      arithmetic F1              0.800000
+      ECE (10 bins, n=165)       0.039879
+      report sha256              f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+
+      per-party F1  ADC 0.941  APC 0.923  NNPP 0.923  PDP 0.923  LP 0.872
+
+The `report sha256` line is the check that matters. It is the SHA-256 of the
+JSON report the run produced. It must equal
+`f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6`, the hash
+of the report recorded with the fixture set. If it does not, the score is not
+the published score and the command exits 1.
+
+`ec8abench verify` prints the byte-for-byte check and the headline numbers:
+
+    $ ec8abench verify
+    PASS  gold records                     20
+    PASS  prediction records               20
+    PASS  report byte-identical            f5e8f22001e956d9 vs f5e8f22001e956d9
+    PASS  report sha256 == recorded constant f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+    PASS  row F1                           0.915789
+    PASS  field exact match                0.792208
+    PASS  ECE                              0.039879
+    PASS  field micro count                61/77
+    PASS  row counts                       TP 87 FP 6 FN 10
+
+    ACCEPTANCE PASS: 20 fixtures, row F1 0.915789, field micro 61/77, ECE 0.039879
+
+## Score your own run
+
+    ec8abench score --gold labels.jsonl --pred predictions.jsonl --out report.json
+
+| Flag | Meaning |
+|---|---|
+| `-g, --gold` | gold labels: a `.jsonl` file, or a directory |
+| `-p, --pred` | predictions: a `.jsonl` file, or a directory |
+| `--out` | write the JSON report to this path |
+| `--json` | print the JSON report to stdout instead of the table |
+| `--bins` | calibration bins, at least 2 (default 10) |
+| `--no-strict` | do not fail when a prediction has no gold sheet |
+| `-q, --quiet` | print only the JSON report |
+| `-v, --verbose` | list the gold and prediction files read |
+
+A directory argument reads every `*.jsonl` below it, recursively, in sorted
+path order. If any file name contains the role token (`gold` or `pred`), only
+those files are read, so one directory can hold both roles without mixing.
+Records are concatenated in that order. Duplicate sheet ids are an error.
+
+Other commands: `ec8abench fixtures` prints the bundled file paths and their
+hashes, `ec8abench version` prints the version.
+
+## The fixture set
+
+`synthetic-20` is 20 synthetic sheets, frozen 2026-12-08, version 1.0.0. The
+files are `ec8abench/data/synthetic_20.gold.jsonl` and
+`ec8abench/data/synthetic_20.pred.jsonl`, one record per line, 20 lines each.
+They are generated data that imitates the shape of Form EC8A and is correct by
+construction, with a known result counted by hand before the fixtures existed.
+
+This is a test of the scorer, not a measurement of any OCR model. It answers
+one question: does this install compute the published numbers. No real INEC
+sheet is in this package. Real-sheet collection is blocked on a written IReV
+licence, and no image bytes, no annotator identity and no bounding box is read
+by the scorer in any case.
+
+Builds are reproducible because the fixture bytes are versioned and the report
+is serialised with sorted keys and fixed rounding. Two machines running the
+same version produce the same report hash.
+
+## Metrics
+
+The full definitions are in `docs/SCORING_SPEC.md`. In short:
+
+- Field exact match, micro over gold-present fields, with abstention on
+  gold-unread fields scored separately. `"1,000"` and `"1000"` both normalise
+  to 1000. A hallucinated number on a gold-unread field is an error.
+- Row F1 over (party, votes) pairs, with precision and recall, counted across
+  the whole set rather than averaged per sheet.
+- Completeness: status accuracy against COMPLETE, INCOMPLETE,
+  ARITHMETIC_FAIL, and output completeness, which requires every gold-present
+  value correct and every gold-unread item marked unread.
+- Arithmetic: fail if the predicted status is ARITHMETIC_FAIL or if a check is
+  explicitly false. A null check is unknown, not a failure. Silent repair, a
+  failing sheet reported as COMPLETE, is counted and reported separately.
+- Calibration: one item per confident field and row, ECE over equal-width
+  bins, Brier score against the uninformative reference.
+
+## Test
+
+    python -m unittest discover -s tests
+
+35 tests, standard library only. Ten image-byte checks skip unless the
+optional extra is installed:
+
+    pip install "ec8abench[test] @ git+https://github.com/andalabx/ec8abench"
+
+## Layout
+
+    ec8abench/            package: cli, scoring, schema, admissibility
+    ec8abench/data/       the frozen synthetic-20 fixture set
+    schema/               sheet label JSON Schema
+    docs/SCORING_SPEC.md  metric definitions
+    tests/                unit tests
+
+## Citation
+
+    Pierce Anda. EC8ABench: scoring harness for Form EC8A result sheets.
+    AndaLabX, 2026. https://github.com/andalabx/ec8abench
+
+## Licence
+
+Apache-2.0. See `LICENSE`.
