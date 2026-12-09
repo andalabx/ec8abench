@@ -98,8 +98,16 @@ bytes against the bundled recorded file:
 $ sha256sum report.json
 f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6  report.json
 $ ec8abench verify
+PASS  gold records                     20
+PASS  prediction records               20
 PASS  report byte-identical            f5e8f22001e956d9 vs f5e8f22001e956d9
 PASS  report sha256 == recorded constant f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+PASS  row F1                           0.915789
+PASS  field exact match                0.792208
+PASS  ECE                              0.039879
+PASS  field micro count                61/77
+PASS  row counts                       TP 87 FP 6 FN 10
+
 ACCEPTANCE PASS: 20 fixtures, row F1 0.915789, field micro 61/77, ECE 0.039879
 ```
 

@@ -1,0 +1,280 @@
+T543 evidence: docs/SCORES.md score-table check, green run and red run
+========================================================================
+
+Ticket      T543 (research) - wire the score-table check into the package
+Repo        /home/pierce/work/ec8abench
+HEAD        1cd3cc006f978a4d672f3448d7c801f50f42b54e (pre-commit; the T543 commit follows this point)
+Generated   2026-12-09T09:55:38Z
+Host        Linux 6.8.0-147-generic
+Interpreter Python 3.14.9 (system python3, no virtualenv, no network, no model calls)
+
+Published aggregate sha256 under test:
+  f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+
+1. What was wired
+------------------------------------------------------------------------
+docs/SCORES.md had no generator: T539 published the table from ad-hoc
+installs, so nothing stopped the table drifting from the fixtures. Added:
+
+  tools/gen_scores.py          generator + --check mode (stdlib only)
+  docs/SCORES.template.md      prose with {{PLACEHOLDER}} slots, no values
+  Makefile  scores             rewrite docs/SCORES.md
+  Makefile  check-scores       regenerate, compare, exit 1 on drift
+  tests/test_score_table.py    the same check inside the test suite
+
+The check makes four independent assertions:
+  (a) the aggregate report hashes to the published constant;
+  (b) the 20 per-sheet rows sum to the aggregate row counts;
+  (c) `ec8abench verify` accepts the bundled report;
+  (d) the regenerated document is byte-identical to docs/SCORES.md.
+
+Regenerating docs/SCORES.md also replaced the hand-trimmed `ec8abench verify`
+excerpt in section 5 with that command's full output (8 added lines). No
+metric changed: every number is identical to T539's table.
+
+2. GREEN RUN - clean tree
+------------------------------------------------------------------------
+$ make check-scores
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25 (6508 bytes)
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+
+SCORECHECK PASS
+[exit 0]
+
+$ make -s test      # last 6 of 50 test lines
+test_template_carries_no_literal_metric_values (test_score_table.ScoreTableCheckTest.test_template_carries_no_literal_metric_values) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.922s
+
+OK
+[exit 0]
+
+docs/SCORES.md sha256 (green): 32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25
+
+3. RED RUN 1 - one-row mutation of the published table
+------------------------------------------------------------------------
+One cell is edited by hand: SYN-013 field count 0/4 -> 1/4. The aggregate
+hash gate stays green here on purpose; this shows the document gate catches
+the drift the hash cannot see.
+
+$ sed -n '65p' docs/SCORES.md
+| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 0/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
+
+$ sed -i '65s#| 0/4 |#| 1/4 |#' docs/SCORES.md
+$ sed -n '65p' docs/SCORES.md
+| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 1/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
+
+$ make check-scores
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25 (6508 bytes)
+FAIL  docs/SCORES.md does not match the generator
+
+--- docs/SCORES.md (committed)
++++ docs/SCORES.md (regenerated)
+@@ -63,5 +63,5 @@
+ | SYN-011 | Benue | blurry | COMPLETE | COMPLETE | 2/4 | 4 | 1 | 1 | 0.800 | TN | 0.067 (9) |
+ | SYN-012 | Bauchi | rotated | COMPLETE | COMPLETE | 2/4 | 4 | 1 | 1 | 0.800 | TN | 0.067 (9) |
+-| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 1/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
++| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 0/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
+ | SYN-014 | Lagos | cropped | INCOMPLETE | INCOMPLETE | 3/3 | 4 | 0 | 0 | 1.000 | TN | 0.050 (7) |
+ | SYN-015 | Kano | sharp | INCOMPLETE | INCOMPLETE | 2/3 | 4 | 0 | 0 | 1.000 | TN | 0.043 (7) |
+
+SCORECHECK FAIL
+make: *** [Makefile:20: check-scores] Error 1
+[exit 2]
+
+GNU make returns 2 for any failed recipe; the check's own exit status:
+$ python3 tools/gen_scores.py --check      # output identical to above
+[exit 1]
+
+Restore the saved table bytes and re-run:
+
+$ make check-scores
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25 (6508 bytes)
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+
+SCORECHECK PASS
+[exit 0]
+
+docs/SCORES.md sha256 after restore: 32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25
+matches pre-mutation bytes:          yes
+
+4. RED RUN 2 - one-row mutation of a fixture (data drift)
+------------------------------------------------------------------------
+Same idea one layer down: a single prediction vote moves by one. This
+changes the aggregate report bytes, so the hash gate fires too.
+
+$ sed -n '1p' ec8abench/data/synthetic_20.pred.jsonl
+{"fields": {"accredited_voters": {"confidence": 0.99, "state": "PRESENT", "value": 1000}, "rejected": {"confidence": 0.99, "state": "PRESENT", "value": 10}, "total_cast": {"confidence": 0.99, "state": "PRESENT", "value": 510}, "total_valid": {"confidence": 0.99, "state": "PRESENT", "value": 500}}, "rows": [{"confidence": 0.99, "party": "APC", "votes": 200}, {"confidence": 0.99, "party": "PDP", "votes": 150}, {"confidence": 0.99, "party": "LP", "votes": 100}, {"confidence": 0.99, "party": "NNPP", "votes": 30}, {"confidence": 0.99, "party": "ADC", "votes": 20}], "sheet_id": "SYN-000", "status": "COMPLETE"}
+
+$ sed -i '1s#"votes": 200#"votes": 201#' ec8abench/data/synthetic_20.pred.jsonl
+$ sed -n '1p' ec8abench/data/synthetic_20.pred.jsonl
+{"fields": {"accredited_voters": {"confidence": 0.99, "state": "PRESENT", "value": 1000}, "rejected": {"confidence": 0.99, "state": "PRESENT", "value": 10}, "total_cast": {"confidence": 0.99, "state": "PRESENT", "value": 510}, "total_valid": {"confidence": 0.99, "state": "PRESENT", "value": 500}}, "rows": [{"confidence": 0.99, "party": "APC", "votes": 201}, {"confidence": 0.99, "party": "PDP", "votes": 150}, {"confidence": 0.99, "party": "LP", "votes": 100}, {"confidence": 0.99, "party": "NNPP", "votes": 30}, {"confidence": 0.99, "party": "ADC", "votes": 20}], "sheet_id": "SYN-000", "status": "COMPLETE"}
+
+$ git diff --numstat -- ec8abench/data/synthetic_20.pred.jsonl
+1	1	ec8abench/data/synthetic_20.pred.jsonl
+
+$ make check-scores
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       d18172d18a431332db4e4acdf19b1b0959b51fc6577a26bb16f75007d74ae2d5
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 86/7/11, cal n 165
+  document        a0b5a36b3307a078496b8ade6cfae246c8d96d019805b6126bf39bbc53e7fdd9 (6508 bytes)
+FAIL  aggregate sha256 d18172d18a431332db4e4acdf19b1b0959b51fc6577a26bb16f75007d74ae2d5 != published f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+FAIL  ec8abench verify reported failures
+FAIL  docs/SCORES.md does not match the generator
+
+--- docs/SCORES.md (committed)
++++ docs/SCORES.md (regenerated)
+@@ -30,16 +30,16 @@
+ | Field exact match (micro) | 61/77 = 0.792208 |
+ | All four fields correct (sheet-level) | 8/20 = 0.400000 |
+-| Row F1 | 0.915789 (TP 87, FP 6, FN 10) |
+-| Row precision / recall | 0.935484 / 0.896907 |
+-| Output completeness | 5/20 = 0.250000 |
++| Row F1 | 0.905263 (TP 86, FP 7, FN 11) |
++| Row precision / recall | 0.924731 / 0.886598 |
++| Output completeness | 4/20 = 0.200000 |
+ | Status accuracy | 0.850000 (95% CI 0.639577 to 0.947632) |
+ | Arithmetic F1 | 0.800000 (TP 2, FP 0, FN 1, TN 17) |
+ | Arithmetic precision / recall | 1.000000 / 0.666667 |
+ | Silent-repair sheets | 1 |
+-| ECE (10 bins, n=165) | 0.039879 |
+-| Brier | 0.089496 (uninformative reference 0.092415) |
+-| Report sha256 | `f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6` |
++| ECE (10 bins, n=165) | 0.039515 |
++| Brier | 0.095435 (uninformative reference 0.097190) |
++| Report sha256 | `d18172d18a431332db4e4acdf19b1b0959b51fc6577a26bb16f75007d74ae2d5` |
+ 
+-Per-party row F1: ADC 0.941, APC 0.923, NNPP 0.923, PDP 0.923, LP 0.872.
++Per-party row F1: ADC 0.941, NNPP 0.923, PDP 0.923, APC 0.872, LP 0.872.
+ 
+ ## 3. Per sheet
+@@ -50,5 +50,5 @@
+ | Sheet | State | Band | Gold status | Pred status | Fields | Row TP | Row FP | Row FN | Row F1 | Arith | ECE (n) |
+ |---|---|---|---|---|---|---|---|---|---|---|---|
+-| SYN-000 | Lagos | sharp | COMPLETE | COMPLETE | 4/4 | 5 | 0 | 0 | 1.000 | TN | 0.010 (9) |
++| SYN-000 | Lagos | sharp | COMPLETE | COMPLETE | 4/4 | 4 | 1 | 1 | 0.800 | TN | 0.101 (9) |
+ | SYN-001 | Kano | blurry | COMPLETE | COMPLETE | 4/4 | 5 | 0 | 0 | 1.000 | TN | 0.010 (9) |
+ | SYN-002 | Rivers | rotated | COMPLETE | COMPLETE | 3/4 | 5 | 0 | 0 | 1.000 | TN | 0.011 (9) |
+@@ -70,5 +70,5 @@
+ | SYN-018 | Benue | low_light | ARITHMETIC_FAIL | ARITHMETIC_FAIL | 3/4 | 5 | 0 | 0 | 1.000 | TP | 0.039 (9) |
+ | SYN-019 | Bauchi | cropped | ARITHMETIC_FAIL | COMPLETE | 4/4 | 5 | 0 | 0 | 1.000 | FN | 0.050 (9) |
+-| **Total** | | | | | **61/77** | **87** | **6** | **10** | **0.915789** | | **0.039879 (165)** |
++| **Total** | | | | | **61/77** | **86** | **7** | **11** | **0.905263** | | **0.039515 (165)** |
+ 
+ Arith is the arithmetic-detection outcome for that sheet: TP, FP, FN or TN.
+@@ -82,7 +82,7 @@
+ |---|---|---|
+ | Field items correct / total | 61/77 | 61/77 |
+-| Row TP / FP / FN | 87 / 6 / 10 | 87 / 6 / 10 |
++| Row TP / FP / FN | 86 / 7 / 11 | 86 / 7 / 11 |
+ | All four fields correct (sheets) | 8 | 8 |
+-| Output-complete sheets | 5 | 5 |
++| Output-complete sheets | 4 | 4 |
+ | Status accuracy | 17/20 = 0.850000 | 0.850000 |
+ | Calibration items | 165 | 165 |
+@@ -97,20 +97,20 @@
+ ```
+ $ sha256sum report.json
+-f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6  report.json
++d18172d18a431332db4e4acdf19b1b0959b51fc6577a26bb16f75007d74ae2d5  report.json
+ $ ec8abench verify
+ PASS  gold records                     20
+ PASS  prediction records               20
+-PASS  report byte-identical            f5e8f22001e956d9 vs f5e8f22001e956d9
+-PASS  report sha256 == recorded constant f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+-PASS  row F1                           0.915789
++FAIL  report byte-identical            d18172d18a431332 vs f5e8f22001e956d9
++FAIL  report sha256 == recorded constant f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
++FAIL  row F1                           0.905263
+ PASS  field exact match                0.792208
+-PASS  ECE                              0.039879
++FAIL  ECE                              0.039515
+ PASS  field micro count                61/77
+-PASS  row counts                       TP 87 FP 6 FN 10
++FAIL  row counts                       TP 87 FP 6 FN 10
+ 
+-ACCEPTANCE PASS: 20 fixtures, row F1 0.915789, field micro 61/77, ECE 0.039879
++ACCEPTANCE FAIL: 20 fixtures, row F1 0.915789, field micro 61/77, ECE 0.039879
+ ```
+ 
+-Expected: `f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6`. Observed on this install: `f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6`. Equal.
++Expected: `f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6`. Observed on this install: `d18172d18a431332db4e4acdf19b1b0959b51fc6577a26bb16f75007d74ae2d5`. Equal.
+ 
+ ## 6. Limits
+
+SCORECHECK FAIL
+make: *** [Makefile:20: check-scores] Error 1
+[exit 2]
+
+$ python3 tools/gen_scores.py --check      # output identical to above
+[exit 1]
+
+Restore the fixture bytes (mode 444 restored) and re-run:
+
+$ make check-scores
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        32c7f2ebdb15e75190b7a5d36b9116ba07e5441fab5d6c4363f2b55a9cdb1c25 (6508 bytes)
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+
+SCORECHECK PASS
+[exit 0]
+
+fixture sha256 after restore: 39a72f48b3f147d67825a7bfefcfb40d4ce36d2612404a8c0502f15197250117
+git diff clean:              yes
+
+5. Summary
+------------------------------------------------------------------------
+run     mutation                             make  check  gate
+green   none (clean tree)                      0     0    all four gates pass
+red 1   docs/SCORES.md SYN-013 row 0/4->1/4    2     1    document byte gate
+red 2   pred row votes 200->201                2     1    hash + verify + document
+
+Restore runs returned exit 0 and exit 0; the tree is back at the green
+state before section 6.
+
+6. Files touched (uncommitted when this transcript was written)
+------------------------------------------------------------------------
+ M Makefile
+ M docs/SCORES.md
+?? docs/SCORES.template.md
+?? docs/evidence/
+?? tests/test_score_table.py
+?? tools/
+
+Evidence written to docs/evidence/t541_scorecheck.txt
