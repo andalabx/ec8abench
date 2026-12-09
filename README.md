@@ -9,7 +9,9 @@ intervals and per-state, per-party, per-quality-band slices. Standard library
 only. No model call, no network, no GPU.
 
 Twenty frozen synthetic fixtures ship inside the package, so the benchmark
-scores itself from a clean install with one command and no arguments.
+scores itself from a clean install with one command and no arguments. The
+published per-sheet and aggregate table is `docs/SCORES.md`; the clean-install
+transcript behind it is `docs/SCORES_INSTALL_LOG.txt`.
 
 ## Install
 

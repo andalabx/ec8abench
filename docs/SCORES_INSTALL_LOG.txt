@@ -1,0 +1,134 @@
+EC8ABench clean-install log
+Ticket T539, 2026-12-09. Operator: Pierce Anda.
+
+Purpose: install main from the public repository into an empty virtualenv,
+score the 20 bundled fixtures, and show that the aggregate report hashes to
+f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6.
+
+Host: Linux vmi3125414, Ubuntu kernel 6.8.0-147-generic, Python 3.14.9.
+Source: https://github.com/andalabx/ec8abench, resolved to commit
+77ab3efaac4f6111958ff81f190b8fcef3eaa7f4.
+
+Transcripts below are copied from the shell. Only a duplicated progress line
+in the second run has been removed; every command and result shown is verbatim.
+Paths under /home/pierce/.hermes/cache/scratch/t539 are throwaway virtualenvs
+and working directories, not repository content.
+
+-------------------------------------------------------------------------------
+
+$ date -u
+Wed Dec  9 09:21:15 UTC 2026
+$ python3 --version
+Python 3.14.9
+$ uname -a
+Linux vmi3125414 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+$ python3 -m venv clean1
+$ ./clean1/bin/pip install --no-cache-dir git+https://github.com/andalabx/ec8abench
+Collecting git+https://github.com/andalabx/ec8abench
+  Cloning https://github.com/andalabx/ec8abench to /home/pierce/.hermes/cache/scratch/pip-req-build-wxvi0ic_
+  Running command git clone --filter=blob:none --quiet https://github.com/andalabx/ec8abench /home/pierce/.hermes/cache/scratch/pip-req-build-wxvi0ic_
+  Resolved https://github.com/andalabx/ec8abench to commit 77ab3efaac4f6111958ff81f190b8fcef3eaa7f4
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: ec8abench
+  Building wheel for ec8abench (pyproject.toml): started
+  Building wheel for ec8abench (pyproject.toml): finished with status 'done'
+  Created wheel for ec8abench: filename=ec8abench-1.0.0-py3-none-any.whl size=37746 sha256=a24d597312a18e7abe2108a8b46bfa55a4b591e70ef63e3de9fee37579986ea7
+  Stored in directory: /home/pierce/.hermes/cache/scratch/pip-ephem-wheel-cache-cnvfs844/wheels/ab/57/93/be295a5140220bade02ed56a3adb2072fa97a4f54354d4cd26
+Successfully built ec8abench
+Installing collected packages: ec8abench
+Successfully installed ec8abench-1.0.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/pierce/.hermes/cache/scratch/t539/clean1/bin/python3.14 -m pip install --upgrade pip
+exit=0
+
+=== installed metadata ===
+$ cat clean1/lib/python3.14/site-packages/ec8abench-1.0.0.dist-info/direct_url.json
+{"url": "https://github.com/andalabx/ec8abench", "vcs_info": {"commit_id": "77ab3efaac4f6111958ff81f190b8fcef3eaa7f4", "vcs": "git"}}
+$ clean1/bin/pip freeze
+ec8abench @ git+https://github.com/andalabx/ec8abench@77ab3efaac4f6111958ff81f190b8fcef3eaa7f4
+
+=== run outside the repository, empty cwd ===
+$ pwd
+/home/pierce/.hermes/cache/scratch/t539/elsewhere
+$ ec8abench version
+ec8abench 1.0.0
+$ ec8abench score
+EC8ABench synthetic-20, 20 sheets (bundled fixture set v1.0.0)
+
+  sheets scored              20
+  field exact match (micro)  61/77 = 0.792208
+  row F1                     0.915789  (TP 87, FP 6, FN 10)
+  row precision / recall     0.935484 / 0.896907
+  status accuracy            0.850000
+  arithmetic F1              0.800000
+  ECE (10 bins, n=165)       0.039879
+  report sha256              f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+
+  per-party F1  ADC 0.941  APC 0.923  NNPP 0.923  PDP 0.923  LP 0.872
+exit=0
+
+$ ec8abench score --out report.json -q > /dev/null
+wrote report.json
+exit=0
+$ sha256sum report.json
+f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6  report.json
+
+$ ec8abench verify
+PASS  gold records                     20
+PASS  prediction records               20
+PASS  report byte-identical            f5e8f22001e956d9 vs f5e8f22001e956d9
+PASS  report sha256 == recorded constant f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+PASS  row F1                           0.915789
+PASS  field exact match                0.792208
+PASS  ECE                              0.039879
+PASS  field micro count                61/77
+PASS  row counts                       TP 87 FP 6 FN 10
+
+ACCEPTANCE PASS: 20 fixtures, row F1 0.915789, field micro 61/77, ECE 0.039879
+exit=0
+
+$ ec8abench fixtures
+gold   /home/pierce/.hermes/cache/scratch/t539/clean1/lib/python3.14/site-packages/ec8abench/data/synthetic_20.gold.jsonl
+pred   /home/pierce/.hermes/cache/scratch/t539/clean1/lib/python3.14/site-packages/ec8abench/data/synthetic_20.pred.jsonl
+report /home/pierce/.hermes/cache/scratch/t539/clean1/lib/python3.14/site-packages/ec8abench/data/report.recorded.json
+7fbf8259c505c279e1d7f44ef759434b7681cdb170d656405c2070128d0ed7bf  synthetic_20.gold.jsonl
+39a72f48b3f147d67825a7bfefcfb40d4ce36d2612404a8c0502f15197250117  synthetic_20.pred.jsonl
+f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6  report.recorded.json
+
+=== second fresh install, verbatim ===
+$ python3 -m venv clean3
+$ ./clean3/bin/pip install --no-cache-dir git+https://github.com/andalabx/ec8abench
+Collecting git+https://github.com/andalabx/ec8abench
+  Cloning https://github.com/andalabx/ec8abench to /home/pierce/.hermes/cache/scratch/pip-req-build-5owvjvyd
+  Running command git clone --filter=blob:none --quiet https://github.com/andalabx/ec8abench /home/pierce/.hermes/cache/scratch/pip-req-build-5owvjvyd
+  Resolved https://github.com/andalabx/ec8abench to commit 77ab3efaac4f6111958ff81f190b8fcef3eaa7f4
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: ec8abench
+  Building wheel for ec8abench (pyproject.toml): started
+  Building wheel for ec8abench (pyproject.toml): finished with status 'done'
+  Created wheel for ec8abench: filename=ec8abench-1.0.0-py3-none-any.whl size=37746 sha256=b3e5fbeea9109a35b37140d4f13a0d220a63f43238d0eca7615e8efb1880e844
+  Stored in directory: /home/pierce/.hermes/cache/scratch/pip-ephem-wheel-cache-7mh60p36/wheels/ab/57/93/be295a5140220bade02ed56a3adb2072fa97a4f54354d4cd26
+Successfully built ec8abench
+Installing collected packages: ec8abench
+Successfully installed ec8abench-1.0.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/pierce/.hermes/cache/scratch/t539/clean3/bin/python3.14 -m pip install --upgrade pip
+exit=0
+$ cd elsewhere2 && ../clean3/bin/ec8abench score --out report3.json -q > /dev/null
+wrote report3.json
+$ sha256sum report3.json
+f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6  /home/pierce/.hermes/cache/scratch/t539/elsewhere2/report3.json
+$ cmp elsewhere/report.json elsewhere2/report3.json
+byte-identical
