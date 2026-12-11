@@ -2,11 +2,11 @@
  "annotations": [
   {
    "annotator_id": "pierce",
-   "finished_at": "2026-12-11T21:30:32Z",
-   "minutes": 29.8,
+   "finished_at": "2026-12-11T21:41:13Z",
+   "minutes": 40.5,
    "pass": 1,
    "started_at": "2026-12-11T21:00:42Z",
-   "tool_version": "handlabel-sentinel3/0.3.0"
+   "tool_version": "handlabel-sentinel3/0.4.0"
   }
  ],
  "checks": {
@@ -27,22 +27,22 @@
  "created_at": "2026-12-11T21:16:00Z",
  "fields": {
   "accredited_voters": {
-   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "rejected": {
-   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "total_cast": {
-   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "total_valid": {
-   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   }
@@ -65,7 +65,7 @@
   "width": 3072
  },
  "label_version": "1.0.0",
- "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read.",
+ "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read. T708 extends the row list to positions 5 (ADP) and 6 (APC) from the same JPEG and by the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Two method deltas, both forced by the page rather than chosen: the row rules were refitted for this part of the sheet because the printed grid twists as it descends (the rule slope drifts from -0.0153 at the top of the table to -0.0199 below row 6, i.e. about 0.88 deg to 1.14 deg), and each rule was measured as a line rather than a y value with a 150 grey threshold over 75% of a 100-px window, giving residuals of 0.47-1.09 px across all seven windows; and each box was measured on the unclipped mask instead of inside the band, because both entries of row 6 overrun the printed rule below them and a band-clipped box would have stopped at y2302, 8 px above the 9's foot and 24 px above the 4's. Nine or four has not been read elsewhere on this sheet, so for those two glyphs there is no in-sheet template and the reading rests on stroke topology with the words cell as an independent check. Positions 7-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 6 of 15 party rows read.",
  "quality": {
   "band": "sharp"
  },
@@ -129,6 +129,36 @@
    "position": 4,
    "state": "PRESENT",
    "votes": 2
+  },
+  {
+   "bbox": [
+    1060,
+    2115,
+    114,
+    76
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '01', a zero-padded two-digit entry, bracketed by two dashes: leading dash [910,2156,110,18] and trailing dash [1204,2143,84,20], both outside the box, with 40 px and 30 px of clear paper between dash and box and 0 blue px in either gap. First glyph at x1060-1134, y2115-2185 (75 x 71, 2,386 ink px, density 0.448): a closed oval carrying one counter 52 x 43 at [1068,2136] that holds 1,801 px; the row profile is a single run at the top (11 px, x1094-1104), two runs through the middle (left wall 8-9 px, right wall 14-16 px) and one run at the base (22 px), with no stroke leaving the loop above or below, so the glyph is 0 and not 6, 9 or 8; IoU 0.527 and 0.709 against position 2's two ovals, which score 0.615 with each other. Second glyph at x1158-1173, y2117-2190 (16 x 74, 798 px, density 0.674): one continuous stroke, a single run at every height sampled, 4 px wide at the top, 13 px at mid, 4 px at the foot, drifting right from x1158 to x1172, with no top flag and no base bar, which is a 1: IoU 0.640 and 0.712 against the two bare 1s of position 1 and 0.175 against that row's 7, whose horizontal top bar this glyph does not have. The box is the union of the two strokes and is 76 px tall rather than 74 because the 1 tapers down to y2190; the printed rule between rows 5 and 6 carries its ink at y2191-2194 just left of the stroke, its fitted centre at 2192.1 at x1156, so the foot stops 1 px above the rule's top edge and never merges with it. IN WORDS 'ONE', one line of three letters at x1444-1749, y2102-2182, read from a 3x autocontrast crop and consistent with the component inventory of that band: O 101 x 72 with one counter 84 x 52, N 83 x 81 (two uprights joined by a falling diagonal), E 97 x 59 (three bars on a left stem). Figures and words agree, so the row is PRESENT with 1; a written 1 with a leading 0 is not a blank cell, and the zero padding is recorded here rather than dropped.",
+   "party": "ADP",
+   "party_printed": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1050,
+    2220,
+    172,
+    107
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '94', bracketed by two dashes: leading dash [912,2261,103,19] and trailing dash [1228,2258,81,17], both outside the box; 35 px of clear paper between the leading dash and the box with 0 blue px in it, and 6 px (x1222-1227) between the box and the trailing dash with 0 blue px in it, the entry having been written wide. First glyph at x1050-1119, y2220-2310 (70 x 91, 2,142 px, density 0.336): a loop across the top closing at y2262 with one counter 35 x 15 at [1064,2237], and one stem leaving it on the right at x1100-1108 and running to y2310; the row profile is a single run at the top (x1089-1098), two runs at 25% (left wall x1050-1063, right wall x1098-1116) and a single 6-7 px run from mid-height to the foot, i.e. a closed loop above with the descending stroke on its right, which is a 9; a 6 would carry its stem above the loop on the left. IoU 0.316 and 0.333 against position 2's ovals, which are two ovals of this same hand, so the low score is shape distance and not a different pen. Second glyph at x1134-1221, y2228-2326 (88 x 99, 2,105 px, density 0.242): two uprights above (x1134-1146 and x1176-1185), a crossbar across the full 88 px at y2272-2280, and one upright leaving that bar at x1172-1180 down to y2326, with no enclosed counter anywhere; that is a 4, not a 1 (no second upright, no bar) and not a 7 (no top bar, and this bar sits at half the height). No 4 or 9 has been read earlier on this sheet, so no in-sheet template exists for either and the reading rests on the stroke topology, corroborated by the words cell. The box is the union of the two strokes and is 107 px tall: both glyphs run into the band of the printed rule below the row, whose ink spans y2306-2309 at x1125 (fitted centre 2307.5): the 9's stem reaches y2310, 1 px past the rule's lower edge, and the 4's reaches y2326, 17 px past it, so the box necessarily crosses that rule; nothing was clipped and the nearest ink below the box is the printed row 7 entry, which starts at y2348. IN WORDS 'NINETY FOUR', one line at x1394-2045, read from a 3x autocontrast crop and consistent with the component inventory: six connected groups, N I N at 81, 14 and 66 px, then 131, 103 and 199 px, each wider than any single letter in either words cell (the widest, row 5's O, is 101 px) so each holds more than one letter; the run carries exactly two letter-sized counters, 31 x 36 and 21 x 24, which the O and the R bowl of FOUR supply. Figures and words agree, so the row is PRESENT with 94.",
+   "party": "APC",
+   "party_printed": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 94
   }
  ],
  "sheet_id": "SENT3-17",
