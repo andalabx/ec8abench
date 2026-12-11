@@ -2,11 +2,11 @@
  "annotations": [
   {
    "annotator_id": "pierce",
-   "finished_at": "2026-12-11T21:41:13Z",
-   "minutes": 40.5,
+   "finished_at": "2026-12-11T22:25:17Z",
+   "minutes": 84.6,
    "pass": 1,
    "started_at": "2026-12-11T21:00:42Z",
-   "tool_version": "handlabel-sentinel3/0.4.0"
+   "tool_version": "handlabel-sentinel3/0.5.0"
   }
  ],
  "checks": {
@@ -27,22 +27,22 @@
  "created_at": "2026-12-11T21:16:00Z",
  "fields": {
   "accredited_voters": {
-   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
+   "note": "not transcribed; the party rows were read to position 8 by T709, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "rejected": {
-   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
+   "note": "not transcribed; the party rows were read to position 8 by T709, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "total_cast": {
-   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
+   "note": "not transcribed; the party rows were read to position 8 by T709, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   },
   "total_valid": {
-   "note": "not transcribed; the party rows were read to position 6 by T708, the four summary fields have not been read",
+   "note": "not transcribed; the party rows were read to position 8 by T709, the four summary fields have not been read",
    "state": "UNREAD",
    "value": null
   }
@@ -65,7 +65,7 @@
   "width": 3072
  },
  "label_version": "1.0.0",
- "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read. T708 extends the row list to positions 5 (ADP) and 6 (APC) from the same JPEG and by the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Two method deltas, both forced by the page rather than chosen: the row rules were refitted for this part of the sheet because the printed grid twists as it descends (the rule slope drifts from -0.0153 at the top of the table to -0.0199 below row 6, i.e. about 0.88 deg to 1.14 deg), and each rule was measured as a line rather than a y value with a 150 grey threshold over 75% of a 100-px window, giving residuals of 0.47-1.09 px across all seven windows; and each box was measured on the unclipped mask instead of inside the band, because both entries of row 6 overrun the printed rule below them and a band-clipped box would have stopped at y2302, 8 px above the 9's foot and 24 px above the 4's. Nine or four has not been read elsewhere on this sheet, so for those two glyphs there is no in-sheet template and the reading rests on stroke topology with the words cell as an independent check. Positions 7-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 6 of 15 party rows read.",
+ "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read. T708 extends the row list to positions 5 (ADP) and 6 (APC) from the same JPEG and by the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Two method deltas, both forced by the page rather than chosen: the row rules were refitted for this part of the sheet because the printed grid twists as it descends (the rule slope drifts from -0.0153 at the top of the table to -0.0199 below row 6, i.e. about 0.88 deg to 1.14 deg), and each rule was measured as a line rather than a y value with a 150 grey threshold over 75% of a 100-px window, giving residuals of 0.47-1.09 px across all seven windows; and each box was measured on the unclipped mask instead of inside the band, because both entries of row 6 overrun the printed rule below them and a band-clipped box would have stopped at y2302, 8 px above the 9's foot and 24 px above the 4's. Nine or four has not been read elsewhere on this sheet, so for those two glyphs there is no in-sheet template and the reading rests on stroke topology with the words cell as an independent check. Positions 7-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 6 of 15 party rows read. T709 extends the row list to positions 7 (APGA) and 8 (APM) from the same JPEG and the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Three method deltas, each forced by the page. First, the printed rules were refitted per band for all three rules that bound these rows (6/7, 7/8, 8/9), because the grid's twist increases as it descends: the slopes run -0.01835, -0.01990 and -0.02146 (1.05, 1.14 and 1.23 deg) with residuals of 0.76-0.90 px over 6-7 windows, against T708's single -0.0199 for the same region, and a window whose centre fell more than 12 px off the provisional line was rejected rather than fitted (the x1460-1560 window, polluted by handwriting, returned nine candidates). Second, row 7's trailing dash is fused to the second figure, so the box boundary there was taken from column structure -- a 6-px full-height wall at x1242-1247 against a flat 5-10 px bar -- and not from a gap; a gap test returned 0 px of separation and would have put 225 blue px of dash inside the box. Third, every box was measured on the unclipped mask and then re-measured below the band, which caught row 8's first figure running to y2539, three rows past where the band suggested the entry stopped; a band-clipped box would have cut them. Positions 9-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 8 of 15 party rows read. tool_version moves to 0.5.0 for the three-rule refit and the column-structure split.",
  "quality": {
   "band": "sharp"
  },
@@ -159,6 +159,36 @@
    "position": 6,
    "state": "PRESENT",
    "votes": 94
+  },
+  {
+   "bbox": [
+    1075,
+    2348,
+    175,
+    62
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes that sit outside the box in opposite ways: the leading dash [910,2373,114,32] stands 51 px clear of the box (x1024-1074) with 0 blue px in that gap, while the trailing dash [1250,2366,66,10] is fused to the second figure -- ink physically joins them at y2367-2373 -- so the split is taken from column structure, not from a gap: the second figure's right wall is a 6-px-wide full-height stroke at x1242-1247 (vertical runs 36, 34, 33, 30, 27 and 25 px) and the dash beside it is a flat 5-10 px band over 66 px, so the box ends where the wall ends, at x1249. First figure at x1075-1159, y2348-2409 (85 x 62, 1,920 ink px, density 0.364): one closed oval with a single counter 62 x 38 at [1086,2365] holding 1,779 px; the row profile is a single 4-px run at the crown (y2348), one 60-px run at 25%, two runs through the middle (left wall 20 px, right wall 14 px) and a single 51-px run at the base (y2403), with no stroke leaving the loop above or below. Second figure at x1166-1249, y2349-2409 (84 x 61, 1,746 px, density 0.341): one closed oval with a single counter 66 x 47 at [1176,2356] holding 2,211 px, a single 55-px run at the crown (y2355), two runs through the middle (17 px and 8 px) and a 46-px run at the base (y2403). So neither glyph is a 6 or a 9 (no stem leaves either loop above or below) and neither is an 8 (one counter apiece, not two); both match the two zeroes position 2 supplies as this hand's own template: IoU 0.470/0.607 and 0.638/0.574, where the two templates score 0.615 with each other, against 0.218/0.300 for position 6's 9, 0.119/0.149 for its 4 and 0.126 for position 1's 7. The one thing to re-check is the second figure's last row: at y2409 it is two runs (x1199-1205 and x1207-1212) rather than one, i.e. the loop closes 1 px above the box's bottom edge and the pen overshot; the walls are closed from y2394 up, so the reading does not turn on it. The box is the union of the two ovals: left strip 0 blue px, right strip 225 blue px = the fused dash exactly (lead 0, trail 225, other 0), below strip 0, above strip 51 = row 6's 4, whose stem reaches y2326 and which is not part of this entry. IN WORDS 'ZERO', one line at x1410-1875, y2334-2417, three connected groups for four letters because the Z and the E are joined at the baseline (at y2396 one 189-px run spans x1465-1653): Z+E 246 x 82 (x1410-1655, 7,289 px, no counter: an 84-px bar at y2348, a diagonal descending left to x1411, and a stem at x1571-1585 carrying top, middle and bottom bars 46, 70 and 24 px wide), R 101 x 76 (x1674-1774, 2,605 px, two counters 22 x 30 and 9 x 15, the stem continuing below the bowl), O 100 x 61 (x1776-1875, 3,033 px, one 63 x 33 counter plus two 13-px slivers where the pen doubled the right wall). 0 blue px to the right of x1875. Figures and words agree, so the row is PRESENT with 0; a written zero carries a box and is not a blank cell. PRINTED PARTY 'APGA': the printed party cell x562-739 holds four letter groups 4 px apart, each 42-46 px wide and 55-59 px tall -- two with a small triangular counter (11 x 15 and 13 x 18, the two As), one 35 x 59 with an 18 x 19 bowl (P), and one 42 x 59 with no counter but a crossbar reading as three rightward runs at mid-height (G).",
+   "party": "APGA",
+   "party_printed": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1034,
+    2463,
+    171,
+    77
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [925,2507,92,19] with 17 px of gap (x1017-1033) and trailing dash [1216,2487,88,18] with 11 px (x1205-1215), 0 blue px in either gap, both outside the box. First figure at x1034-1117, y2463-2539 (84 x 77, 2,657 ink px, density 0.411): one closed oval with a single counter 62 x 46 at [1048,2483] holding 2,196 px; single runs at the crown (3 px at y2463, 43 px at y2471, 64 px at y2482), three runs at mid-height (7, 11 and 9 px across the left wall, a spur and the right wall) and single runs at the base (54 px at y2531 tapering to 18 px at y2539), so no stem leaves the loop and there is one counter, not two: a 0, not a 6, a 9 or an 8. Second figure at x1130-1204, y2473-2534 (75 x 62, 2,031 px, density 0.437): one closed oval whose right side the pen doubled -- at mid-height three runs, x1131-1137 (left wall), x1188-1193 and x1200-1204 (the two strokes of the right wall) -- which leaves, besides the main counter 52 x 34 at [1138,2492] holding 1,430 px, two slivers 11 x 20 at [1189,2491] and 25 x 4 at [1160,2481] between the doubled strokes; still one counter and no stem outside the loop, so a 0. IoU against position 2's two ovals 0.649/0.664 and 0.528/0.730, the two templates scoring 0.615 with each other, against 0.289/0.336 for position 6's 9, 0.136/0.125 for its 4 and 0.126 for position 1's 7 -- the lower score on the second figure is the doubled wall, which is why the slivers were measured rather than read as a second counter. The box is 77 px tall because the first figure's foot tapers to y2539, three rows below where the band first suggested the entry ended; the printed rule below the row (fitted centre 2540.1 at x1200) carries its grey ink at y2538-2541 but does not trip the blue mask in this cell, so the foot is the glyph's own ink and the strip below the box is 0 blue px. Left strip 78 blue px = the leading dash exactly, right strip 144 = the trailing dash exactly, above strip 0. IN WORDS 'ZERO', one line at x1433-1882, y2450-2545, four separate letter groups, which is the check the two-digit reading needs because the letters are not joined here: Z 126 x 78 (x1433-1558, 3,068 px, no counter, a top bar, a diagonal descending left and a 78-px bottom bar at y2515), E 102 x 78 (x1565-1666, 3,045 px, no counter, a stem at x1575-1592 with three rightward bars), R 93 x 96 (x1689-1781, 2,767 px, two small counters 5 x 15 and 6 x 13, the bowl narrow and the leg running to y2545, below the baseline of the other letters), O 93 x 65 (x1790-1882, 2,887 px, one 60 x 35 counter holding 1,728 px). 0 blue px to the right of x1882. The R's bowls are the smallest counters in either words cell (5 x 15 and 6 x 13) and its leg crosses the printed rule of the row below, so the word reading rests on the four separate groups and not on the R alone; the figures do not depend on it. Figures and words agree, so the row is PRESENT with 0. PRINTED PARTY 'APM': the printed party cell holds three letter groups at x583-627, x633-666 and x672-716, each 56-58 px tall -- a 45-px letter with a 12 x 20 triangular counter (A), a 34 x 58 letter with a 16 x 16 bowl (P), and a 45-px letter with no counter whose middle rows carry four to five runs, i.e. two outer stems and two inner diagonals meeting low (M).",
+   "party": "APM",
+   "party_printed": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
   }
  ],
  "sheet_id": "SENT3-17",
