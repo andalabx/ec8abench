@@ -1,0 +1,192 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T12:30:09Z",
+   "minutes": 141.2,
+   "pass": 1,
+   "started_at": "2026-12-09T10:09:00Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "filename": "sheet_05.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T22:21:40Z",
+  "rows_filled_observed": true
+ },
+ "groundTruthVotes": {
+  "A": 109,
+  "AA": 0,
+  "AAC": 1,
+  "ADC": 5,
+  "ADP": 1,
+  "APC": 90,
+  "APGA": 0,
+  "APM": 0,
+  "APP": 0,
+  "BP": 0,
+  "NNPP": 0,
+  "PRP": 0,
+  "SDP": 0,
+  "YPP": 0,
+  "ZLP": 0
+ },
+ "id": 5,
+ "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/604/6906/96253/ae418647-25db-450c-9392-15ae06ed9abc.jpg",
+ "lga": "BOLUWADURO",
+ "notes": "T410 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000371. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 5 and were NOT transcribed here. T548 read positions 1-4 (A, AA, AAC, ADC) from labels/sentinel3/img/sheet_05.jpg and added them as rows with a measured bbox on each; positions 5-15 were not annotated by this ticket. The annotation block is therefore a partial pass over rows 1-4, not a complete transcription of the sheet. AA is a handwritten dash in both vote cells and is recorded as 0, matching the written-dash rule; a blank would be UNREAD. The four bboxes are blue-minus-red ink extents measured from the JPEG, not drawn by eye. form_read is the T410 block, retained unchanged. T553 read positions 5-8 (ADP, APC, APGA, APM) from the same JPEG on 2026-12-09: ADP and APC are PRESENT with measured bboxes; APGA and APM carry no figure and no word, only the diagonal cancellation stroke, and are recorded UNREAD with votes null and no bbox because nothing was transcribed. Positions 9-15 remain unannotated. The annotation block is still one pass (pierce pass 1), continued from T548; its finished_at and minutes now cover both reading sessions. T556 re-read positions 5 and 6 (ADP, APC) from the same JPEG on 2026-12-09 and measured both boxes with the blue-minus-red mask; the read values and the measured boxes reproduce the blocks already in this record exactly (ADP 01 / ONE = 1; APC 90 / NINETY = 90; boxes [964,2116,86,60] and [964,2208,144,78]). Those blocks were already present when T556 started, written at 10:54Z under T553, so the ticket premise that T553 wrote no record block for rows 5-8 does not hold for this file. Positions 7-8 were not read by T556 and stand as T553 recorded them (UNREAD, cancellation stroke only). Positions 9-15 remain unannotated. The annotation block is still one pass (pierce pass 1); finished_at and minutes now cover the T548, T553 and T556 reading sessions. T564 read positions 9-12 (APP, BP, NNPP, PRP) from the same JPEG on 2026-12-09. Each of the four rows has a blank IN FIGURES cell and a blank IN WORDS cell; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. They are recorded UNREAD with votes null and no bbox, the same treatment as positions 7-8, because a blank cell is not a zero (rule 3.1). Row bands were fixed from the printed row numbers and acronyms in the left columns and checked with an overlay, not assumed from a row pitch. Positions 13-15 remain unannotated. The annotation block is still one pass (pierce pass 1) and its finished_at was not moved, so the block does not timestamp this read. T565 read positions 13-15 (SDP, YPP, ZLP) from the same JPEG on 2026-12-09: each figures cell holds no digit and each words cell no word, only the diagonal cancellation stroke crossing the unused rows, so all three are recorded UNREAD with votes null and no bbox (rule 3.1, C2 item 6). With fifteen of fifteen rows read, the single pass (pierce pass 1) was closed: finished_at moved from 2026-12-09T11:09:23Z to 2026-12-09T12:30:09Z and minutes from 60.4 to 141.2, covering the T548, T553, T556, T564 and T565 reading sessions. annotator_id, pass, started_at and tool_version are unchanged and no second pass was added.",
+ "puCode": "29/05/01/001",
+ "puName": "ST. PHILIP'S PRY. SCHOOL",
+ "rows": [
+  {
+   "bbox": [
+    960,
+    1665,
+    157,
+    75
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES 109 flanked by dashes; IN WORDS ONE HUNDRED AND NINE",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 109
+  },
+  {
+   "bbox": [
+    950,
+    1796,
+    317,
+    22
+   ],
+   "ink": "hand",
+   "note": "single handwritten dash in IN FIGURES, dash in IN WORDS; transcribed as 0 per the written-dash rule, not a blank",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    990,
+    1882,
+    86,
+    72
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES 01 with leading zero, flanked by dashes; IN WORDS ONE",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    944,
+    2001,
+    146,
+    69
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES 05 with leading zero, double dash to the right; IN WORDS FIVE",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 5
+  },
+  {
+   "bbox": [
+    964,
+    2116,
+    86,
+    60
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES 01 with leading zero, dash at each side; IN WORDS ONE",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    964,
+    2208,
+    144,
+    78
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES 90, dash at each side, no leading zero; IN WORDS NINETY",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 90
+  },
+  {
+   "note": "cell holds no figure and no word; only the diagonal cancellation stroke crosses it. Blank, not zero (rule 3.1)",
+   "party": "APGA",
+   "position": 7,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell holds no figure and no word; only the diagonal cancellation stroke crosses it. Blank, not zero (rule 3.1)",
+   "party": "APM",
+   "position": 8,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that passes through the words cell. Blank, not zero (rule 3.1). Measured on the JPEG: figures cell x930-1225 carries 0 blue-mask pixels and no glyph-shaped component; the stroke in the words cell is the ink extent [1548, 2553, 120, 112]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "APP",
+   "position": 9,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that passes through the words cell. Blank, not zero (rule 3.1). Measured on the JPEG: figures cell x930-1225 carries 0 blue-mask pixels and no glyph-shaped component; the stroke in the words cell is the ink extent [1445, 2665, 165, 113]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "BP",
+   "position": 10,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that passes through the words cell. Blank, not zero (rule 3.1). Measured on the JPEG: figures cell x930-1225 carries 0 blue-mask pixels and no glyph-shaped component; the stroke in the words cell is the ink extent [1344, 2778, 198, 114]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "NNPP",
+   "position": 11,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that passes through the words cell. Blank, not zero (rule 3.1). Measured on the JPEG: figures cell x930-1225 carries 0 blue-mask pixels and no glyph-shaped component; the stroke in the words cell is the ink extent [1234, 2892, 238, 113]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "PRP",
+   "position": 12,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses both cells. Blank, not zero (rule 3.1). Measured on the JPEG with the T508/T520/T524/T548/T556/T564 mask, on the cell fixed from the printed rules (figures x930-1385, words x1385-1900): the figures cell carries 1116 blue-mask pixels whose extent is [1142, 3015, 243, 110], and its largest component is 87 x 104 px in a 110 px cell, i.e. a stroke entering from the row above and leaving at the bottom, not a glyph. No closed loop, no horizontal bar, no glyph-shaped component contained in the cell. The stroke's extent in the words cell is [1385, 3015, 11, 16]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "SDP",
+   "position": 13,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses both cells. Blank, not zero (rule 3.1). Measured on the JPEG with the T508/T520/T524/T548/T556/T564 mask, on the cell fixed from the printed rules (figures x930-1385, words x1385-1900): the figures cell carries 2090 blue-mask pixels whose extent is [1069, 3131, 316, 108], and its largest component is 213 x 108 px in a 108 px cell, i.e. a stroke crossing the whole cell from the row above, not a glyph. No closed loop, no horizontal bar, no glyph-shaped component contained in the cell. The stroke's extent in the words cell is [1385, 3170, 515, 54]. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "YPP",
+   "position": 14,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "IN FIGURES cell holds no digit and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke, which turns back on itself inside the figures cell at the bottom of its run. Blank, not zero (rule 3.1). Measured on the JPEG with the T508/T520/T524/T548/T556/T564 mask, on the cell fixed from the printed rules (figures x930-1385, words x1385-1900): the figures cell carries 1361 blue-mask pixels whose extent is [1037, 3249, 151, 108], and its largest component is 93 x 108 px in a 108 px cell, i.e. the stroke, not a glyph. No closed loop, no horizontal bar, no glyph-shaped component contained in the cell, and the words cell carries 0 blue-mask pixels. No bbox recorded because no value was transcribed (C2 item 6).",
+   "party": "ZLP",
+   "position": 15,
+   "state": "UNREAD",
+   "votes": null
+  }
+ ],
+ "ward": "OKE-OMI OTAN"
+}

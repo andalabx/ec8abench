@@ -1,0 +1,305 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-08T20:07:00Z",
+   "minutes": 22.0,
+   "pass": 1,
+   "started_at": "2026-12-08T19:01:00Z",
+   "tool_version": "handlabel-sentinel3/0.1.0"
+  },
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T00:21:01Z",
+   "minutes": 5.5,
+   "pass": 2,
+   "started_at": "2026-12-09T00:15:32Z",
+   "tool_version": "handlabel-sentinel3/0.2.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": null,
+  "rows_sum_matches_total_valid": null,
+  "valid_plus_rejected_matches_cast": null
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "IFEDAYO",
+  "party_count_observed": 15,
+  "pu_code": "29/12/01/001",
+  "state": "Osun",
+  "ward": "OYI"
+ },
+ "created_at": "2026-12-08T20:20:00Z",
+ "double_annotated": false,
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2654,
+    680,
+    119,
+    58
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 292
+  },
+  "rejected": {
+   "note": "cell left blank by the presiding officer",
+   "state": "UNREAD",
+   "value": null
+  },
+  "total_cast": {
+   "bbox": [
+    2678,
+    1179,
+    161,
+    67
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 292
+  },
+  "total_valid": {
+   "bbox": [
+    2674,
+    1092,
+    170,
+    68
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 287
+  }
+ },
+ "filename": "sheet_12.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T21:26:34Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3815549,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "sha256": "aae04196b7f7766e22b89b059aa01d7d6e0c171a0005998f3f33bbef507ddab1",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_12.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 2eacd973-b710-42ce-a1b4-accf4635fa08",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "Printed header, OCR-read from the image: '2026 OSUN STATE GOVERNORSHIP ELECTION'. context.election is set to governorship_osun_2026, which is truthful but is NOT a member of the published enum in schema/sheet_label.schema.json. See labels/sentinel3/ANNOTATION_NOTES.md section 5. Values read by eye from the 3072x4096 JPEG at 2x to 7x zoom; boxes are blue-ink extents from work/cells.py, +-10 px except where noted. Single annotation pass. fields.rejected is UNREAD: the cell for row 6 is blank. The printed arithmetic reconciles only if blank is read as 0 (5 spoiled + 0 + 287 = 292), which is exactly the inference rule 3.1 forbids, so the field stays UNREAD and the record is INCOMPLETE. form_read added by T390 after a fresh full-page read of the JPEG on 2026-12-08: the printed code box reads 'FORM EC 8A' (a space between EC and 8A, no suffix), normalised to the contract value EC8A; the header also prints '2026 OSUN STATE GOVERNORSHIP ELECTION'; the party table carries handwritten rows (6 of 15 on sheet 06, 15 of 15 on sheets 12 and 18). read_at is the completion time of that re-read, not a per-page stopwatch. filename is the basename of the JPEG under labels/sentinel3/img/ whose sha256 equals image.sha256. Pass 2 (T438, 2026-12-09T00:15:32Z to 2026-12-09T00:21:01Z) re-read the page from the JPEG: the whole page fitted to 760 px wide to locate the summary block and the party table, then the numbered summary block cropped at 2x and each of its eight entry cells at 4x, read item by item, then each of the 18 transcribed values cropped from its own bbox with a 45 px margin at 3x and read one at a time, then the party column cropped in two halves with the record boxes drawn on it, to check party order and which cells carry handwriting. All 18 values matched pass 1: 292 accredited, 287 total valid, 292 total cast in the summary, and 159, 0, 0, 1, 1, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0 in rows 1 to 15. The arithmetic closes on three sides: the 15 row figures sum to 287 total valid; summary #5 spoiled 5 plus blank #6 plus 287 = 292 used ballot papers, which is total cast (#8); and 603 on the register (#1) less 311 unused ballot papers (#4) = 292, matching 292 accredited (#2). fields.rejected stays UNREAD because summary item 6 is blank on the page -- the reconciliation needs a 0 there, and reading it as 0 is the inference rule 3.1 forbids. The same full-page read also transcribed summary items the schema has no field for: #1 register 603, #3 ballot papers issued 603, #4 unused 311, #5 spoiled 5. Box check, pass 2: 16 of the 18 boxes enclose their mark within 1 px, but rows[1] (AA) and rows[6] (APGA) cover only part of a slanted zero -- the AA mark continues about 27 px below and 11 px right of its box, the APGA mark about 10 px below. Neither value is in doubt: both were read from the 45 px margin crop and both are constrained by the row sum, which closes at 287. The two boxes are a defect of the T351 layout and were left unmoved here: relocating a gold box is a labelling change outside this pass. Both passes were made by the same reader, so double_annotated stays false and pass 2 is a self-consistency check, not inter-annotator agreement. Pass 2's digits were read through this host's vision tool on 2x, 3x and 4x crops, which is weaker evidence than an unaided read; the crops are labels/sentinel3/work/s12_t438_*.png. T648 completed positions 1-4 (A, AA, AAC, ADC) to the T578 per-row field set: each of the four rows gained a note and its box was re-measured from the JPEG by the T637 ink-extent method (docs/evidence/t648_measure_boxes.py), which changed rows[1] (AA) from [1162, 1541, 33, 40] to [1156, 1536, 50, 72] and moved the other three boxes by 1-2 px, because the T351 boxes were drawn to +-10 px and the AA box covered only part of its slanted zero. The four votes were read again from the page and agree with the values already recorded; no vote was changed, positions 5-15 were left byte-equal, no annotation pass block was added and no other sheet was touched. groundTruthVotes was not read before the write and was compared only afterwards, in docs/evidence/t648_checks.py.",
+ "quality": {
+  "band": "sharp",
+  "clipped_fraction": 0.0004,
+  "laplacian_variance": 222.4,
+  "mean_luminance": 180.9,
+  "rotation_deg": 0.25
+ },
+ "rows": [
+  {
+   "bbox": [
+    1124,
+    1430,
+    152,
+    73
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '159' in three separate strokes, no leading zero and no flanking dash anywhere in x 900-1420: the 1 at x 1124-1136, y 1431-1502, a slanted stem with no top flag whose foot runs to x 1124-1129 at y 1484-1502; the 5 at x 1171-1225, y 1436-1494, top bar y 1436-1440 across x 1171-1225, stem down the x 1171-1179 columns to y 1467, bowl closing at y 1487-1494 across x 1174-1214, its right shoulder at x 1217, y 1471-1476; the 9 at x 1238-1275, y 1430-1501, a closed upper loop y 1430-1458 whose tail descends the x 1252-1259 columns to y 1501. IN WORDS 'one hundred and' over 'fifty nine', lowercase, two lines inside the same cell at x 1472-2095, y 1428-1511; the words are the independent check on the leading 1, which the figures column writes as a bare stroke. The box is the union of the three glyphs, so the two wide inter-glyph gaps are inside it by construction.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 159
+  },
+  {
+   "bbox": [
+    1156,
+    1536,
+    50,
+    72
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a written 0: one tilted closed oval, x 1156-1205, y 1536-1607, leaning right so its top sits at x 1190-1195 (y 1536-1538) and its foot at x 1156-1167 (y 1601-1607). The blue mask breaks the lower-right arc into a detached 9 px piece at x 1190-1198, y 1588-1595, plus a 5 px fragment at x 1173-1176, y 1604-1605; in the 4x crop and in the per-column y-runs both pieces are continuous with the loop, so the box takes them rather than clipping the arc. No flanking dash on either side anywhere in x 900-1420. IN WORDS the cell carries no word at all, only two parallel horizontal pen dashes at x 1607-1813, y 1526-1590. A transcribed written zero, so PRESENT with votes 0; a cell carrying only a strike and no figure would be UNREAD, and this is not that.",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1154,
+    1644,
+    46,
+    66
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a written 0: a tilted closed oval, x 1154-1199, y 1644-1709 - top bar y 1645-1651 across x 1173-1193, left arc down the x 1154-1166 columns to y 1705, base arc x 1162-1180 closing at y 1709, right arc up the x 1195-1199 columns to y 1660. Inside the top of the loop the stroke carries extra pen ink at x 1174-1177, y 1653-1660 and x 1186-1189, y 1650-1661, the entry curl; it is one 8-connected component with the loop, so the box necessarily holds it, and no separate flanking dash exists on this row. IN WORDS no word: two horizontal pen dashes at x 1608-1841, y 1667-1703. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1165,
+    1747,
+    19,
+    72
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single 1: one stroke, x 1165-1183, y 1747-1818 - a near-vertical body in the x 1171-1177 columns, a rightward top flag at x 1178-1183, y 1750-1761, a mask break at x 1170, y 1771-1774, and a foot that runs left to x 1165 at y 1794-1818. It is a 1 and not a 7: the body is near-vertical and the foot turns left, where a 7 would carry a long horizontal bar and a diagonal body. No flanking dash within x 900-1420. IN WORDS 'one', lowercase, x 1576-1701, y 1772-1824. Written figure, not a blank.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1164,
+    1852,
+    10,
+    72
+   ],
+   "ink": "hand",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1112,
+    1944,
+    158,
+    90
+   ],
+   "ink": "hand",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 126
+  },
+  {
+   "bbox": [
+    1206,
+    2068,
+    38,
+    28
+   ],
+   "ink": "hand",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1181,
+    2169,
+    50,
+    79
+   ],
+   "ink": "hand",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1188,
+    2282,
+    31,
+    74
+   ],
+   "ink": "hand",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1195,
+    2396,
+    47,
+    72
+   ],
+   "ink": "hand",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1190,
+    2493,
+    50,
+    89
+   ],
+   "ink": "hand",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1185,
+    2624,
+    43,
+    76
+   ],
+   "ink": "hand",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1179,
+    2730,
+    43,
+    77
+   ],
+   "ink": "hand",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1166,
+    2841,
+    53,
+    88
+   ],
+   "ink": "hand",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1148,
+    2974,
+    55,
+    76
+   ],
+   "ink": "hand",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 0
+  }
+ ],
+ "sheet_id": "SENT3-12",
+ "status": "INCOMPLETE"
+}
