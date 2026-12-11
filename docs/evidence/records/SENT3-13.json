@@ -197,6 +197,34 @@
    "position": 12,
    "state": "PRESENT",
    "votes": 0
+  },
+  {
+   "bbox": [
+    1040,
+    2857,
+    76,
+    89
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1040-1115, y 2857-2945 (76 x 89), enclosing one counter x 1048-1108, y 2868-2937, 3,289 px, which spans 70 of the 89 px of the glyph, so the counter fills the interior rather than sitting in half of it; no stem leaves the loop at the top or the right side, so it is a 0 and not a 6, a 9 or an 8. The window holds one figure component and no interior mark of any kind. No flanking dash: x 1025-1039 and x 1116-1139 carry 0 ink in the window, and the band probe finds 0 ink in x 800-999 on this band, so there is no dash before the figure anywhere on the row. IN WORDS 'ZERO' - four column components at x 1512-1623 (112 px wide), x 1640-1698, x 1711-1769 and x 1777-1835 (59 px each), y 2873-2945 - a single line, no dash, no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1040,
+    2977,
+    80,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1040-1119, y 2977-3058 (80 x 82), enclosing one counter x 1049-1111, y 2987-3049, 3,161 px, a 63 x 63 square that fills the interior; no stem leaves the loop on the top or the right side and there is no interior mark, so it is a 0 and not a 6, a 9 or an 8. The window holds one figure component and no second glyph. No flanking dash: x 1025-1039 and x 1120-1139 carry 0 ink in the window, and the band probe finds 0 ink in x 800-999 on this band. IN WORDS 'ZERO' - four column components at x 1504-1606 (103 px wide), x 1624-1696, x 1706-1779 and x 1784-1839, y 2987-3058 - a single line, no dash, no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
   }
  ],
  "ward": "MOORE"
