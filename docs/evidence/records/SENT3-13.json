@@ -1,4 +1,14 @@
 {
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-11T20:04:02Z",
+   "minutes": 2908.3,
+   "pass": 1,
+   "started_at": "2026-12-09T19:35:45Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
  "filename": "sheet_13.jpg",
  "form_read": {
   "form_code": "EC8A",
@@ -225,6 +235,20 @@
    "position": 14,
    "state": "PRESENT",
    "votes": 0
+  },
+  {
+   "bbox": [
+    978,
+    3078,
+    229,
+    93
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '004', a zero-padded three-digit entry: the first 0 at x 978-1035, y 3078-3158 (58 x 81), a closed oval enclosing a single counter x 984-1027, y 3092-3153 (2,017 px, 62 px tall inside an 81 px glyph), with no stem leaving the loop on any side, so it is a 0 and not a 6 or a 9; the second 0 at x 1040-1114, y 3086-3164 (75 x 79), also a closed oval with one counter x 1048-1106, y 3093-3158 (2,913 px, 66 px of 79) and again no stem; the third glyph at x 1128-1206, y 3089-3170 (79 x 82) encloses no counter at all and is a 4, drawn open at the top: a diagonal that starts at x 1160-1165 on y 3093 and runs down-left to x 1128 by y 3137, a bar at y 3125-3137 whose right end reaches x 1199-1205 and whose left end the diagonal joins at y 3133-3137 near x 1130-1148, and a stem that begins at y 3089 in the x 1172-1179 columns, crosses the bar, drifts to x 1164-1174 and continues 32 px below the bar to y 3169. The bar crossing the stem rules out 1, the stem running below the bar with no top crossbar rules out 7, and the absence of a closed counter rules out 0, 6, 8 and 9; a diagonal, a bar and a stem below the bar together give a 4. The gaps x 1036-1039 and x 1115-1127 are inside the union box by construction. No flanking dash: the blue mask carries 0 ink in x 800-973 and 0 ink in x 1212-1504, so no handwriting touches the digits on either side; the printed S/N '15' at x 330-520 and the printed party 'ZLP' at x 600-760 are grey rather than blue, sit left of the figures column, and were read by the local tesseract binary off crops of this page. IN WORDS 'FOUR' - block capitals, one line at x 1521-1820, y 3085-3178, as four separate components x 1521-1591 (F), x 1592-1650 (O), x 1670-1721 (U) and x 1736-1820 (R), with no dash and no second line. Two machine checks on the same local pixels, no network: the 32x32 template match puts both leading glyphs on the 0 template at IoU 0.620 and 0.725 against the 18 zero glyphs cut from rows 1-14 of this page, the next candidate being a 6 at 0.325 and 0.315, while glyph C has no 4 template to match because rows 1-14 contain none, and its best score of 0.328 (on the 1 template) is why its identity is argued from structure; and the local tesseract binary reads the figures cell as '0O4' and 'OO 4' and the words cell as 'FOUR' and 'FouR'. A transcribed written zero-padded entry, so PRESENT with votes 4; this page pads its figures to three digits, so the reading is the numeric value 4, not the string.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 4
   }
  ],
  "ward": "MOORE"
