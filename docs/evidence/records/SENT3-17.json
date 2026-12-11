@@ -1,0 +1,136 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-11T21:30:32Z",
+   "minutes": 29.8,
+   "pass": 1,
+   "started_at": "2026-12-11T21:00:42Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": null,
+  "rows_sum_matches_total_valid": null,
+  "valid_plus_rejected_matches_cast": null
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "ILA",
+  "party_count_observed": 15,
+  "pu_code": "29/17/01/001",
+  "state": "Osun",
+  "ward": "EJIGBO I"
+ },
+ "created_at": "2026-12-11T21:16:00Z",
+ "fields": {
+  "accredited_voters": {
+   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "state": "UNREAD",
+   "value": null
+  },
+  "rejected": {
+   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "state": "UNREAD",
+   "value": null
+  },
+  "total_cast": {
+   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "state": "UNREAD",
+   "value": null
+  },
+  "total_valid": {
+   "note": "not transcribed by T703; only party rows 1-2 were read",
+   "state": "UNREAD",
+   "value": null
+  }
+ },
+ "filename": "sheet_17.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-11T21:05:00Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3972053,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "retrieved_at": "2026-12-08T22:32:00Z",
+  "sha256": "d7785f9f472a47486f55f1738ec21d18402c7d4e11db8e7bb2fb2a929765731e",
+  "source_id": "S3",
+  "source_ref": "labels/sentinel3/img/sheet_17.jpg (EC8A-Sentinel set, local JPEG)",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read.",
+ "quality": {
+  "band": "sharp"
+ },
+ "rows": [
+  {
+   "bbox": [
+    985,
+    1645,
+    188,
+    89
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '117' bracketed by two dashes: leading dash [883,1680,83,17], trailing dash [1174,1681,133,14], both outside the box. The digits: first 1 at x986-992, y1646-1712 (7 x 66), a bare near-vertical stroke with no top flag and no base bar; second 1 at x1053-1060, y1654-1724 (8 x 70), the same bare stroke; the 7 at x1109-1172, y1650-1734, a horizontal top bar with a left hook joined to a diagonal descending left, and no base bar, which is a 7 and not a 1 because a 1 carries no horizontal top bar. The box is the union of the three digit strokes. IN WORDS 'ONE HUNDRED' over 'AND SEVENTEEN', block capitals, two lines in the same cell, which read 117 too.",
+   "party": "A",
+   "party_printed": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 117
+  },
+  {
+   "bbox": [
+    982,
+    1779,
+    206,
+    56
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes: leading dash [889,1806,77,11], trailing dash [1188,1797,127,16]. First 0 at x982-1079, y1779-1834, one closed oval with no stem leaving the loop; second 0 at x1095-1186, y1782-1833, one closed oval whose right side runs into the trailing dash; the mask carries no ink at x1080-1094, which is the gap between the two ovals. With no stem on either loop, neither glyph is a 6 or a 9. The box is the union of the two ovals; both dashes are outside it. IN WORDS 'ZERO', one line, which reads 0. A written zero is PRESENT with a box, not blank.",
+   "party": "AA",
+   "party_printed": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    998,
+    1887,
+    199,
+    58
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '00' bracketed by two dashes: leading dash [890,1910,86,24] and trailing dash [1222,1907,97,14], both outside the box, with 22 px and 25 px of clear paper between dash and box and 0 blue px in either gap. Two glyphs, one per oval. First at x998-1087, y1887-1944 (90 x 58, 2,209 ink px): a closed loop whose right-hand stroke the pen doubled, which leaves two enclosed pockets, 54 x 36 at [1013,1902] and 29 x 29 at [1051,1896]; the outer contour is closed and no stem leaves it above or below. Second at x1113-1196, y1890-1942 (84 x 53, 2,040 px): one closed loop with a single counter 51 x 37 at [1125,1899]. Both match the two zeroes of position 2 -- the hand's own zero, IoU 0.606/0.605 and 0.560/0.661 against them, where the two templates score 0.605 with each other -- so the entry is '00', the zero-padded zero, and not two sixes or nines. IN WORDS 'ZERO', one line of four letters at x1424-1859, y1863-1958: Z 108 x 88 (top bar, diagonal, bottom bar), E 102 x 77 (three bars on a left stem), R 85 x 93 (bowl plus a leg leaving it), O 72 x 63 (one closed oval). Figures and words agree, so the row is PRESENT with 0; a written zero carries a box and is not a blank cell.",
+   "party": "AAC",
+   "party_printed": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1069,
+    2007,
+    167,
+    58
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '02' bracketed by two dashes: leading dash [912,2026,136,23] and trailing dash [1243,2025,89,20], both outside the box, with 21 px and 7 px of clear paper between dash and box and 0 blue px in either gap. First glyph at x1069-1149, y2007-2058 (81 x 52, 1,912 ink px): a closed loop with one counter 61 x 30 at [1080,2022] sitting mid-glyph, no stem leaving the loop, IoU 0.604 and 0.704 against position 2's two zeroes, so 0. Second glyph at x1155-1235, y2009-2064 (81 x 56, 1,525 px): no enclosed counter at all, a rounded top, a right side running down to y2048 and a base bar sweeping left from [1234,2051] to [1155,2064]; that is a 2, and its IoU against the zero templates, 0.251 and 0.308, is the lowest of the four glyphs read in this ticket. IN WORDS 'TWO', one line of three letters at x1418-1721, y1997-2072: T 85 x 76 (top bar on a centre stem), W 114 x 67 (four diagonals with a centre peak), O 74 x 65 (one closed oval). Figures and words agree, so the row is PRESENT with 2.",
+   "party": "ADC",
+   "party_printed": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 2
+  }
+ ],
+ "sheet_id": "SENT3-17",
+ "status": "INCOMPLETE"
+}
