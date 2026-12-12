@@ -16,6 +16,13 @@ The defaults are docs/evidence/records and docs/evidence/records-full
 in this repository. RECORDS_DIR, RECORDS_FULL_DIR, and the
 --records-dir / --records-full-dir flags override them. The script
 only reads files.
+
+Both directory arguments are resolved before any file is read (T895,
+the T879 guard). A directory that is a symlink resolving outside the
+repository root, a missing directory, or a path that is not a
+directory is refused with one clean error line and exit 2, with no
+traceback. A plain (non-symlink) directory outside the repository is
+still accepted, so temp-tree fixtures keep working.
 """
 
 from __future__ import annotations
@@ -38,6 +45,36 @@ RECORDS_ONLY = {"LABELS.md"}
 
 def filenames(directory):
     return {p.name for p in directory.iterdir() if p.is_file()}
+
+
+def _within(path, root):
+    return path == root or root in path.parents
+
+
+def validate_directory(label, directory):
+    """Return an error line if directory must be refused, else None.
+
+    Refusal (T895/T879): a symlink (the directory itself or any
+    component of its absolute path) resolving outside the repository
+    root, a missing path, or a path that is not a directory.
+    """
+    absolute = Path(os.path.abspath(directory))
+    has_symlink = any(p.is_symlink() for p in (absolute, *absolute.parents))
+    if has_symlink:
+        try:
+            resolved = absolute.resolve(strict=False)
+        except OSError as exc:
+            return f"check-trees: error: {label} directory cannot be resolved: {directory}: {exc}"
+        if not _within(resolved, ROOT):
+            return (
+                f"check-trees: error: {label} directory is a symlink "
+                f"resolving outside the repository: {directory} -> {resolved}"
+            )
+    if not absolute.exists():
+        return f"check-trees: error: {label} directory does not exist: {directory}"
+    if not absolute.is_dir():
+        return f"check-trees: error: {label} directory is not a directory: {directory}"
+    return None
 
 
 def main(argv=None):
@@ -72,8 +109,9 @@ def main(argv=None):
     records = Path(args.records_dir)
     records_full = Path(args.records_full_dir)
     for label, directory in (("records", records), ("records-full", records_full)):
-        if not directory.is_dir():
-            print(f"check-trees: {label} directory does not exist: {directory}")
+        error = validate_directory(label, directory)
+        if error is not None:
+            print(error, file=sys.stderr)
             return 2
 
     a_names = filenames(records)

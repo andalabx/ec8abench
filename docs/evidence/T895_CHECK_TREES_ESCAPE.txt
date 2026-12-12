@@ -1,0 +1,54 @@
+T895 check-trees escape guard evidence base=b2d7130
+Scope: tools/check_trees.py both --records-dir and --records-full-dir resolved before any read; transcript script asserted red+green+read-only
+
+TRANSCRIPT (one transcript, red then green):
+$ /opt/hermes-agent/shared-installs/ffad2f5543956651/environments/aa599e64cc984069a3aeb7460c493878/venv/bin/python3 tools/check_trees.py --records-dir /tmp/symtree --records-full-dir docs/evidence/records-full
+check-trees: error: records directory is a symlink resolving outside the repository: /tmp/symtree -> /tmp/outside_tree
+exit=2
+$ /opt/hermes-agent/shared-installs/ffad2f5543956651/environments/aa599e64cc984069a3aeb7460c493878/venv/bin/python3 tools/check_trees.py
+SENT3-01.json SAME records records-full
+SENT3-02.json SAME records records-full
+SENT3-03.json SAME records records-full
+SENT3-04.json SAME records records-full
+SENT3-05.json SAME records records-full
+SENT3-05.label.json SAME records records-full
+SENT3-06.json SAME records records-full
+SENT3-07.json SAME records records-full
+SENT3-07.label.json SAME records records-full
+SENT3-08.json SAME records records-full
+SENT3-08.label.json SAME records records-full
+SENT3-09.json SAME records records-full
+SENT3-09.label.json SAME records records-full
+SENT3-10.json SAME records records-full
+SENT3-10.label.json SAME records records-full
+SENT3-11.json SAME records records-full
+SENT3-11.label.json SAME records records-full
+SENT3-12.json SAME records records-full
+SENT3-13.json SAME records records-full
+SENT3-14.json SAME records records-full
+SENT3-15.json SAME records records-full
+SENT3-15.label.json SAME records records-full
+SENT3-16.json SAME records records-full
+SENT3-16.label.json SAME records records-full
+SENT3-17.json SAME records records-full
+SENT3-17.label.json SAME records records-full
+SENT3-18.json SAME records records-full
+SENT3-19.json SAME records records-full
+SENT3-19.label.json SAME records records-full
+SENT3-20.json SAME records records-full
+SENT3-20.label.json SAME records records-full
+LABELS.md ONLY records whitelisted
+SUMMARY shared=31 differ=0 only_records=1 only_records_full=0 unlisted=0
+PASS 31/31 shared files identical
+exit=0
+read_only_outside_and_full_identical=True
+TRANSCRIPT VERDICT red exit2 named no-traceback PASS; green SUMMARY PASS; read-only PASS
+
+make check-trees SUMMARY:
+SUMMARY shared=31 differ=0 only_records=1 only_records_full=0 unlisted=0
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.102s
+
+OK
+VERDICT: red symlinked dir exit 2, path named, one line, no traceback PASS. Green both committed trees SUMMARY shared=31 differ=0 PASS. Read-only PASS. Fix: validate_directory refuses symlink resolving outside ROOT, missing, or non-directory with exit 2; plain temp trees still accepted so T874 fixture tests pass.
