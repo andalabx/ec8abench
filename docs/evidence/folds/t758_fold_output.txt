@@ -1,0 +1,16 @@
+contested positions resolved by later mtime:
+  pos 4: SENT3-10_rows_4.json (mtime 21:25:09Z) over SENT3-10_rows_4_6.json (mtime 20:56:37Z)
+  pos 6: SENT3-10_rows_4_6.json (mtime 20:56:37Z) over SENT3-10_rows_5.json (mtime 19:17:51Z)
+record written: 31188 bytes  sha256 b6251890b1e33c7721aa19dddcb6c048238297b4ed086a94486a3007990310ad
+all 10 pre-existing keys byte-identical in the folded record
+src SENT3-10_rows_11.json sha256 5e79b95a0eddc96a792346157b131c2d0a700abd393dccefb782c7670ff2cc3f
+src SENT3-10_rows_13.json sha256 dfb2624277b5c556a860da355e3a6f85488a92ae7bbe4c17f1272a01f08baca3
+src SENT3-10_rows_1_2.json sha256 fc9e69decff668a51958c4c12ef19553af8c16b4009ecbbc3229c7bfde39e04c
+src SENT3-10_rows_3.json sha256 5b98d2ba53af8196b6bb712fb447aed950d82f5812943e20275826958ce8ef60
+src SENT3-10_rows_4.json sha256 89bded88d98621e44c1e62ae03d34a8afc207e2a61f3defcb90c1a263db25165
+src SENT3-10_rows_4_6.json sha256 0802f0cf893c310a5dadc2c568319bc5aa051e4e301348b90f2ce41b4218467f
+src SENT3-10_rows_5.json sha256 1cefdde54104bf65d50309038ddd136e1f01992284ec1eb5c66d563e55e759ba
+src SENT3-10_rows_7_8.json sha256 03007814f44f8355e7c43e9f98e0959bcc876972ec41bca718781a4ae481b510
+src SENT3-10_rows_9.json sha256 d6bfd92a0a5f860b05826e38c11dde332e43d04e7235dc1e62666a06642f2110
+
+C2 PASS  human transcription evidenced: 1 complete annotation pass(es) (rivest pass 1); 15 of 15 transcribed values carry a bbox

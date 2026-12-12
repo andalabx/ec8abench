@@ -1,0 +1,255 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "rivest",
+   "finished_at": "2026-12-11T21:25:09Z",
+   "minutes": 3049.4,
+   "pass": 1,
+   "started_at": "2026-12-09T18:35:43Z",
+   "tool_version": "sheet10-measure-boxes/blue-ink-mask-ink-extent"
+  }
+ ],
+ "filename": "sheet_10.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T23:04:29Z",
+  "rows_filled_observed": true
+ },
+ "groundTruthVotes": {
+  "A": 182,
+  "AA": 1,
+  "AAC": 1,
+  "ADC": 58,
+  "ADP": 3,
+  "APC": 111,
+  "APGA": 1,
+  "APM": 0,
+  "APP": 0,
+  "BP": 0,
+  "NNPP": 0,
+  "PRP": 0,
+  "SDP": 0,
+  "YPP": 0,
+  "ZLP": 0
+ },
+ "id": 10,
+ "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/609/6958/96655/c145d79a-324e-4b1f-ad87-10764bb1d73f.jpg",
+ "lga": "EJIGBO",
+ "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000887. The printed polling unit reads EJIGBO / ELEJIGBO 'A' / EJIGBO TOWN HALL. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 357. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 10 and were NOT transcribed here.",
+ "puCode": "29/10/01/001",
+ "puName": "EJIGBO TOWN HALL",
+ "rows": [
+  {
+   "bbox": [
+    1104,
+    1449,
+    197,
+    90
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 182 =': a leading pair of long horizontal dashes rising to the right, a plain vertical 1, a closed double-loop 8, a 2 whose foot sweeps right, then a trailing pair of long dashes. The leading dash crosses the 1's column at y 1489-1517 and the trailing dash crosses the 2's columns at y 1484-1506, so the box is the three digits and stops where the dashes continue outward. IN WORDS 'ONE HUNDRED' over 'AND EIGHTY-TWO', two lines of hand capitals with a hyphen between EIGHTY and TWO. Figures and words agree at 182. One edge uncertainty: the 2's foot reaches x 1301 and the box ends at x 1300, so the right edge is 1 px inside the ink, because a box that reached the dash ink would be a box round the dash.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 182
+  },
+  {
+   "bbox": [
+    1160,
+    1572,
+    12,
+    80
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 1 =': a single vertical bar 80 px tall crossed by two long horizontal dashes, the left one running x 991-1171 and the right one x 1185-1422 at y 1599-1631. IN WORDS '= ONE =': the word ONE in hand capitals between two pairs of long dashes. Figures and words agree at 1. The dashes cross the digit, so no rectangle can hold the bar and exclude them; the box is the bar's own columns x 1160-1171 and the digit height y 1572-1651, and it therefore contains dash ink on the two crossing rows. Every column outside the box carries ink only inside the dash band, which is how the bar's edges were fixed.",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1162,
+    1682,
+    11,
+    76
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 1 =': one plain vertical bar at x 1162-1172, y 1682-1757, 76 px tall and 11 px wide, thickest at x 1164-1168 where it carries 72 to 75 ink px per column, tapering to 5 ink px in x 1172. There is no leading zero and no second glyph in the cell. The bar is flanked by a leading pair of strokes, x 985-1135 at y 1709-1717 and x 1006-1125 at y 1734-1742, and a trailing pair, x 1193-1385 at y 1712-1719 and x 1225-1388 at y 1723-1735. The nearest dash ink on each side is 22 px from the bar, at x 1135 and x 1193, so unlike position 2 no dash crosses the digit and the box holds the bar alone; the four pixel lines just outside the box carry zero ink. IN WORDS '= ONE =': the three capitals O, N, E between a leading pair of strokes at x 1478-1562 (y 1714-1728) and x 1479-1554 (y 1743-1757) and a trailing pair at x 1916-1999 (y 1716-1728) and x 1926-2006 (y 1732-1743). The O is drawn with a pen lift and splits into two components, x 1628-1663 (y 1690-1761) and x 1642-1696 (y 1672-1760), which are one letter and give the cell its 89 px height. The N is x 1710-1775, y 1701-1760, and the E is x 1795-1850, y 1705-1756. Figures and words agree at 1. Ambiguity ruled: this officer draws each dash as a pair of strokes, which reads as an equals sign at low zoom, and the O in the words cell is a closed loop that resembles a zero. Neither is a figure. The dash pairs are punctuation around a written value, and the O sits in the words cell where rule 3.1 gives a value only to a whole-entry dash. The bar itself could be read as a letter l at low zoom; the words cell says ONE independently, which settles it.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1097,
+    1793,
+    153,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 58 =': two glyphs between a leading pair of dash strokes, x 992-1079 at y 1822-1833 and x 1008-1082 at y 1841-1848, and a trailing group of three thin strokes, x 1262-1276 at y 1821-1826, x 1277-1384 at y 1836-1843, and x 1280-1410 at y 1817-1822. The first glyph is a 5 at x 1097-1166, y 1798-1870, 70 px wide and 73 px tall, 1680 ink px, with no closed hole: a slanted top bar at y 1798-1804 merges into a left stem that tapers to a point at y 1837, and a large bowl leaves the stem's lower half for x 1148 at y 1819, runs down its right side x 1152-1167 to y 1845, around the bottom to x 1138 at y 1858, and closes past the stem to x 1097 with a finishing tail at x 1127, y 1870. The second glyph is an 8 at x 1198-1249, y 1793-1874, 52 px wide and 82 px tall, 1405 ink px, drawn as two stacked closed loops, an upper loop with a 534 px hole at x 1204-1236, y 1801-1825, and a lower loop with a 684 px hole at x 1213-1241, y 1836-1870, the lower loop the larger. The glyphs carry 3085 ink px inside the box. The measure window x 1088-1255, y 1787-1880 holds the digits alone: the nearest dash ink sits 14 px left of the 5 at x 1082 and 12 px right of the 8 at x 1262, row 3's ink ends at y 1761 and row 5's starts at y 1902, and the four pixel lines just outside the box, column x 1096, column x 1250, row y 1792 and row y 1875, carry zero ink, so the box clips the glyphs tight on all four sides. IN WORDS 'FIFTY EIGHT': ten capitals in two groups, F I F T Y then E I G H T, with no guard dashes anywhere in the cell. The F's sit at x 1500-1538 and x 1608-1643, each a top bar, a left stem and a mid bar; the I's are plain verticals at x 1568-1575 and x 1847-1856; the first T is a bar x 1654-1693 at y 1804-1813 over a stem x 1669-1677 running to y 1859; the Y is a stem x 1740-1748 from y 1807 to y 1863 met by a flat left arm x 1700-1739 at y 1818-1826 and a flat right arm x 1760-1779 at y 1834-1839; the E at x 1788-1832 curves its top stroke down into the stem, carries a mid band at y 1837-1842 and closes along a bottom curve; the G at x 1872-1908 is a C body whose mid bar x 1888-1906 at y 1838-1842 ends in a tail x 1902-1907 descending to y 1864; the H at x 1926-1978 has two stems and a crossbar at y 1832-1836; the last T is a bar x 1979-2017 at y 1805-1810 over a stem x 2004-2013 running to y 1856. The letters span y 1804-1865 with a single stray ink pixel at x 2024, y 1805 and no other ink in the cell. Figures and words agree at 58. Ambiguity ruled: the trailing three-stroke group reads as an equals sign at low zoom, but this officer draws each dash as paired strokes and the group is punctuation, not a figure; the 8's two stacked closed loops rule out a 0, 6 or 9; the 5's closed left side rules out a 3, and its bowl on the right rules out a 2 and a 7, which the words cell settles independently with FIFTY EIGHT.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 58
+  },
+  {
+   "bbox": [
+    1138,
+    1902,
+    75,
+    83
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 3 =': one handwritten 3 at x 1138-1212, y 1902-1984, 75 px wide and 83 px tall, drawn as two left-opening arcs that meet at a cusp on the right with the left side of both arcs open. It is flanked by a leading pair of long dashes (x 983-1132 at y 1929-1941 and x 990-1125 at y 1952-1963) and a trailing pair (x 1232-1403 at y 1925-1934 and x 1244-1385 at y 1947-1959). There is no leading zero and no other digit in the cell. IN WORDS '= THREE =': T, H, R, E, E in hand capitals on one line spanning x 1581-1899, between a leading stroke pair at x 1471-1556 (y 1944-1969) and a trailing pair at x 1945-2051 (y 1936-1953). Figures and words agree at 3. Ambiguity ruled: at low zoom this 3 competes with 8, which also joins on the right, and with 5; the left side of both arcs is open with no closing stroke, which rules out 8, there is no flat top bar joined to a left stem, which rules out 5, and the words cell settles it independently at THREE. Second ambiguity: the T's crossbar is drawn long and slanted (x 1542-1611 at y 1905-1920) and overhangs its stem at x 1581-1588, so it reads as a leading dash at low zoom; it is the top of the T, not punctuation, and the real leading dash pair sits lower at x 1471-1556. Box method: the leading dash ends at x 1132 and the trailing dash starts at x 1232, so the window x 1136-1220 holds no dash ink and the box is the digit's own ink extent; column 1137 and column 1213 are empty, and rows 1901 and 1985 are empty.",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 3
+  },
+  {
+   "bbox": [
+    1125,
+    2011,
+    113,
+    80
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 111 =': three plain hand strokes '1' at x 1125-1139 y 2011-2090, x 1183-1192 y 2017-2084 and x 1226-1237 y 2024-2088, each a vertical with a small top flag and a bottom-right kick, flanked by hand guard dash pairs at x 989-1112 (y 2041-2074) and x 1262-1375 (y 2038-2063). IN WORDS '= ONE HUNDRED AND ELEVEN =': hand capitals on two lines with no guard dashes; line 1 'ONE HUNDRED' spans x 1444-2036 at y 1976-2051, line 2 'AND ELEVEN' spans x 1520-2004 at y 2045-2088, and the top stroke of the R of HUNDRED rises to y 1965 where it merges with the descender tail of row 5's words, which is row 5's ink, not this row's. Figures and words agree on 111. Ambiguity ruled: none. Row placement confirmed by the printed serial '6' at x 431-454 y 2033-2086 and the printed party code 'APC' at x 689-810 y 2015-2074. Box method: blue-minus-red ink extent inside window x 1116-1243 y 2005-2092 holding the digits only, guard dashes excluded; column 1124 and column 1238 are empty, and rows 2010 and 2091 are empty.",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 111
+  },
+  {
+   "bbox": [
+    1159,
+    2131,
+    14,
+    70
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 1 =': one handwritten 1 at x 1159-1172, y 2131-2200, 14 px wide and 70 px tall, drawn as a single bare vertical stroke that leans about 10 px to the right over its length, with no top flag, no foot serif and no closing stroke. There is no leading zero and no second digit in the cell. It is flanked by a leading dash pair (x 981-1117 at y 2156-2172 and x 978-1101 at y 2186-2194) and by a broken trailing set (x 1229-1301 at y 2174-2187, x 1242-1297 at y 2161-2164, x 1312-1332 at y 2159-2161, x 1358-1409 at y 2154-2159 and x 1318-1417 at y 2172-2178). IN WORDS '= ONE =': O at x 1639-1696 (58 x 78, closed loop), N at x 1716-1784 (69 x 69, two verticals joined by a diagonal and no crossbar) and E at x 1803-1852 (50 x 54, curved spine with top, middle and bottom arms), between a leading dash pair at x 1456-1572 (y 2157-2175) and x 1488-1591 (y 2174-2189) and a trailing pair at x 1932-2049 (y 2147-2164) and x 1944-2065 (y 2162-2177). Figures and words agree at 1. Ambiguity ruled: the stroke has no flag and no foot, so in isolation it is also the shape of a dash, of the letter I and of a badly drawn 7. It is not a dash, because the dashes in this cell are horizontal and 3 to 19 px tall while this mark is vertical and 70 px tall. It is not a 7, because the top of the stroke is a blunt start 9 px wide with no horizontal arm running left or right. The words cell settles it independently as ONE. Second ambiguity: a separate blob of 22 ink px at x 1191-1197, y 2160-2164 sits 18 empty columns (x 1173-1190) to the right of the stroke, so it is a stray pen dot and not a second digit, a decimal point or the tail of the stroke; it is excluded from the bbox and measured on its own in the measure file. Box method: window x 1150-1180, y 2120-2205 holds the stroke alone, the leading dash ends at x 1117 and the trailing marks begin at x 1229, column 1158 and column 1173 are empty, and rows 2130 and 2201 are empty.",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1155,
+    2226,
+    61,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1155-1215, y 2226-2307, 61 px wide and 82 px tall, 1850 ink px at fill 0.370, drawn as a closed loop with one empty counter and a right flank retraced as two parallel strokes (x 1199-1206 and x 1208-1213) that meet at the top at y 2226-2233 and again at y 2280-2288. It is flanked by a leading dash pair (x 999-1130 at y 2269-2284 and x 1003-1123 at y 2288-2304) and a trailing pair (x 1233-1407 at y 2256-2267 and x 1266-1413 at y 2282-2290). There is no leading zero, no second digit, no bar and no sign anywhere in the cell. IN WORDS 'ZERO', with no dashes and no digits: Z at x 1600-1711 (112 x 66, top bar spanning x 1612-1694, diagonal down to the left, bottom bar), a small e at x 1739-1806 (bowl with a long crossbar, its stroke trailing to x 1838), R at x 1855-1904 (87 x 80, vertical stem, closed bowl and leg down-right, its component merging with the O to x 1941) and O at x 1952-2013 (two arcs, x 1952-1971 and x 1992-2013, with a small gap between them at y 2238-2245). Figures and words agree at 0. Ambiguity ruled: a closed loop is also the shape of an 8. It is not 8, because there is no waist across the counter, the interior is empty from y 2235 to y 2300 at its full width, and there is no pinch and no second loop, and the words cell gives ZERO independently. Second ambiguity: the doubled right flank could be read as two overlapping zeros, that is 00. It is one glyph, because the two strokes are joined at y 2226-2233 and at y 2280-2288 and the whole figure is a single connected component of 1850 ink px, and the words read ZERO and not TWO ZEROS. Third ambiguity: the O of the words cell is open at the top, while the figure's loop is closed. The two are different glyphs, so this is not a conflict between the cells: one names the value and the other is the value. Box method: window x 1140-1224, y 2216-2315 holds the loop alone, the leading dash ends at x 1130 and the trailing dash begins at x 1233, column 1154 and column 1216 are empty, and rows 2225 and 2308 are empty.",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1154,
+    2348,
+    62,
+    78
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1154-1215, y 2348-2425, 62 px wide and 78 px tall, drawn as a single closed loop whose start and end overlap at the upper right. It encloses exactly one background region, x 1163-1210 y 2357-2418, 2218 px, which runs almost the full height of the glyph, and its left and right arcs never narrow into a waist, so it is a 0 and not an 8, 6 or 9. It is flanked by a leading pair of long dashes (x 997-1120 at y 2378-2392 and x 995-1107 at y 2396-2415) and a trailing pair (x 1277-1369 at y 2369-2377 and x 1265-1367 at y 2384-2396), and five small ink specks sit between the loop and the trailing dash, at x 1227-1234, x 1245-1246, x 1248-1263, x 1243-1262 and x 1268-1273, all in y 2376-2399, none wider than 20 px and none deeper than 4 px, which is dash ink and not a digit. There is no leading zero and no other digit in the cell. IN WORDS 'ZERO': Z, E, R and O in hand capitals on one line, Z at x 1625-1737 y 2347-2425, E at x 1756-1847 y 2361-2423, R at x 1865-1951 y 2350-2419, and O drawn as two arcs, a left arc at x 1968-1984 and a right arc at x 1997-2029, both spanning y 2347-2417 and open at the top where the pen lifted; there is no dash, hyphen or other punctuation anywhere in the words cell and no ink in columns 1450-1624. Figures and words agree at 0. Ambiguity ruled: the O's two arcs are one letter, not two marks, because neither arc is a straight vertical stroke, the pair spans 62 px wide by 71 px tall together, and read as two separate marks the word would carry five glyphs with no letter between R and the end. Second ambiguity: row 9's band also carries ink at x 2240-2582, a single connected pen mark 343 px wide and y 2312-2599 across several printed row rules; it is not part of the word, because columns 2030-2239 carry no ink at all, 210 empty columns between the O and that mark, and the mark crosses rows while the word does not. Box method: leading dash ink stops at x 1120 and the nearest mark to the right of the loop is the speck run starting at x 1227, so the search window x 1130-1220 y 2340-2433 holds the loop and nothing else; window border ink is 0 on all four sides, column 1153, column 1216, row 2347 and row 2426 are empty, and the tight box is the loop's own ink extent.",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1144,
+    2464,
+    59,
+    80
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1144-1202, y 2464-2543, 59 px wide and 80 px tall, drawn as a single closed loop whose start and end overlap at the upper left. It encloses exactly one background region, x 1153-1195 y 2473-2535, 2205 px, which runs almost the full height of the glyph, and the arcs do not narrow into a waist, so it is a 0 and not an 8, 6 or 9. It is flanked by a leading pair of long dashes (x 1009-1112 at y 2492-2515 and x 1007-1119 at y 2509-2531) and a trailing pair (x 1250-1379 at y 2488-2501 and x 1244-1377 at y 2500-2520), with a small separate speck at x 1232-1247 y 2500-2504, 16 px wide and 5 px deep, which is dash ink and not a digit. There is no leading zero and no other digit in the cell. IN WORDS 'ZERO': Z, E, R and O in hand capitals on one line, Z at x 1653-1737 y 2467-2537, E at x 1760-1851 y 2470-2535, R at x 1883-1963 y 2461-2535, and O drawn as two arcs, a left arc at x 1979-1996 and a right arc at x 1999-2029, both spanning y 2470-2539 and open at the top; there is no dash, hyphen or other punctuation in the words cell and no ink in columns 1450-1652. Figures and words agree at 0. Ambiguity ruled: the leading dashes of this row are heavier than row 9's and lie at y 2492-2531, which is high against the loop's y 2464-2543, so at low zoom the upper dash reads as a second stroke of the figure; its right end at x 1119 is 25 px clear of the loop's leftmost column 1144, with columns 1120-1143 empty, and it is thinner and horizontal while the loop is a closed ring. Second ambiguity: the big pen mark at x 2240-2582 y 2312-2599 that reaches into this row's band at x 2259-2299 is the same separate mark described in row 9, and columns 2030-2239 are empty in this row too, so it is not part of this word. Box method: leading dash ink stops at x 1119 and the nearest mark to the right of the loop is the speck run starting at x 1235, so the search window x 1125-1211 y 2455-2549 holds the loop and nothing else; window border ink is 0 on all four sides, column 1143, column 1203, row 2463 and row 2544 are empty, and the tight box is the loop's own ink extent.",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1152,
+    2578,
+    57,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1152-1208, y 2578-2661, 57 px wide and 84 px tall, drawn as a single continuous closed oval; its counter, the enclosed white space, is one region of 2048 px at x 1161-1201, y 2586-2652. The loop is flanked by a leading double dash (x 993-1113 at y 2600-2631 and x 998-1136 at y 2618-2651) and a trailing double dash (x 1238-1386 at y 2617-2645 and x 1249-1415 at y 2598-2631). The cell holds exactly five blue components, those four dashes and this loop: there is no leading zero and no second digit anywhere in the cell. IN WORDS 'ZERO': Z at x 1666-1758 y 2572-2639, E at x 1751-1836 y 2575-2646, R at x 1864-1946 y 2567-2645 and O at x 1957-2021 y 2579-2645, four hand capitals on one line with no dash mark before or after the word. That is where this row differs from rows 5 and 6 of the same sheet, whose words cells are bracketed by dashes: here the writer wrote the word bare, and the component scan finds four letter-size components and no wide flat stroke in the words cell. One speck of 9 ink px, 5 by 2 px, sits at x 1980-1984, y 2576-2577 just above the O and is too small to be a stroke or a letter. Figures and words agree at 0. Ambiguity ruled: a single closed loop with one counter is 0, not 8, because an 8 puts a second counter on the same stem, and not 6 or 9, because neither appears here with an ascender or a descender: the single counter is bounded by ink on all four of its sides, x 1161-1201 and y 2586-2652, and no stroke of the component leaves the oval on any side. The letter O of the words cell is drawn open at its upper left and encloses no background at all, so the writer's digit is closed and the writer's letter is open; that difference is the reason the digit is read as 0 and the letter as O. Box method: the leading dash ink stops at x 1136 and the trailing dash begins at x 1238, so the window x 1145-1229 holds the loop and nothing else; window border row y 2568, border row y 2669, border column x 1145 and border column x 1229 carry 0 ink, and the four lines immediately outside the box, column x 1151, column x 1209, row y 2577 and row y 2662, are empty as well. Ink stubs from the cell above sit at x 1151-1179 y 2539-2543 and belong to the row above the printed rule at y 2558-2560, not to this entry.",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1157,
+    2710,
+    55,
+    75
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1157-1211, y 2710-2784, 55 px wide and 75 px tall, drawn as a single continuous closed oval; its counter is one region of 1572 px at x 1169-1204, y 2720-2777. The loop is flanked by a leading double dash (x 997-1139 at y 2744-2775 and x 1004-1143 at y 2720-2750) and a trailing double dash (x 1247-1397 at y 2716-2747 and x 1258-1398 at y 2739-2762), and the cell holds exactly those five components, so there is no leading zero and no second digit. IN WORDS 'ZERO': Z at x 1662-1767 y 2693-2766, E at x 1768-1859 y 2685-2759, R at x 1880-1958 y 2684-2761 and O at x 1978-2037 y 2685-2759, four hand capitals on one line with no dash mark at either side of the word, which is the same bare form as row 11 and unlike rows 5 and 6. Figures and words agree at 0. Ambiguity ruled: the single-counter test settles the digit, since one closed loop with one enclosed region of background is 0 and an 8 would carry two, and the words cell settles it independently at ZERO. The letter O is again open at its upper left and encloses no background, so the open oval in the words cell is a letter and the closed oval in the figures cell is a digit. The written 0 also is not a dash and not a blank: a dash in this cell is a wide flat stroke of 140 px or more and this mark is 55 px wide with a closed outline, and a blank would be UNREAD rather than PRESENT. Box method: the leading dash ink stops at x 1143 and the trailing dash begins at x 1247, so the window x 1150-1234 holds the loop and nothing else; window border row y 2700, border row y 2792, border column x 1150 and border column x 1234 carry 0 ink, and the four lines immediately outside the box, column x 1156, column x 1212, row y 2709 and row y 2785, are empty as well. A 28 by 6 px ink stub at x 1162-1189, y 2656-2661 sits above the printed rule at y 2675-2677, in the cell above this one, and is not part of this entry.",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1160,
+    2820,
+    58,
+    79
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1160-1217, y 2820-2898, 58 px wide and 79 px tall, one connected component with exactly one enclosed background region, x 1169-1205 y 2834-2888, 1610 px, which runs from just under the top arc to just above the base arc and never narrows into a waist, so it is a 0 and not an 8, 6 or 9. It is flanked by a leading pair of long dashes (x 1002-1133 at y 2832-2862, 132 px, and x 1015-1135 at y 2851-2886, 121 px) and a trailing pair (x 1241-1406 at y 2835-2864, 166 px, and x 1260-1395 at y 2856-2885, 136 px), with one 2 px speck at x 1102 y 2845-2846 inside the leading pair, which is dash ink and not a digit. There is no leading zero and no other digit in the cell. IN WORDS 'ZERO': Z at x 1669-1761 y 2818-2885, 93 x 68, no enclosed region; E at x 1777-1867 y 2813-2884, 91 x 72, one enclosed region; R at x 1892-1971 y 2812-2887, 80 x 76, one enclosed region from the bowl; O at x 1977-2034 y 2814-2880, 58 x 67, one enclosed region, closed at the top. Four letters, no dash, hyphen or other punctuation, and columns 1450-1668 carry no ink, so nothing precedes the Z. Figures and words agree at 0. Ambiguity ruled: the loop competes with 8, 6 and 9 at low zoom, and one enclosed region that spans y 2834-2888 of a glyph that runs y 2820-2898 rules out 8, because an 8 carries two enclosed regions, and rules out 6 and 9, whose single enclosed region sits at one end of the glyph with a stem or a tail filling the other end; this glyph has an even top arc and an even base arc and no stem. Second ambiguity: the written O is closed and a closed O resembles an 8 at low zoom, but the letter is 58 x 67 with one enclosed region and no waist, so it is O. Box method: leading dash ink stops at x 1135 and the nearest mark to the right of the loop is the trailing dash at x 1241, so the window x 1140-1234 y 2812-2905 holds the loop and nothing else, and its four border rows and columns carry 0 ink.",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1169,
+    2935,
+    45,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1169-1213, y 2935-3016, 45 px wide and 82 px tall, the narrowest of these three rows, one connected component with exactly one enclosed background region, x 1177-1205 y 2944-3006, 1342 px, which spans 63 px of the 82 px glyph and never narrows into a waist, so it is a 0 and not an 8, 6 or 9. It is flanked by a leading pair of long dashes (x 985-1142 at y 2952-2987, 158 px, and x 1002-1151 at y 2967-3003, 150 px) and a trailing pair (x 1247-1402 at y 2944-2974, 156 px, and x 1262-1401 at y 2967-2987, 140 px). There is no leading zero, no speck between the loop and either dash, and no other digit in the cell. IN WORDS 'ZERO': Z at x 1677-1782 y 2936-3002, 106 x 67, no enclosed region; E at x 1784-1865 y 2934-3004, 82 x 71, one enclosed region; R at x 1894-1967 y 2927-3002, 74 x 76, two enclosed regions inside the letter; O at x 1978-2037 y 2929-3004, 60 x 76, open at the top where the pen lifted, so no enclosed region, plus a 1 px speck at x 1997 y 2931. Four letters, no dash and no punctuation, and columns 1450-1676 carry no ink, so nothing precedes the Z. Figures and words agree at 0. Ambiguity ruled: the loop is 45 px wide against 82 px tall, which at low zoom reads as a 1 or as a stroke of a 4; a 1 has no enclosed region, this glyph encloses 1342 px, and the enclosed region is bounded on all four sides by the glyph's own ink, so the digit is a 0. Second ambiguity: the O here is open at the top, and an open O resembles a C; the left arc begins at y 2930 at x 1985-1987 and the right arc at y 2929 at x 1999-2007, so the two ends stand 11 empty columns apart at the top of the letter and never close, the glyph sits between R and the end of the word, and a C there would spell ZERC, which is not a number, so it is O. Box method: leading dash ink stops at x 1151 and the nearest mark to the right of the loop is the trailing dash at x 1247, so the window x 1156-1229 y 2927-3023 holds the loop and nothing else, and its four border rows and columns carry 0 ink.",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1172,
+    3056,
+    56,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one handwritten 0 at x 1172-1227, y 3056-3137, 56 px wide and 82 px tall, one connected component with exactly one enclosed background region, x 1181-1220 y 3064-3127, 1895 px, which spans 64 px of the 82 px glyph, the largest enclosed area of the three rows, and never narrows into a waist, so it is a 0 and not an 8, 6 or 9. It is flanked by a leading pair of long dashes (x 992-1139 at y 3074-3106, 148 px, and x 1004-1151 at y 3092-3123, 148 px) and a trailing pair (x 1260-1401 at y 3063-3084, 142 px, and x 1256-1372 at y 3087-3110, 117 px), with a 5 x 4 px speck at x 1251-1255 y 3086-3089 inside the trailing pair, which is dash ink and not a digit. There is no leading zero and no other digit in the cell. IN WORDS 'ZERO': Z at x 1684-1795 y 3054-3126, 112 x 73, no enclosed region; E at x 1813-1893 y 3043-3119, 81 x 77, one enclosed region; R at x 1908-2002 y 3043-3129, 95 x 87, three small enclosed regions inside the letter and a leg that crosses the printed rule; O at x 2002-2062 y 3054-3128, 61 x 75, one enclosed region, closed. The R reaches x 2002 and the O begins at x 2002, so their column extents meet; they are separate connected components and the split was made on the column profile, not by eye. Four letters, no dash and no punctuation, and columns 1450-1683 carry no ink, so nothing precedes the Z. Figures and words agree at 0. Ambiguity ruled: the loop is the roundest of the three and an 8 would carry two enclosed regions, while this glyph carries one of 1895 px that runs y 3064-3127 with no cross-stroke between its top and bottom arcs, so it is 0. Second ambiguity: two 2 px specks of the row below sit at x 1922-1927 y 3138-3139 and x 1993-1998 y 3139, one pixel under the O; they are the tops of the next row's first letters, not a punctuation mark of this cell, because they lie below the printed rule at the foot of the row and outside the words extent recorded here. Box method: leading dash ink stops at x 1151 and the nearest mark to the right of the loop is the speck at x 1251, so the window x 1157-1239 y 3048-3144 holds the loop and nothing else, and its four border rows and columns carry 0 ink.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 0
+  }
+ ],
+ "ward": "ELEJIGBO 'A'"
+}
