@@ -148,6 +148,33 @@ optional extra is installed:
 
     pip install "ec8abench[test] @ git+https://github.com/andalabx/ec8abench"
 
+## Check C3 on the sentinel3 records
+
+`make check-c3` prints one C3 verdict line for every base record and every
+`.label.json` sibling in the records directory. It exits non-zero when a
+canonical artifact fails C3 or is stale against its base record. The checker
+needs the `jsonschema` package. Install it with `pip install jsonschema` if
+your interpreter does not have it, or pass an interpreter that has it with
+`PYTHON=<path>`.
+
+    make check-c3
+
+The default records directory is host-specific. It is
+`/home/pierce/work/naijaocr-bench/labels/sentinel3/records` in the source as
+committed. On any other machine, pass the records directory explicitly:
+
+    make check-c3 RECORDS_DIR=<path>
+
+You can also set the environment variable instead of the make variable:
+
+    EC8ABENCH_RECORDS_DIR=<path> make check-c3
+
+A passing run over the current bench records ends with these two lines. They
+are quoted from a real run:
+
+    SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+    PASS 20/20 canonical artifacts pass C3
+
 ## Layout
 
     ec8abench/            package: cli, scoring, schema, admissibility
