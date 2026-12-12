@@ -21,6 +21,21 @@ transcript behind it is `docs/SCORES_INSTALL_LOG.txt`.
 Python 3.9 or newer. The install builds with setuptools and pulls nothing at
 runtime.
 
+## Development
+
+`make wheel` builds the wheel and the sdist with `python3 -m build`, so a
+clean host needs the build package first. Install it from the pinned
+development requirements, then run the wheel target:
+
+    pip install -r requirements-dev.txt
+    make wheel
+
+The first command installs `build==1.6.1`, the version recorded for the
+T876 proof. The second command writes both distributions to `dist/`. The
+build backend in `pyproject.toml` (`setuptools>=77`) is fetched into an
+isolated build environment by `build` itself, so it is not listed in
+`requirements-dev.txt`.
+
 ## Score the 20 fixtures
 
     ec8abench score

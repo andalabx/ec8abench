@@ -1,0 +1,8 @@
+# Development dependencies for building distributions with `make wheel`.
+#
+# `make wheel` runs `python3 -m build --wheel --sdist`, so the build package
+# is the only tool that target needs. The build backend declared in
+# pyproject.toml (setuptools>=77) is fetched into an isolated build
+# environment by build itself and does not need to be installed here.
+# Pinned exactly so a clean host reproduces the recorded build version.
+build==1.6.1
