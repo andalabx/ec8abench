@@ -12,7 +12,7 @@ Twenty frozen synthetic fixtures ship inside the package, so the benchmark
 scores itself from a clean install with one command and no arguments. The
 published per-sheet and aggregate table is `docs/SCORES.md`; the clean-install
 transcript behind it is `docs/SCORES_INSTALL_LOG.txt`.
-- Published sentinel3 gold file (T860): `docs/evidence/gold/sentinel3.gold.jsonl`, 11 sheets (SENT3-05, SENT3-07, SENT3-08, SENT3-09, SENT3-10, SENT3-11, SENT3-15, SENT3-16, SENT3-17, SENT3-19, SENT3-20), sha256 `6437eb488b64dae4a07c87d740287076aef78c0a92f7d36f7d8d730a3ac54216`.
+- Published sentinel3 gold file (T868): `docs/evidence/gold/sentinel3.gold.jsonl`, 11 sheets (SENT3-05, SENT3-07, SENT3-08, SENT3-09, SENT3-10, SENT3-11, SENT3-15, SENT3-16, SENT3-17, SENT3-19, SENT3-20), sha256 `a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba`.
 
 ## Install
 

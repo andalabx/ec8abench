@@ -144,7 +144,7 @@ git ls-remote https://github.com/andalabx/ec8abench.git refs/heads/main
 
 curl -fsSL -o sentinel3.gold.jsonl https://raw.githubusercontent.com/andalabx/ec8abench/96e34205632828f14f841df91401bf4c769787c3/docs/evidence/gold/sentinel3.gold.jsonl
 sha256sum sentinel3.gold.jsonl
-# 6437eb488b64dae4a07c87d740287076aef78c0a92f7d36f7d8d730a3ac54216  sentinel3.gold.jsonl
+# a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba  sentinel3.gold.jsonl
 
 # Per sheet (split from the published gold by sheet_id, then identity-scored):
 /tmp/t864-fresh/venv/bin/ec8abench score -g SENT3-05.gold.jsonl -p SENT3-05.gold.jsonl --json --out SENT3-05.identity.json
@@ -163,7 +163,7 @@ sha256sum sentinel3.gold.jsonl
 /tmp/t864-fresh/venv/bin/ec8abench score -g sentinel3.excl19.gold.jsonl -p sentinel3.excl19.gold.jsonl --json --out agg10_excl19.json
 ```
 
-Gold file: `docs/evidence/gold/sentinel3.gold.jsonl` at commit `96e34205632828f14f841df91401bf4c769787c3` (T860). Gold sha256: `6437eb488b64dae4a07c87d740287076aef78c0a92f7d36f7d8d730a3ac54216` (227219 bytes, 11 lines). Installed package commit: `96e34205632828f14f841df91401bf4c769787c3`, ec8abench 1.0.0.
+Gold file: `docs/evidence/gold/sentinel3.gold.jsonl` at commit `96e34205632828f14f841df91401bf4c769787c3` (T860). Gold sha256: `a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba` (227379 bytes, 11 lines). Installed package commit: `96e34205632828f14f841df91401bf4c769787c3`, ec8abench 1.0.0.
 
 ### 7.2 Per-sheet identity rows and total
 

@@ -2,8 +2,8 @@
   "entries": [
     {
       "line": 1,
-      "line_bytes": 23237,
-      "line_sha256": "05b21e3848a9a09c81bf6cb592b0616dabc60962af7030984a21aa4e1111bfd8",
+      "line_bytes": 23238,
+      "line_sha256": "e648b95ba9b41f5513014a322378ef3a243ba89ccd0843cacdad38ee4529bb8c",
       "sheet_id": "SENT3-05",
       "source_bytes": 24753,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-05.label.json",
@@ -11,8 +11,8 @@
     },
     {
       "line": 2,
-      "line_bytes": 10891,
-      "line_sha256": "4807b0ae452e5bd7a6f27d4495c846017501bb6585523c3a2084f486ac02d8f5",
+      "line_bytes": 10892,
+      "line_sha256": "b6c9dbb89cf08ec20275041b06c1dbddd676a864aa4cf223f58382e36c84a6fb",
       "sheet_id": "SENT3-07",
       "source_bytes": 12938,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-07.label.json",
@@ -20,8 +20,8 @@
     },
     {
       "line": 3,
-      "line_bytes": 18176,
-      "line_sha256": "763b9c8805af75a37238d0a1bd32548450926fa07845451ea3390761dc208cb1",
+      "line_bytes": 18177,
+      "line_sha256": "e05bedd0932ae02f6f9ca55de33e03cf26fff65e28ae2cecd33dede9b46a080d",
       "sheet_id": "SENT3-08",
       "source_bytes": 20223,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-08.label.json",
@@ -29,8 +29,8 @@
     },
     {
       "line": 4,
-      "line_bytes": 24959,
-      "line_sha256": "95af5213077f69747355519c728b05e280cba2f4ba9197101673591c4c7e7f1b",
+      "line_bytes": 24960,
+      "line_sha256": "720241d706a8907acafbde1e79f7abeff743e3b513b0c024d24bddcacf5035b4",
       "sheet_id": "SENT3-09",
       "source_bytes": 27006,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-09.label.json",
@@ -38,8 +38,8 @@
     },
     {
       "line": 5,
-      "line_bytes": 30677,
-      "line_sha256": "fba836b52ee24cf9bd12cef58a3e7731787c559bd5a2947208e0cc9edc3a61fd",
+      "line_bytes": 30678,
+      "line_sha256": "4dc9568a64133e2c3ef898dedd1c1d4e2a8c9599040b4dbc94e79fd6bf74cdc8",
       "sheet_id": "SENT3-10",
       "source_bytes": 32724,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-10.label.json",
@@ -47,8 +47,8 @@
     },
     {
       "line": 6,
-      "line_bytes": 21754,
-      "line_sha256": "121808b820a6d03654414de455ffcd8100ebe12f9db2e2f42013c89d0dc9887a",
+      "line_bytes": 21755,
+      "line_sha256": "cb4c4b89401da48f1a943a3ae92d2a43cb99b1eedcf783586e5f69f33b14d197",
       "sheet_id": "SENT3-11",
       "source_bytes": 23801,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-11.label.json",
@@ -56,8 +56,8 @@
     },
     {
       "line": 7,
-      "line_bytes": 11048,
-      "line_sha256": "96094f186a47c460a936a29cb31fa6f1010cc9a5bc9655478a7f4b1c94dbb3d0",
+      "line_bytes": 11097,
+      "line_sha256": "ed788a7c977f01338dae99a12272551ea1faf5142d4a38c26830098d53a697c7",
       "sheet_id": "SENT3-15",
       "source_bytes": 13143,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-15.label.json",
@@ -65,8 +65,8 @@
     },
     {
       "line": 8,
-      "line_bytes": 33995,
-      "line_sha256": "52d6fcf293d47919c28921f5f9462e0a9061850ca4a5a4d46c4420a6b935e9b7",
+      "line_bytes": 33996,
+      "line_sha256": "6b16bb4ad641f2b0302d31859283c0dbba56633be743a074e3bccffa77ef7fa4",
       "sheet_id": "SENT3-16",
       "source_bytes": 36042,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-16.label.json",
@@ -74,8 +74,8 @@
     },
     {
       "line": 9,
-      "line_bytes": 10513,
-      "line_sha256": "53e5ef2388e059c2b2b4ed24373ed543bcfd39060a90b85b355e0ea34cef0ed3",
+      "line_bytes": 10514,
+      "line_sha256": "c5d57ef380dacbbd420db665300e49cbfb4c079395e404d6ed1163c14ede8fa3",
       "sheet_id": "SENT3-17",
       "source_bytes": 12560,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-17.label.json",
@@ -83,17 +83,17 @@
     },
     {
       "line": 10,
-      "line_bytes": 12660,
-      "line_sha256": "9e537d496652bb05340f317cb07ecdd3ee9dd824ca84dc4b72a713e706c19f4d",
+      "line_bytes": 12731,
+      "line_sha256": "05cfad31f6c489a296995a08493ab241f0913bcfdd2aa237c91994e0f47bb501",
       "sheet_id": "SENT3-19",
-      "source_bytes": 14481,
+      "source_bytes": 14482,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-19.label.json",
-      "source_sha256": "38018f16912432c91b59dfa5b1ffd13af34fa507a5a5c9b154ef0ec06a77bd1a"
+      "source_sha256": "21b494eb7ee2412ff81154a276402253049cae16929710eb353e48ad14604eec"
     },
     {
       "line": 11,
-      "line_bytes": 29298,
-      "line_sha256": "eb44e8a9580b20aaad0c332d9b6df9ca973643a49040286fda0fe32d1efe3851",
+      "line_bytes": 29341,
+      "line_sha256": "f4b133ae47597bf223fd4ba30a9fbaa5d0c238a74f46ddb800048d9e8f57c741",
       "sheet_id": "SENT3-20",
       "source_bytes": 30679,
       "source_path": "/home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-20.label.json",
@@ -102,5 +102,5 @@
   ],
   "gold_lines": 11,
   "gold_path": "/home/hopkins/work/ec8abench-contrib/sentinel3.gold.jsonl",
-  "gold_sha256": "6437eb488b64dae4a07c87d740287076aef78c0a92f7d36f7d8d730a3ac54216"
+  "gold_sha256": "a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba"
 }

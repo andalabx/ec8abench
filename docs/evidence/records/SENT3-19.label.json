@@ -196,7 +196,7 @@
       ],
       "ink": "hand",
       "note": "IN FIGURES cell carries a single violet ballpoint dash mark \u2014 no glyph component \u2014 spanning [977,2764,136,24], composed of contiguous blue-minus-red ink over x=977-x=1112; IN WORDS cell carries a short violet ballpoint dash mark spanning approximately [1552,2758,77,16]. Both dashes are identical in ink type (blue-minus-red mask: (B-R)>12, (B-G)>8, lum<185) and differ from positions 9-10 cancellation strokes by shape (horizontal tally-like stroke rather than diagonal). Per ANNOTATION_NOTES.md Sheet 06 section 4, a single dash marks zero and PRESENT; written figure confirmed by matching dash in words cell. Measured with published mask on fixed window figures x900-1400, words x1400-1900; tight box verified 0-ink-on-all-four-sides (just-out L=0 R=0 T=0 B=0).",
-      "party": "PRP",
+      "party": "NNPP",
       "position": 11,
       "state": "PRESENT",
       "votes": 0
@@ -210,7 +210,7 @@
       ],
       "ink": "hand",
       "note": "IN FIGURES cell carries a single violet ballpoint dash mark \u2014 no glyph component \u2014 spanning [982,2895,140,29], densest rows y=2895-2905 with ink tapering to sparse pixels at y=2923; IN WORDS cell carries a short violet ballpoint dash mark spanning approximately [1553,2875,85,16]. Same ink type as PRP row (blue-minus-red mask: (B-R)>12, (B-G)>8, lum<185), horizontal tally-style stroke not diagonal. Per rule 3.1 single dash = zero PRESENT; words cell dash corroborates. Measured on published mask; tight bbox verified 0-ink-on-all-four-sides (just-out L=0 R=0 T=0 B=0). Ink density concentrated lower in band vs row 11 consistent with slanted sheet rendering.",
-      "party": "SDP",
+      "party": "PRP",
       "position": 12,
       "state": "PRESENT",
       "votes": 0
