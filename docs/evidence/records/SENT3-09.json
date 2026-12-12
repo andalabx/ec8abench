@@ -1,0 +1,238 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "hopkins",
+   "finished_at": "2026-12-09T21:11:07Z",
+   "minutes": 151.8,
+   "pass": 1,
+   "started_at": "2026-12-09T18:39:16Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "filename": "sheet_09.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T23:04:29Z",
+  "rows_filled_observed": true
+ },
+ "id": 9,
+ "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/608/6948/96602/c861a751-5b3f-485f-8712-a52d97758ce2.jpg",
+ "lga": "EGBEDORE",
+ "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000797. The printed polling unit reads EGBEDORE / AWO/ABUDO / BAPTIST DAY PRY. SCHOOL, AWO. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 308. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 9 and were NOT transcribed here.",
+ "puCode": "29/09/01/001",
+ "puName": "BAPTIST DAY PRY. SCHOOL, AWO",
+ "rows": [
+  {
+   "bbox": [
+    1329,
+    1549,
+    163,
+    66
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '2 3 6' as three separate glyphs between two dash pairs: 2 = top bar x1334-1368 at y1552-1557 with its stem x1364-1368 down to y1577 and a detached base x1329-1354 at y1594-1607; 3 = x1395-1433, y1549-1614, its lower tail ending in a speck at x1428-1429 on y1614; 6 = x1466-1491, y1561-1605. The leading dash pair ends at x1303 and the trailing pair runs x1504-1567. IN WORDS 'TWO THIRTY SIX'. Ambiguity: the 2 is drawn smaller and higher than the other two glyphs and its base is detached, and the gaps between glyphs (28 px and 33 px) are wide, so at low zoom the cell reads as '36' with a stray mark in front of it. The words cell 'TWO THIRTY SIX' fixes the value at 236; the window x1305-1499 was chosen because it holds no dash ink (0 px in x1304-1329 and x1496-1503), so the box is digits only.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 236
+  },
+  {
+   "bbox": [
+    1365,
+    1634,
+    58,
+    65
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed loop '0' at x1365-1422, y1634-1698, between two dash pairs (leading x1247-1318, trailing x1446-1528). IN WORDS 'ZERO'. Ambiguity: the loop closes at the base with a flourish that sweeps down-right to x1393 at y1698, and the bottom of the loop is faint in places, so a tighter threshold leaves a 1 px gap at the bottom right; the loop closes at both thresholds tried. This is a written zero, not a blank: an empty cell would be UNREAD, and a visible oval is present. The window x1361-1443 holds no dash ink (0 px in x1330-1360 and x1424-1445).",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1380,
+    1719,
+    64,
+    73
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '2', one figure between two dash pairs: leading dashes x1255-1349 y1730-1751 and x1260-1356 y1763-1780, trailing dashes x1441-1556 y1728-1735 and x1444-1558 y1758-1770. The digit's own ink runs as an upstroke from x1380 y1737 into a closed head loop x1386-1419 y1719-1730 that closes at y1722-1723, then down the right of the loop through x1408-1418 and along a stem that drifts left to x1401 y1766, then a foot that branches once at y1770 into a stroke sweeping right to x1443 y1786 and a tail running down-left to x1380 y1791 across the printed rule at y1790-1791. IN WORDS 'Two' in three clusters: T at x1664-1775 with its crossbar at y1729-1735 and a stem running down to y1788, w at x1774-1836, and o at x1849-1890 as a closed ring with no crossbar, with no dash and no tick after it. The two cells agree, so votes 2. Ambiguity: at 2x to 4x the closed head loop plus the right-sweeping foot read as two stacked bowls, so the figure can look like a 3; at 10x the head is one closed loop with a single stem leaving it and the foot has one branch point and no second bowl, and the words cell's o is a closed ring rather than an E, which rules out THREE. The 3-like reading is recorded here rather than dropped so a reviewer can check the same pixels. A second ambiguity is the foot's tail crossing the printed rule at y1790-1791: the published threshold drops those rows, so the published-threshold box ends at y1789 and is 2 px shorter, while the union threshold keeps them because the pixels there are violet pen ink (rgb 85,71,86 at x1382 y1791) and the rule itself is neutral (rgb 125,116,111, B-G -5). Box overlap: the trailing upper dash begins at x1441 and the digit's foot reaches x1443 at y1786, so this rectangle also holds 15 px of that dash at x1441-1443 y1729-1734; the dash is a separate ink component and only the rectangle overlaps it, not the stroke.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    1382,
+    1831,
+    38,
+    35
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '6', a handwritten closed-loop digit with an upper stem curving from top-right down into the loop body; no leading or trailing dashes flank the figure; IN WORDS 'SIX' with three letter clusters: 'S' at x1716-1722 forming a serpentine curve (top-sweep-left, middle-crossing, bottom-hook-left), 'I' at x1760+ as a vertical stroke (detected only by relaxed mask), and 'X' at x1780-1796 as two crossing diagonal lines (detected only by relaxed mask). The S and X are clear with standard mask density >0.3; the I is fainter with standard mask density ~0.1. Ambiguity: the upper portion of the figure bbox extends to y1760 where stray ink from row 3 (AAC trailing mark) overlaps the x-range; the gap between y1788 and y1831 is clean (only 1 pixel of ghost connection at x1383), confirming the main loop at y1831-1865 as the legitimate figure body. Dashes/lines run horizontally near y1819-1850 in x1470+ bridging toward the words area, consistent with the sheet's convention of using horizontal marks around the numeric field.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 6
+  },
+  {
+   "bbox": [
+    1378,
+    1890,
+    68,
+    76
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1378-1445, y1890-1965, sitting between two cage-dash pairs: leading strokes at x1246-1319 (y1913-1922) and x1249-1314 (y1958-1966), trailing strokes at x1521-1572 (y1909-1915) and x1521-1580 (y1943-1953), with a slanted lower run x1448-1517 (y1952-1961). The cell holds one glyph and no other digit. IN WORDS 'ZERO'. Ambiguity: the right arc of the oval is faint, so at the tight threshold the loop is broken for about 35 px between y1910 and y1922 and the closure rests on the pen-start blob at the top (y1890-1900) and the base sweep (y1958-1964); at the looser threshold the loop closes, and the words cell 'ZERO' rules out a blank. The trailing dash's faint left tip comes within 2 px of the oval at the loose threshold (ink at x1446-1448) but is absent at the tight threshold (0 px in x1446-1447), so the box is digits only and its right edge sits 3 px clear of the nearest dash ink at x1449. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1384,
+    1974,
+    85,
+    85
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '6 2' as two glyphs. The 6 is an ascender running from x1404, y1974 down-left to x1386, y2008 and closing into a bowl x1384-1424, y2010-2057 whose base closes at x1388-1394, y2054-2058. The 2 has a looped head opening at x1460-1466, y1986-1998, a diagonal descending left to x1426, y2050, and a base stroke at x1414-1446, y2014-2034. Between two cage-dash pairs: leading strokes x1256-1335 (y1984-2001) and x1257-1359 (y2030-2051), trailing strokes y1995-1999 from x1487 to x1560 and a slanted lower run x1516-1577 (y2033-2043). IN WORDS 'SIXTY TWO'. Ambiguity: the 2 is drawn in a looped cursive form whose head reads as a Z or a 7 at low zoom, and the 6's ascender begins 3 px below the printed row rule at y1970-1972, so a crop that clips the top turns the 6 into a '0' with a stray stroke. The two-glyph structure and the words cell 'SIXTY TWO' fix the value at 62. The 2's base fades at its right tip: the loose threshold carries it to x1475 and the tight one to x1468, so the box's right edge is 7 px tighter than the loosest read, inside the documented +-10 px band. The 6's bowl ends at y2058, 1 px clear of the printed rule at y2060.",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 62
+  },
+  {
+   "bbox": [
+    1389,
+    2066,
+    76,
+    85
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1389-1464, y2066-2150: one connected component whose ring encloses a 3519 px hole, drawn leaning right and closed by a thick overlap at the top (y2066-2073) where the pen started and stopped. No ascender, no descender, no tail. The flanking cage dashes are separate components outside the box: leading strokes x1248-1363 (y2128-2149) and x1261-1358 (y2087-2097), trailing strokes x1472-1580 (y2117-2128) and x1474-1567 (y2086-2092), so the nearest ink sits 26 px clear on the left and 8 px on the right. IN WORDS 'ZERO', four components at x1727-1792 (y2085-2136), x1809-1871 (y2075-2126), x1873-1917 (y2072-2135) and x1910-1959 (y2071-2124), the last of them 208 px short of the printed rule at x2168 that closes the words column. Ambiguity: the row above (APC, 62) writes its last stroke through the rule at y2058 and a separate 14 x 3 px piece of that stroke lands at x1395-1408, y2062-2064, one blank pixel row (y2065) above this figure's top; that piece connects upward to row 6's 2, so it is excluded from the box and not read as a stroke of this glyph. A closed ring alone could be a 6, a 9 or a 0; a 6 and a 9 both need an ascending stroke, this ring has none, and the words cell reads 'ZERO', so the figure is 0. The base of the loop runs 2 px onto the printed row rule at y2148-2150, so the bottom edge of the box is the rule line rather than blank paper. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1383,
+    2163,
+    84,
+    73
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1383-1466, y2163-2235: one connected component whose ring encloses a 3150 px hole, drawn leaning right and closed by the pen overlap at the top (y2163-2174). No ascender, no descender, no tail. The flanking dashes are separate components: leading x1256-1349 (y2223-2237) and x1259-1344 (y2172-2183), trailing x1470-1565 (y2178-2183) and x1482-1586 (y2213-2223). The nearest ink is 34 px clear on the left and 4 px on the right, that right-hand gap being the tightest separation of the two rows: the trailing dash's left tip is at x1470 and the columns x1467-1469 between the box and that dash hold 0 ink pixels, so the dash is not part of the figure and the figure is not clipped. IN WORDS 'ZERO', five components because the middle bar of the E is detached from its bowl: x1744-1821 (y2177-2224), x1831-1896 (y2177-2233), x1841-1888 (y2195-2205), x1897-1947 (y2166-2231) and x1943-1990 (y2164-2223), the last of them 181 px short of the printed rule at x2172 that closes the words column. Ambiguity: the ring closes, and a 6 or a 9 close as well, so the value rests on the absent ascender and descender and on the words cell 'ZERO'. The Z is the widest letter at 78 px and its top bar sits at y2177, level with the top of the E, so it is a Z and not the 2 that a looped hand can produce. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1392,
+    2244,
+    82,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1392-1473, y2244-2327: one connected component of 1292 ink px whose ring encloses a 3777 px hole, drawn in one stroke that starts at the top (first pixel x1433, y2244) and closes with a thickened overlap across y2245-2256 where the pen stopped. No ascender above the ring, no descender below it, no crossbar and no tail. The outline reaches its left-most column x1392 over y2288-2304 and its right-most x1473 over y2272-2287, and the base closes at y2327 between x1422 and x1433. The four flanking cage dashes are separate components and all lie outside the box: leading upper x1260-1340 (y2268-2280), leading lower x1266-1367 (y2313-2327), trailing upper x1488-1571 (y2264-2274) and trailing lower x1477-1572 (y2307-2316). The nearest ink is the trailing lower dash at x1477, three blank columns (x1474-1476) from the box, with 24 px of blank paper on the left. IN WORDS 'ZERO', four letter components at x1761-1825 (y2266-2327), x1830-1899 (y2266-2324), x1903-1949 (y2264-2328) and x1952-1993 (y2257-2312), the last of them 183 px short of the printed rule at x2176 that closes the words column; the word carries no dash on either side and nothing else is written in the cell. Ambiguity: position 8 above is its own closed ring, whose base is the component x1400-1444, y2225-2235; rows 2236-2243 hold 0 ink across the figure column, and the printed rule between the two rows sits at y2239 inside that blank band, so no part of the figure above can be a stroke of this glyph and this figure, unlike position 7, does not touch its rule. A closed ring alone could be a 6, a 9 or a 0; a 6 and a 9 both need an ascending stroke and this ring has none, and the words cell reads 'ZERO', so the figure is 0. No violet stamp ink and no second written entry appears in the cell; the only non-pen dark pixels inside the window are paper-hued shading (median B-G about -5), which is in neither mask and adds nothing to the box. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1397,
+    2332,
+    79,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1397-1475, y2332-2415: one connected component of 1272 ink px whose ring encloses a 3506 px hole, drawn in one stroke from a pen start at x1446-1449, y2332 that thickens into an overlap across y2332-2341. No ascender above the ring, no descender below it, no crossbar and no tail. The left arc reaches its left-most column x1397 over y2383-2394, the right arc its right-most x1475 over y2364-2367, and the base closes at y2415 between x1422 and x1438. The four flanking cage dashes are separate components outside the box: leading upper x1272-1361 (y2362-2377), leading lower x1265-1375 (y2413-2427), trailing upper x1484-1573 (y2348-2355) and trailing lower x1495-1599 (y2391-2403). The nearest ink is the trailing upper dash at x1484, eight blank columns (x1476-1483) from the box, with 21 px of blank paper on the left. IN WORDS 'ZERO', four letter components at x1779-1851 (y2356-2418), x1854-1923 (y2353-2414), x1925-1972 (y2352-2409) and x1968-2009 (y2354-2405), the last of them 167 px short of the printed rule at x2176 that closes the words column; the word carries no dash on either side and nothing else is written in the cell. Ambiguity: this ring's top is 1 px below the printed rule at y2331, and position 9's ring closes at y2327 above that rule, with rows 2329-2331 holding 0 ink across the whole figures and words cells, so neither figure crosses that rule and no stroke is shared between them. A closed ring alone could be a 6, a 9 or a 0; a 6 and a 9 both need an ascending stroke and this ring has none, and the words cell reads 'ZERO', so the figure is 0. No violet stamp ink and no second written entry appears in the cell; the only non-pen dark pixels inside the window are paper-hued shading (median B-G about -5), which is in neither mask and adds nothing to the box. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1408,
+    2427,
+    78,
+    85
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1408-1485, y2427-2511: one connected component whose ring encloses a 3583 px hole, drawn leaning right and closed by a thick overlap at the top (y2427-2434) where the pen started and stopped. No ascender, no descender, no tail. The flanking cage dashes are separate components and all outside the box: leading x1261-1378 (y2445-2471) and x1276-1392 (y2488-2511), trailing x1489-1562 (y2443-2449) and x1489-1571 (y2489-2495), so the nearest ink sits 16 px clear on the left and 4 px on the right, the columns x1486-1488 between the box and the trailing dash holding 0 ink. IN WORDS 'ZERO', four letter shapes: Z at x1776-1860 (y2456-2501), E joined to the R by its long middle bar as one component x1864-1960 (y2437-2500), the bar's leading half detached at x1876-1907 (y2471-2475), and O at x1959-2011 (y2438-2495); the last stroke ends 155 px short of the printed rule at x2166 that closes the words column. Ambiguity: a closed ring alone could be a 6, a 9 or a 0, and a 6 or a 9 needs an ascending or descending stroke that this ring does not have, while the words cell says ZERO, so the two cells agree on 0 and neither was read from the other. A dash-like stroke at x1265-1375, y2415-2430 crosses the row rule at y2423 and connects upward to row 10's figure, so it belongs to row 10 and lies outside this box and outside this row's window. Nothing touches a printed rule: the ring's crown is 4 px below the rule at y2423 and its base 4 px above the rule at y2515. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1404,
+    2524,
+    74,
+    75
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1404-1477, y2524-2598: one connected component whose ring encloses a 2972 px hole, drawn leaning right and closed by the pen overlap at the top (y2524-2532). No ascender, no descender, no tail. The flanking dashes are separate components and all outside the box: leading x1266-1364 (y2541-2553) and x1286-1384 (y2576-2592), trailing x1485-1575 (y2529-2541) and x1507-1594 (y2562-2582), so the nearest ink is 20 px clear on the left and 8 px on the right, the columns x1478-1484 holding 0 ink. IN WORDS 'ZERO' in three ink components because the Z and the E touch: Z+E x1788-1927 (y2536-2601), R x1930-1969 (y2527-2592), O x1972-2013 (y2532-2588), the last stroke ending 153 px short of the printed rule at x2166 that closes the words column. Ambiguity: the Z is joined to the E, so a component count of three stands for four letters, and the same closed oval that a 6 or a 9 would also produce is settled as 0 by the words cell, which reads ZERO. The ring's crown is 9 px below the printed rule at y2515 and its base 11 px above the rule at y2609, so no printed rule enters the box. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1392,
+    2624,
+    70,
+    72
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1392-1461, y2624-2695: one connected component of 1063 ink px enclosing a 2681 px hole. The crown is x1434-1438 at y2624, where the pen starts and closes the ring on itself with a thickened overlap across y2624-2631; the left arc reaches its left-most column x1392 over y2666-2675, the right arc its right-most x1461 over y2653-2661, and the base closes at y2695 between x1422 and x1430. No ascender above the ring and no descender below it, so shape alone cannot make it a 6 or a 9. The four flanking cage dashes are separate components and all lie outside the box: leading x1267-1352 (y2640-2655) and x1273-1376 (y2690-2700), trailing x1483-1568 (y2631-2636) and x1472-1574 (y2678-2688); the nearest ink of any other stroke is the tip of the trailing lower dash at x1472-1474, y2684-2688, 16.1 px from the ring, 10 blank columns from the box. The 1 px frame around the box carries 0 ink on all four sides in both masks. IN WORDS 'ZERO', four letters in three ink components because the E's lower arm runs into the R: Z x1795-1871 (y2636-2699), E+R x1869-1972 (y2624-2695), O x1972-2013 (y2623-2679, 42 px wide). The word ends 153 px short of the printed rule at x2166 that closes the words column, carries no dash on either side, and nothing else is written in the cell. Ambiguity: a closed ring alone is a 0, a 6 or a 9, and the words cell is what settles it at 0; the cells were read independently, figures first, and they agree. No ink touches a printed rule: 14 blank rows separate the crown from the rule at y2609 and 8 separate the base from the rule at y2704. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1398,
+    2715,
+    88,
+    86
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single closed oval '0' at x1398-1485, y2715-2800: one connected component of 1388 ink px enclosing a 4154 px hole. The crown runs x1445-1459 at y2715 and the stroke closes on itself with a thickened overlap across y2715-2721; the left arc reaches its left-most column x1398 over y2769-2773, the right arc its right-most x1485 at y2748, and the base leaves fragments at x1422-1435, y2798-2799 and one last pixel at x1430, y2800. No ascender and no descender. The four cage dashes are separate components outside the box: leading x1280-1358 (y2729-2750) and x1283-1382 (y2771-2789), trailing x1496-1586 (y2720-2730) and x1506-1599 (y2757-2778); the nearest is the leading lower dash at 16.0 px. IN WORDS 'ZERO': Z x1786-1855 (y2730-2786), E and R joined x1855-1959 (y2726-2785), O x1972-2018 (y2720-2779); the word ends 148 px short of the rule at x2166, with no dash on either side. Ambiguity: the ring's base rests on the printed rule line at y2800, where the declared mask holds 15 pen px inside x1380-1500 and the published mask holds 0, so that ink is pen and not printing (the printed lines read 0 mask px at y2609 and y2704). Position 15's figure crown begins on the same row 21 px to the right of this ring's last pixel (x1430 against x1451 at y2800) and 6.3 px away as ink, in a separate component, so the 16 px of ink on the frame below this box belong to the row below, not to this stroke. A closed ring is a 0, a 6 or a 9 and only the words cell settles it; the cells agree on 0. A written zero is PRESENT with votes 0; an empty cell would be UNREAD.",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1424,
+    2800,
+    79,
+    110
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES a single '2' at x1424-1502, y2800-2909: one connected component of 1149 ink px with no enclosed hole. The crown runs x1451-1464 at y2800 and opens a rounded head that widens to x1448-1470 by y2810; the head stays open, so there is no ring to read. From x1472, y2820 the stroke falls as a long diagonal, reaching its left-most column x1424 over y2819-2828 and running on to y2891; at y2892-2904 it turns into a rightward base bar that reaches its right-most x1502 at y2902; it ends in a short tail dipping to x1429-1435 at y2909. Rounded head, diagonal, rightward base with a tail is a 2 and not a 7, which has a flat top bar and no base bar. The four cage dashes are separate components outside the box: leading x1271-1398 (y2820-2833) and x1293-1408 (y2860-2875), trailing x1482-1592 (y2811-2820) and x1508-1609 (y2859-2872); the nearest ink of another stroke is the trailing upper dash, 5.0 px away. IN WORDS 'Two': capital T with its bar x1766-1860 at y2817-2822 and stem x1820-1830 down to y2883; lowercase w from x1851 to x1919, its last upstroke rising to y2827; lowercase o at x1931-1976. The word ends 190 px short of the rule at x2166, carries no dash on either side, and nothing else is written in the cell. Ambiguity: this is the only one of the three figures that crosses a printed rule. Its crown starts on the rule row y2800 and its tail crosses the rule at y2896 and reaches 13 px below it, into the next printed band; on both rows the declared mask holds pen ink (15 and 44 px) while the published mask holds 0, so the ink is pen and not printing, and the tail is connected to the base and sits 20 px above the next row's first ink at y2929, which makes it this figure's. The box therefore spans the rule line. The 1 px frame around the box carries 0 ink of this figure; what sits on it is row 14's base above (7 px, 8.1 px away) and this row's own trailing dash to the right (5 px, 5.0 px away). A 2 in the figures cell and 'Two' in the words cell agree. A written 2 is PRESENT with votes 2.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 2
+  }
+ ],
+ "ward": "AWO/ABUDO"
+}

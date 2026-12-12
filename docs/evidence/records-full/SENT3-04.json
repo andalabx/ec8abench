@@ -1,0 +1,317 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T08:14:40Z",
+   "minutes": 120.7,
+   "pass": 1,
+   "started_at": "2026-12-09T06:14:00Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": false,
+  "rows_sum_matches_total_valid": true,
+  "valid_plus_rejected_matches_cast": false
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "AYEDIRE",
+  "party_count_observed": 15,
+  "pu_code": "29/04/01/001",
+  "state": "Osun",
+  "ward": "OLUPONNA  1"
+ },
+ "created_at": "2026-12-09T09:12:00Z",
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2510,
+    933,
+    154,
+    75
+   ],
+   "ink": "hand",
+   "note": "summary line 2, Number of Accredited Voters; figures only, the form prints no words line here",
+   "state": "PRESENT",
+   "value": 453
+  },
+  "rejected": {
+   "bbox": [
+    2499,
+    1257,
+    99,
+    73
+   ],
+   "ink": "hand",
+   "note": "summary line 6, Number of Rejected Ballots",
+   "state": "PRESENT",
+   "value": 30
+  },
+  "total_cast": {
+   "bbox": [
+    2499,
+    1424,
+    119,
+    66
+   ],
+   "ink": "hand",
+   "note": "summary line 8, Total Number of Used Ballot Papers, printed as total of lines 5+6+7",
+   "state": "PRESENT",
+   "value": 455
+  },
+  "total_valid": {
+   "bbox": [
+    2486,
+    1341,
+    143,
+    75
+   ],
+   "ink": "hand",
+   "note": "summary line 7, Number of Total Valid Votes; equals the sum of the fifteen party rows",
+   "state": "PRESENT",
+   "value": 424
+  }
+ },
+ "filename": "sheet_04.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T22:21:40Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3524128,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "retrieved_at": "2026-12-08T21:32:43+00:00",
+  "sha256": "1ad2d1b6c4455d31cb61823d0efc05433c670e519febba4ef8963a64c63206a5",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_04.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 3ee15d96-ec83-4ba2-ad25-f43628d5db16",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "T410 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000304. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 4 and were NOT transcribed here. T535 added the nine label blocks C3 requires (label_version, sheet_id, created_at, image, context, quality, fields, checks, status); the four summary values were read from the page in T535, each box cropped and read back. The seven manifest keys this record used to carry (groundTruthVotes, id, imageUrl, lga, puCode, puName, ward) are not permitted by schema/sheet_label.schema.json: lga, ward and puCode now live in `context`, the IReV upload uuid lives in `image.source_ref`, and groundTruthVotes, id, puName and imageUrl remain verbatim in labels/sentinel3/manifest.json row 4. No row was relabelled: all fifteen party rows and the annotation pass are byte-identical to the pre-T535 record.",
+ "quality": {
+  "band": "blurry",
+  "clipped_fraction": 0.0,
+  "laplacian_variance": 45.9,
+  "mean_luminance": 142.5
+ },
+ "rows": [
+  {
+   "bbox": [
+    1117,
+    1637,
+    163,
+    60
+   ],
+   "ink": "hand",
+   "note": "figures 216, written between dashes; IN WORDS TWO HUNDRED AND SIXTEEN",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 216
+  },
+  {
+   "bbox": [
+    1192,
+    1736,
+    57,
+    58
+   ],
+   "ink": "hand",
+   "note": "figures 3, written between dashes; IN WORDS THREE",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 3
+  },
+  {
+   "bbox": [
+    1168,
+    1816,
+    127,
+    94
+   ],
+   "ink": "hand",
+   "note": "figures 0, written between dashes (box includes the connected dash stubs); IN WORDS ZERO",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1182,
+    1918,
+    44,
+    70
+   ],
+   "ink": "hand",
+   "note": "figures 2; IN WORDS TWO",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    1194,
+    2021,
+    12,
+    93
+   ],
+   "ink": "hand",
+   "note": "figures 1; IN WORDS ONE",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1092,
+    2121,
+    222,
+    87
+   ],
+   "ink": "hand",
+   "note": "figures 195; IN WORDS ONE HUNDRED AND NINETY-FIVE",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 195
+  },
+  {
+   "bbox": [
+    1188,
+    2219,
+    76,
+    91
+   ],
+   "ink": "hand",
+   "note": "figures 2; IN WORDS TWO",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    1238,
+    2325,
+    9,
+    75
+   ],
+   "ink": "hand",
+   "note": "figures 1; IN WORDS ONE",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1160,
+    2418,
+    80,
+    91
+   ],
+   "ink": "hand",
+   "note": "figures 0, written between dashes; IN WORDS ZERO",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1190,
+    2533,
+    76,
+    82
+   ],
+   "ink": "hand",
+   "note": "figures 0, written between dashes (the printed dash to the right touches the loop's lower right); IN WORDS ZERO",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1176,
+    2631,
+    77,
+    85
+   ],
+   "ink": "hand",
+   "note": "figures 0, written between dashes; IN WORDS ZERO",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1155,
+    2729,
+    101,
+    90
+   ],
+   "ink": "hand",
+   "note": "figures 0, written between dashes; IN WORDS ZERO",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1162,
+    2827,
+    110,
+    89
+   ],
+   "ink": "hand",
+   "note": "figures 0, one wide loop between the dashes, drawn as two strokes with a pen lift at the top right; IN WORDS ZERO",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1202,
+    2926,
+    12,
+    96
+   ],
+   "ink": "hand",
+   "note": "figures 1, a single vertical stroke between the dashes; IN WORDS ONE",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1098,
+    3031,
+    120,
+    95
+   ],
+   "ink": "hand",
+   "note": "figures 3, two right lobes with the waist stroke returning left, the lower bowl sweeping to the left margin; IN WORDS THREE",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 3
+  }
+ ],
+ "sheet_id": "SENT3-04",
+ "status": "ARITHMETIC_FAIL"
+}

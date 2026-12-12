@@ -1,0 +1,316 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-08T20:07:00Z",
+      "minutes": 22.0,
+      "pass": 1,
+      "started_at": "2026-12-08T19:01:00Z",
+      "tool_version": "handlabel-sentinel3/0.1.0"
+    },
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-09T00:21:01Z",
+      "minutes": 5.5,
+      "pass": 2,
+      "started_at": "2026-12-09T00:15:32Z",
+      "tool_version": "handlabel-sentinel3/0.2.0"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "IFEDAYO",
+    "party_count_observed": 15,
+    "pu_code": "29/12/01/001",
+    "state": "Osun",
+    "ward": "OYI"
+  },
+  "created_at": "2026-12-08T20:20:00Z",
+  "double_annotated": false,
+  "fields": {
+    "accredited_voters": {
+      "bbox": [
+        2654,
+        680,
+        119,
+        58
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 292
+    },
+    "rejected": {
+      "note": "cell left blank by the presiding officer",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "bbox": [
+        2678,
+        1179,
+        161,
+        67
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 292
+    },
+    "total_valid": {
+      "bbox": [
+        2674,
+        1092,
+        170,
+        68
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 287
+    }
+  },
+  "filename": "sheet_12.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T21:26:34Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3815549,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "aae04196b7f7766e22b89b059aa01d7d6e0c171a0005998f3f33bbef507ddab1",
+    "source_id": "S3",
+    "source_ref": "EC8A-Sentinel dataset/sheet_12.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 2eacd973-b710-42ce-a1b4-accf4635fa08",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "Printed header, OCR-read from the image: '2026 OSUN STATE GOVERNORSHIP ELECTION'. context.election is set to governorship_osun_2026, which is truthful but is NOT a member of the published enum in schema/sheet_label.schema.json. See labels/sentinel3/ANNOTATION_NOTES.md section 5. Values read by eye from the 3072x4096 JPEG at 2x to 7x zoom; boxes are blue-ink extents from work/cells.py, +-10 px except where noted. Single annotation pass. fields.rejected is UNREAD: the cell for row 6 is blank. The printed arithmetic reconciles only if blank is read as 0 (5 spoiled + 0 + 287 = 292), which is exactly the inference rule 3.1 forbids, so the field stays UNREAD and the record is INCOMPLETE. form_read added by T390 after a fresh full-page read of the JPEG on 2026-12-08: the printed code box reads 'FORM EC 8A' (a space between EC and 8A, no suffix), normalised to the contract value EC8A; the header also prints '2026 OSUN STATE GOVERNORSHIP ELECTION'; the party table carries handwritten rows (6 of 15 on sheet 06, 15 of 15 on sheets 12 and 18). read_at is the completion time of that re-read, not a per-page stopwatch. filename is the basename of the JPEG under labels/sentinel3/img/ whose sha256 equals image.sha256. Pass 2 (T438, 2026-12-09T00:15:32Z to 2026-12-09T00:21:01Z) re-read the page from the JPEG: the whole page fitted to 760 px wide to locate the summary block and the party table, then the numbered summary block cropped at 2x and each of its eight entry cells at 4x, read item by item, then each of the 18 transcribed values cropped from its own bbox with a 45 px margin at 3x and read one at a time, then the party column cropped in two halves with the record boxes drawn on it, to check party order and which cells carry handwriting. All 18 values matched pass 1: 292 accredited, 287 total valid, 292 total cast in the summary, and 159, 0, 0, 1, 1, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0 in rows 1 to 15. The arithmetic closes on three sides: the 15 row figures sum to 287 total valid; summary #5 spoiled 5 plus blank #6 plus 287 = 292 used ballot papers, which is total cast (#8); and 603 on the register (#1) less 311 unused ballot papers (#4) = 292, matching 292 accredited (#2). fields.rejected stays UNREAD because summary item 6 is blank on the page -- the reconciliation needs a 0 there, and reading it as 0 is the inference rule 3.1 forbids. The same full-page read also transcribed summary items the schema has no field for: #1 register 603, #3 ballot papers issued 603, #4 unused 311, #5 spoiled 5. Box check, pass 2: 16 of the 18 boxes enclose their mark within 1 px, but rows[1] (AA) and rows[6] (APGA) cover only part of a slanted zero -- the AA mark continues about 27 px below and 11 px right of its box, the APGA mark about 10 px below. Neither value is in doubt: both were read from the 45 px margin crop and both are constrained by the row sum, which closes at 287. The two boxes are a defect of the T351 layout and were left unmoved here: relocating a gold box is a labelling change outside this pass. Both passes were made by the same reader, so double_annotated stays false and pass 2 is a self-consistency check, not inter-annotator agreement. Pass 2's digits were read through this host's vision tool on 2x, 3x and 4x crops, which is weaker evidence than an unaided read; the crops are labels/sentinel3/work/s12_t438_*.png. T648 completed positions 1-4 (A, AA, AAC, ADC) to the T578 per-row field set: each of the four rows gained a note and its box was re-measured from the JPEG by the T637 ink-extent method (docs/evidence/t648_measure_boxes.py), which changed rows[1] (AA) from [1162, 1541, 33, 40] to [1156, 1536, 50, 72] and moved the other three boxes by 1-2 px, because the T351 boxes were drawn to +-10 px and the AA box covered only part of its slanted zero. The four votes were read again from the page and agree with the values already recorded; no vote was changed, positions 5-15 were left byte-equal, no annotation pass block was added and no other sheet was touched. groundTruthVotes was not read before the write and was compared only afterwards, in docs/evidence/t648_checks.py. T762 (2026-12-12) added the seventh key, `note`, to positions 5 and 6 and nothing else: the party cells were re-read letter by letter from a 4x crop of labels/sentinel3/img/sheet_12.jpg (ADP at x743-862, APC at x740-858), the figures cells were measured stroke by stroke (row 5 one slanted 1 x1164-1174 y1852-1924; row 6 a lone 1 plus a touching 26, ink x1112-1269 y1943-2039), and the words cells were read verbatim (row 5 'One'; row 6 'one hundred and' over 'twenty Six' with no hyphen). Every stored bbox was left byte-identical, including the places where it is narrower or shorter than the ink, which the notes disclose with the off-box pixel counts (row 5: 5 px; row 6: 33 px). groundTruthVotes was not read before the write and is compared only afterwards; rows 1-4 and 7-15, `annotations`, `checks` and every other top-level key are untouched, and no annotation pass block was added. T775 (2026-12-12) added the seventh key, `note`, to positions 7 and 8 and nothing else: the party cells were re-read letter by letter from a 4x crop of labels/sentinel3/img/sheet_12.jpg (APGA at x712-880 y2056-2116, APM at x724-856 y2166-2227), the figures cells were measured stroke by stroke (row 7 a written 0 at x1195-1245 y2068-2141, 564 blue px; row 8 a written 0 at x1180-1231 y2168-2248, 759 blue px), and the words cells were read verbatim (both carry two parallel pen dashes and no word). Every stored bbox was left byte-identical, including where it is narrower or shorter than the ink, which the notes disclose with the off-box pixel counts (row 7: box holds 310 of 564 ink px, foot riding the y2138-2146 rule; row 8: 40 px off-box, ~1 px per side). groundTruthVotes was not read before the write and is compared only afterwards; rows 1-6 and 9-15, `annotations`, `checks` and every other top-level key are untouched, and no annotation pass block was added. T781 (2026-12-12) added the seventh key `note` to positions 9 and 10 of sheet 12, quoting the party cell and the votes cell verbatim against the stored bbox; the other six keys of those rows are byte-identical and the boxes are kept as measured with their ink shortfalls disclosed in the notes (row 9: box holds 467 of 638 ink px, the oval's right arc x1219-1238 stands outside; row 10: box holds 762 of 773 ink px, ~1 px inside the ink on every side). Values were read from the local pixel crops of img/sheet_12.jpg only; `groundTruthVotes` was not opened for this ticket at any point. T783 (2026-12-12) added the seventh key `note` to positions 11 and 12 of sheet 12, quoting the party cell and the votes cell verbatim against the stored bbox; the other six keys of those rows are byte-identical and the boxes are kept as measured with their ink shortfalls disclosed in the notes (row 11: box holds 849 of 863 ink px, the light right-arc ink at x1240 stands outside; row 12: box holds 851 of 855 ink px, the light left-arc ink at x1184 stands outside). Values were read from the local pixel crops of img/sheet_12.jpg only; `groundTruthVotes` was not opened for this ticket at any point. T785 (2026-12-12): rows 13-14 re-cropped at 3x/4x and re-read cell by cell; the seventh key note was added to positions 13-14 quoting the printed party letters (S D P; Y P P) and the single hand figure 0 in each figures cell, with the stored bboxes kept exactly as measured (826 of 841 px held in row 13, 1228 of 1283 px in row 14, off-box ink disclosed per side); the words cells hold pen dashes only, no word. groundTruthVotes was not opened at any point. T786 (2026-12-12): row 15 re-cropped as a tight single-row JPEG and re-read cell by cell; the seventh key note was added to position 15 quoting the printed party letters (Z L P) and the single hand figure 0 verbatim against the stored bbox [1148,2974,55,76] (1021 of 1026 strict px held; 4 px above and 1 px right disclosed; the 3-row pale-ink fade on the oval's right arc proved closed at B-R>-6 with 1134 interior air px); the words cell holds pen dashes only, no word. All fifteen rows now carry a note. groundTruthVotes was not opened at any point.",
+  "quality": {
+    "band": "sharp",
+    "clipped_fraction": 0.0004,
+    "laplacian_variance": 222.4,
+    "mean_luminance": 180.9,
+    "rotation_deg": 0.25
+  },
+  "rows": [
+    {
+      "bbox": [
+        1124,
+        1430,
+        152,
+        73
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '159' in three separate strokes, no leading zero and no flanking dash anywhere in x 900-1420: the 1 at x 1124-1136, y 1431-1502, a slanted stem with no top flag whose foot runs to x 1124-1129 at y 1484-1502; the 5 at x 1171-1225, y 1436-1494, top bar y 1436-1440 across x 1171-1225, stem down the x 1171-1179 columns to y 1467, bowl closing at y 1487-1494 across x 1174-1214, its right shoulder at x 1217, y 1471-1476; the 9 at x 1238-1275, y 1430-1501, a closed upper loop y 1430-1458 whose tail descends the x 1252-1259 columns to y 1501. IN WORDS 'one hundred and' over 'fifty nine', lowercase, two lines inside the same cell at x 1472-2095, y 1428-1511; the words are the independent check on the leading 1, which the figures column writes as a bare stroke. The box is the union of the three glyphs, so the two wide inter-glyph gaps are inside it by construction.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 159
+    },
+    {
+      "bbox": [
+        1156,
+        1536,
+        50,
+        72
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: one tilted closed oval, x 1156-1205, y 1536-1607, leaning right so its top sits at x 1190-1195 (y 1536-1538) and its foot at x 1156-1167 (y 1601-1607). The blue mask breaks the lower-right arc into a detached 9 px piece at x 1190-1198, y 1588-1595, plus a 5 px fragment at x 1173-1176, y 1604-1605; in the 4x crop and in the per-column y-runs both pieces are continuous with the loop, so the box takes them rather than clipping the arc. No flanking dash on either side anywhere in x 900-1420. IN WORDS the cell carries no word at all, only two parallel horizontal pen dashes at x 1607-1813, y 1526-1590. A transcribed written zero, so PRESENT with votes 0; a cell carrying only a strike and no figure would be UNREAD, and this is not that.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1154,
+        1644,
+        46,
+        66
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a tilted closed oval, x 1154-1199, y 1644-1709 - top bar y 1645-1651 across x 1173-1193, left arc down the x 1154-1166 columns to y 1705, base arc x 1162-1180 closing at y 1709, right arc up the x 1195-1199 columns to y 1660. Inside the top of the loop the stroke carries extra pen ink at x 1174-1177, y 1653-1660 and x 1186-1189, y 1650-1661, the entry curl; it is one 8-connected component with the loop, so the box necessarily holds it, and no separate flanking dash exists on this row. IN WORDS no word: two horizontal pen dashes at x 1608-1841, y 1667-1703. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1165,
+        1747,
+        19,
+        72
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 1: one stroke, x 1165-1183, y 1747-1818 - a near-vertical body in the x 1171-1177 columns, a rightward top flag at x 1178-1183, y 1750-1761, a mask break at x 1170, y 1771-1774, and a foot that runs left to x 1165 at y 1794-1818. It is a 1 and not a 7: the body is near-vertical and the foot turns left, where a 7 would carry a long horizontal bar and a diagonal body. No flanking dash within x 900-1420. IN WORDS 'one', lowercase, x 1576-1701, y 1772-1824. Written figure, not a blank.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1164,
+        1852,
+        10,
+        72
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'ADP': three printed capitals, 51 px tall, read on their strokes. A x743-783, y1846-1898 (933 px): one counter at x757-769, y1864-1874 standing above a crossbar at y1875-1880, apex only in the upper rows, both legs below. D x789-824, y1847-1897 (1066 px): left stem filling x789-797 in every row, bowl closing on the right at x820-824, y1868-1882. P x830-862, y1847-1897 (869 px): stem x830-838 in every row, bowl y1847-1878 with an enclosed counter at x841-849, y1849-1853 - the bowl occupies only the upper half of the stem, which is a P and not a B or an R. IN FIGURES '1': one blue stroke x1164-1174, y1852-1924, 501 px, 8-connected single component: body x1169-1172 at y1852 slanting down to x1165-1167 at y1919-1924, with a rightward foot flag at y1904-1907 out to x1174; the stem ends at y1924, three rows above the printed row rule at y1927-1935. No leading zero and no flanking dash anywhere in x 1090-1430 - the figures column of this row carries this one component only. IN WORDS 'One': one word at x1566-1702, y1884-1937; a large closed loop at x1566-1594, y1884-1937 whose lower arc dips to y1937, twelve rows below the y1927 baseline of the following letters, then a stem x1600-1608, y1894-1927 with a 7 px entry touch at x1600-1602, y1888-1890, then the n arch and the e loop joined at x1630-1702, y1890-1930, the e carrying a crossed exit that flicks up. No dash, no second word; the words spell the single figure. The stored bbox [1164, 1852, 10, 72] spans x1164-1173, y1852-1923 and holds 496 of the stroke's 501 px: 2 px of the foot flag stand right of the box at x1174, y1906-1907, and 3 px of the stem's base stand below it at y1924, x1164-1166, so the box is 1 px narrower than the ink on each of those two sides. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its width or height for the width or height of the ink. Votes 1 matches the figure and the word.",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1112,
+        1944,
+        158,
+        90
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'APC': three printed capitals, 52-53 px tall. A x740-779, y1954-2006 (988 px): crossbar y1976-1982 with one counter above it at x752-764, y1966-1976. P x785-817, y1955-2005 (888 px): stem x785-793 in every row, bowl y1955-1984 closing at y1978-1984 - upper half only, so P and not D. C x823-858, y1953-2006 (881 px): open on the right through y1970-1998, no enclosed counter and no inward bar at mid height, so C and not G. Under the dark mask the row-6 letters merge with a printed line into one component at x640-1089, y1936-2039, so they were read individually at 4x, not from that blob. IN FIGURES '126': blue ink x1112-1269, y1943-2039, 3850 px, in two 8-connected components: the 1 alone at x1112-1122, y1958-2039 (557 px) and the touching 26 at x1144-1269, y1943-2027 (3293 px). The 1: body x1115-1122 from y1958, the lower third opening left to x1112 by y1982-2039, no top flag; its tail runs to y2039, at the printed row rule level y2033-2042. The 2: top hook y1952-1964 x1157-1197 enclosing a 40 px air region at x1174-1190, y1955-1964, a diagonal down-left through x1153-1176 to y1998, and a flat base bar y1998-2022 from x1144 out to x1197 - hook, diagonal, full base, so 2 not 3. The 6: ascender starting x1252-1258 at y1943-1946 and curving down-left through x1225-1240, closing in a full lower loop that encloses a 590 px air region at x1229-1262, y1987-2019; one loop only, so 6 not 8. No leading zero and no flanking dash in x 1090-1430. IN WORDS two lines in the same cell, lowercase: line 1 'one hundred and' at x1470-2078, y1942-1991 (o x1470-1497; hundred from x1624; and from x1920), line 2 'twenty Six' at x1521-1954, y1994-2059; the 61 px gap x1786-1847 between 'twenty' and 'Six' carries no stroke - a word space, not a hyphen - the S begins as a tall capital-style letter at x1847-1878, y1995-2044, and the y of 'twenty' sends a descender at x1728-1786 to y2054-2059, below the printed 6/7 rule. Read together the words spell one hundred and twenty six, matching the three figures. The stored bbox [1112, 1944, 158, 90] spans x1112-1269, y1944-2033 and holds 3817 of the 3850 ink px: 2 px at y1943 (the 6 ascender top, x1252-1258) stand above it and 31 px at y2034-2039 (the 1 tail, x1112-1114) stand below, so the box is 6 px shorter than the ink while its left and right edges touch the ink exactly. The box is kept as stored - not widened, moved or re-tightened - and its height must not be taken for the height of the ink. Votes 126 matches the figures and the words.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 126
+    },
+    {
+      "bbox": [
+        1206,
+        2068,
+        38,
+        28
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'APGA': four printed capitals, ~60 px tall, at x712-756, x755-793, x795-836, x837-880 (y2056-2116), read letter by letter at 4x. A x712-756: two diagonal stems meeting at an apex, a crossbar enclosing one triangular counter above it, open below between the spread legs. P x755-793: one stem full height, bowl springing from its top and rejoining at mid height with an enclosed counter - the lower half of the stem is bare, so P and not B or R. G x795-836: a rounded open curve with its opening at mid-right and a short bar pointing inward at mid height - the inward bar is what makes G and not C. A x837-880: same construction as letter 1. IN FIGURES '0': one tilted closed oval, ink x1195-1245, y2068-2141, 564 blue px, in five mask pieces: top arc x1201-1245 y2068-2105 (352 px), left arc down to y2141 x1195-1216 (161 px), lower-right arc x1241-1245 y2103-2115 (35 px), a 14 px piece at x1236-1239 y2120-2125 and a 2 px speck at x1231 y2083-2084; in the 4x crop the arcs are continuous and the loop closes, so all pieces are taken. The foot rides the printed row rule at y2138-2146: blue ink reaches y2141 and no blue remains at y2142-2147 in that x-range, so the base is the oval's own. The flick inside the top arc is the pen start/stop overlap, not a separate stroke. No leading zero and no flanking dash anywhere in x1090-1430; the piece at x1114-1119, y2036-2039 is row 6's 1 tail, not this row's ink. IN WORDS no word: two parallel horizontal pen dashes at x1622-1783, y2075-2084 and x1681-1835, y2099-2106, 2-5 px thick per column, plus specks at x1640-1648 y2109 and x1666-1668 y2106; no component carries letter structure - no loop, no stem, no counter. Everything above y2073 in the band (x1526-1529, x1571-1616, x1648-1679, x1768-1783, y2036-2073) is row 6's words descender and was excluded. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The stored bbox [1206, 2068, 38, 28] spans x1206-1243, y2068-2095 and holds 310 of the 564 ink px: 233 px (the lower left arc, the lower-right pieces and the foot, y2096-2141) stand below the box, 19 px stand right of it at x1244-1245 and 2 px left of it at x1205 within the box's own rows, so the box holds only the top of the oval and is 46 px shorter than the ink - the widest box-to-ink gap on this sheet. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its extent for the extent of the ink. Votes 0 matches the written figure; the words cell spells nothing.",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1181,
+        2169,
+        50,
+        79
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'APM': three printed capitals, ~62 px tall, at x724-771, x772-808, x812-856 (y2166-2227), read letter by letter at 4x. A x724-771: two diagonal stems, apex at top, crossbar closing one triangular counter, open below. P x772-808: one stem full height with the bowl and its enclosed counter in the upper half only - bare below, so P and not B. M x812-856: two vertical stems joined at their tops with a middle V running down between them to the baseline; no bowl - M and not N or H. IN FIGURES '0': one tilted closed oval, ink x1180-1231, y2168-2248, 759 blue px, in two mask pieces: the main loop x1180-1231 y2168-2248 (710 px) and the inner lower-right arc x1215-1226 y2212-2230 (49 px); at 4x they form one continuous closed oval with the start/stop hook inside the top arc and no descender, so 0 and not 6 or 9. The crown sits at x1208-1214, y2168-2171 and the foot closes at x1188-1200, y2240-2248; the long axis leans right. No leading zero and no flanking dash in x1090-1430; the 20 blue px at x1201-1212, y2140-2141 lie on the printed row rule above and belong to row 7's zero foot, excluded. IN WORDS no word: two parallel pen dashes rising left to right, x1644-1835, y2184-2203 and x1660-1864, y2206-2231, 2-5 px thick per column and uniform along their length; no letter structure anywhere in the cell. A transcribed written zero, so PRESENT with votes 0; the words column spells nothing and no value was inferred from the dashes. The stored bbox [1181, 2169, 50, 79] spans x1181-1230, y2169-2247 and holds 719 of the 759 ink px: 1 px at y2168 stand above it, 6 px at y2248 below, 20 px at x1180 left and 13 px at x1231 right, so the box stands about one pixel inside the ink on every side. The box is kept exactly as stored - not widened, moved or re-tightened - and its width and height must not be taken for the ink's. Votes 0 matches the written figure.",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1188,
+        2282,
+        31,
+        74
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'APP': three printed capitals, ~61 px tall, at x725-771, x774-809, x813-848 (y2275-2337), read letter by letter at 4x. A x725-771: two stems splayed at the base joined by a crossbar, enclosing one triangular counter at x747-753, y2301-2308 - A, not H. P x774-809: one stem full height, a bowl springing from its top and rejoining at mid height with one enclosed counter in the upper half at x785-798, y2293-2301 - the stem is bare below, so P and not B or R. P x813-848: same construction, counter x824-836, y2293-2301. Party cell quoted APP, matching the stored party. IN FIGURES '0': one tilted closed oval, blue ink x1187-1238, y2280-2356, 638 strict-mask px in the x1150-1300 band, leaning right; no crossing in the middle, so 0 and not 8; no descender or stem, so not 6 or 9; the start/stop hook overlaps inside the top arc at x1209-1218, y2282-2293. The oval's right side is light ballpoint: the left arc reaches B-R +40 while the right arc at x1233-1239 sits at +1 to +13 (lum 73-169), so the strict mask (B-R>12) breaks there at y2307-2319 and at the looser (B-R>4) the arc is continuous except a two-row pen skip at y2312-2313; in the 4x crop the contour reads continuous and closed. No enclosed air survives in the mask at either threshold, which is the light arc, not an open shape. Figures cell quoted 0, matching the stored votes. IN WORDS no word: two parallel pen dashes rising left to right, x1647-1943, y2286-2319 and x1649-1928, y2303-2348, 2-5 px thick per column and uniform along their length, plus pen-stop specks at x1941-1943 y2299-2300; no loop, no stem, no counter anywhere in the cell. The ink stops 3 px clear of the printed row rule at y2359-2370 below and 23 px below the rule at y2248-2257 above. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The stored bbox [1188, 2282, 31, 74] spans x1188-1218, y2282-2355 and holds 467 of the 638 ink px: 9 px stand above (y2280-2281), 3 px below (y2356), 10 px left (x1187) and 149 px of the oval's right arc (x1219-1238) stand right of the box, so the box clips the oval through its middle and is 20 px narrower than the ink. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its extent for the extent of the ink. Votes 0 matches the written figure; the words cell spells nothing.",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1195,
+        2396,
+        47,
+        72
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'BP': two printed capitals, ~62 px tall (y2389-2451); the letters print close enough that the mask merges them into one dark component x731-824 (3,383 px), split at 4x letter by letter into B x731-774 and P x774-824. B: one left stem with two stacked enclosed counters - upper x759-772, y2406-2410 (36 px) and lower x758-772, y2426-2432 (72 px) - the lower right closing back into a second bowl rather than kicking out as a diagonal leg, so B and not R. P: one stem with a single upper counter x801-813, y2406-2414 (78 px); below mid height the stem's right side is bare paper, so P and not B. Party cell quoted BP, matching the stored party. IN FIGURES '0': one tilted closed oval, blue ink x1195-1242, y2395-2468, 773 strict-mask px in the x1150-1300 band as a single connected piece; left side x1204 y2407-2467, right side x1226-1242 y2400-2447, top arc x1211-1242 y2395-2402 with the crown at x1215-1219, foot x1195-1213 y2455-2468, long axis leaning right; the two short internal ticks inside the top arc at x1221-1225, y2397-2411 are the pen start/retrace overlap, not separate strokes. No crossing in the middle, so 0 and not 8; no descender, so not 6 or 9. The masked loop does not enclose air because of one light join at the lower right: at x1216-1228, y2448-2455 the ink sits at lum 105-170 with B-R +1 to +13 and a two-row skip at y2450-2451; in the 4x crop the contour reads continuous and closed. Figures cell quoted 0, matching the stored votes. IN WORDS no word: two parallel pen dashes rising left to right - upper x1680-1875, y2413-2424 and lower x1680-1949, y2423-2459 - 2-5 px thick per column and uniform; the lower dash shows three mask breaks (x1690-1693, x1700-1703, x1780-1785) and reads continuous at 3x. No loop, no stem, no counter anywhere in the cell. The ink starts 25 px below the printed rule at y2359-2370 and stops 2 px clear of the rule at y2470-2484. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The stored bbox [1195, 2396, 47, 72] spans x1195-1241, y2396-2467 and holds 762 of the 773 ink px: 2 px stand above (y2395), 5 px below (y2468) and 4 px right (x1242) of the box, none left - the box sits ~1 px inside the ink on every side. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its extent for the extent of the ink. Votes 0 matches the written figure; the words cell spells nothing.",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1190,
+        2493,
+        50,
+        89
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'NNPP': four printed capitals, ~57 px tall (y2505-2562), at x701-737, x745-781, x787-821 and x826-860; the whole party column washes out dark under shadow at lum<190 and the letters separate only at lum<160, each read letter by letter at 4x. N x701-737 and N x745-781: two full-height stems joined by a band that steps rightward one column per row from the left stem top to the right stem base - a diagonal, not a level H crossbar - and no enclosed counter anywhere, so N (two stems only, not M). P x787-821: one full-height stem, a bowl springing from its top and rejoining at mid height with one enclosed upper counter at x797-811, y2519-2531 (133 px); below mid height the stem's right side is bare, so P and not B or R. P x826-860: same construction, counter x837-850, y2517-2527 (107 px). Party cell quoted NNPP, matching the stored party. IN FIGURES '0': one tilted closed oval, blue ballpoint ink x1190-1240, y2493-2581, leaning right, 863 strict-mask px in the x1150-1300 band as three pieces: main arc x1190-1240, y2493-2581 (765 px), a right-arc sliver x1237-1240, y2534-2546 (34 px) and a lower-right sliver x1219-1235, y2548-2566 (64 px). The breaks are light ink, not gaps: the left arc sits at B-R median +29 (max +40) and the right arc at +20 (lum 52-181); at the looser (B-R>4) threshold the oval is continuous and fully closed, enclosing air x1195-1237, y2500-2575 (1,943 px) - one closed loop, so 0. No crossing in the middle, so not 8; no descender or stem, so not 6 or 9. The start/stop hook overlaps inside the top arc at x1225-1237, y2492-2498 with a retrace tick inside at x1205-1219, y2506-2512. Figures cell quoted 0, matching the stored votes. IN WORDS no word: a pen dot x1701-1705, y2536-2539 (14 px) and two parallel near-horizontal dashes - upper x1708-1880, y2532-2539 (453 px), lower x1766-1894, y2547-2558 (414 px) - each <=7 px thick and uniform along ~180 px of length, plus pen-stop specks x1897-1910, y2545-2548 (38 px) and x1915-1923, y2544-2546 (19 px); no loop, no stem, no counter anywhere in the cell - pen testing, not a spelled name. The ink starts 49 px below the printed rule at y2474-2483 and stops 28 px above the rule at y2586-2595; the strict mask holds 0 px inside either rule band, so no dash is rule bleed. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The stored bbox [1190, 2493, 50, 89] spans x1190-1239, y2493-2581 and holds 849 of the 863 ink px: the 14 px outside are all one column, x1240, at y2524-2527 and y2535-2544 - the light right-arc ink standing 1 px right of the box - none above, below or left. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its extent for the extent of the ink. Votes 0 matches the written figure; the words cell spells nothing.",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1185,
+        2624,
+        43,
+        76
+      ],
+      "ink": "hand",
+      "note": "PARTY CELL 'PRP': three printed capitals, ~58 px tall (y2619-2677), at x717-752, x757-795 and x800-834; the shadow wash again makes lum<190 useless and the lum<160 column profile separates exactly three letter-wide bands, read letter by letter at 4x. P x717-752: one full-height stem x717-727 with a bowl rejoining at mid height, one enclosed upper counter x728-741, y2634-2645 (116 px), and only 21 px of ink in the right third below y2648 - bare, so P and not B or R. R x757-795: the same upper bowl, counter x768-783, y2633-2644 (132 px), but here a diagonal leg of 101 px kicks down-right through the right third below mid height - R, not P. P x800-834: upper counter x810-825, y2634-2646 (120 px), stem's right side bare below mid height, so P. Party cell quoted PRP, matching the stored party. IN FIGURES '0': one tilted closed oval, blue ink x1184-1227, y2624-2699, 855 strict-mask px in the x1150-1300 band as a single connected piece that closes fully at the strict threshold itself, enclosing air x1190-1223, y2630-2693 (1,487 px; at (B-R>4) the loop still encloses 1,383 px) - one closed loop, so 0. No crossing in the middle, so not 8; no descender, so not 6 or 9. The start hook overlaps inside the top arc at the crown x1198-1225, y2624-2630. The left arc sits at B-R median +35 (max +52) and the right arc at +24 - lighter but unbroken. The lower arc ends at y2699, one row above the printed rule at y2700-2711; the strict mask holds 0 px inside that band, so the loop is closed by its own ink, not merged with the rule. Figures cell quoted 0, matching the stored votes. IN WORDS no word: two parallel near-horizontal blue dashes - upper x1704-1829, y2638-2643 (342 px), lower x1754-1856, y2657-2664 (289 px) - 3-6 px thick and uniform along length, plus pen-stop specks x1708-1712, y2667-2669 (11 px) and x1743-1748, y2663-2665 (15 px); no loop, no stem, no counter anywhere in the cell. The ink starts 43 px below the printed rule at y2586-2595 and stops 31 px above the rule at y2700-2711; the strict mask holds 0 px in either rule band. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The stored bbox [1185, 2624, 43, 76] spans x1185-1227, y2624-2699 and holds 851 of the 855 ink px: the 4 px outside are all x1184, y2673-2677 - the light left-arc ink standing 1 px left of the box - none above, below or right. The box is kept exactly as stored - not widened, moved or re-tightened - and a reader must not take its extent for the extent of the ink. Votes 0 matches the written figure; the words cell spells nothing.",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1179,
+        2730,
+        43,
+        77
+      ],
+      "ink": "hand",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "PARTY CELL 'SDP' printed: three dark (lum<160) letters x710-746, x752-789 and x795-830, all y2734-2794. L1 (1265 px) is S: the top hook starts at centre-top (y2735, x727-729) with no ink at the top-left corner x713-722 y2735-2740, so it is not R; the upper pocket x723-737 y2748-2760 looks closed at lum<160 (143 px) but shrinks to 26 px at lum<150, a shadow-blur closure, not a bowl (the P next to it gives a monotone 281/232/191/153/119 px across lum<140/150/160/170/180); the bottom bar y2784-2789 runs full width x713-745 with the terminal flick curling left to x725-729 y2790-2794, which R (two separated feet) cannot produce. L2 (1349 px) is D: one full-height enclosed counter 518 px at x759-779 y2747-2781 against a straight left stem. L3 (1096 px) is P: upper counter 180 px x805-819 y2748-2762, stem carried to y2793, only 44 px of ink below mid in the right third, so no R leg. Matches stored party SDP. IN FIGURES '0': one hand figure, 841 blue-strict px ((b-r)>12, (b-g)>8, lum<185) in band x1178-1221 y2729-2807, two 8-connected pieces: the main arc 743 px and a 98 px re-traced inner lower-right line x1205-1218 y2767-2790 (the right arc runs thin and drops off the strict mask at y2764-2766; left arc B-R median 35, right arc 26). The oval leans right, starts with a crown hook y2729-2732 x1204-1212, and encloses 1296 air px at the loose mask, so the loop is closed: 0, not 8 (no waist crossing), not C (no gap). No slash, no descender, no flag. Nothing else in the figures column: 0 strict px in x900-1140 and x1245-1430 across y2715-2815, so no flanking dash and no leading zero. Ink stands 16 rows below the upper printed rule (party-column y2709-2713) and 11 rows above the lower boundary rule (dark band y2818-2828 at x1150-1240), touching neither. Stored bbox [1179,2730,43,77] (x1179-1221, y2730-2806) holds 826 of the 841 ink px: 5 px above at y2729 x1204-1211, 2 px below at y2807 x1184-1185, 8 px left at x1178 y2791-2798, 0 right; the box is kept exactly as stored, not widened, moved or re-tightened. IN WORDS no word: two parallel near-horizontal pen dashes, upper x1713-1828 y2747-2755 (375 px) with a heavier entry blob x1678-1694 y2758-2761 (51 px), lower x1714-1858 y2765-2781 (256+126+1 px) rising left to right; every vertical run is 2-5 px against 115-145 px of length, no loop, stem or counter anywhere, so pen testing and dashes, not a written word (same as positions 9-12). A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD."
+    },
+    {
+      "bbox": [
+        1166,
+        2841,
+        53,
+        88
+      ],
+      "ink": "hand",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "PARTY CELL 'YPP' printed: three dark (lum<160) letters x706-747, x749-784 and x790-824, all y2852-2913. L1 (920 px) is Y: two diagonal arms y2854-2873 (left x710-726 descending right, right x741-727 descending left) converge into a junction bar y2874-2881 x719-741 above a vertical stem x726-736 carried to the baseline y2913; no enclosed counter (2 px at lum<160, unstable across thresholds), so not X (no second crossing below the junction: the only ink below mid-height is the single centre stem) and not V (stem, not a point, runs 32 rows below the junction). L2 (1158 px) and L3 (1110 px) are P, P: each an upper counter (162 px x760-774 y2866-2880; 169 px x798-814 y2866-2880) on a stem that continues below the bowl with only 44 and 34 px of ink below mid in the right third, so no R legs. Matches stored party YPP. IN FIGURES '0': one hand figure, 1283 blue-strict px ((b-r)>12, (b-g)>8, lum<185) in one 8-connected blob spanning x1165-1219 y2841-2932. The oval leans right, opens with a thickened doubled apex hook y2841-2846 x1177-1190 whose short curl hangs into the counter, and encloses 1802 air px at the loose mask, so the loop is closed: 0, not 8 (no waist crossing anywhere in the counter), not C (no gap). No slash, no flag. Left arc B-R median 45, right arc 34. The base closes at y2925-2932 x1170-1185 on the pen's own ink (row B-R medians 48/41/33/32/31/33/32/31); the printed boundary rule starts immediately below at y2933-2946 and holds 0 strict-ink px, so the loop is closed by the writer, not by the rule. Ink stands 13 rows below the upper boundary rule (dark band y2818-2828 at x1150-1240). Nothing else in the figures column: 0 strict px in x900-1140 and x1245-1430 across y2835-2936, so no flanking dash and no leading zero. Stored bbox [1166,2841,53,88] (x1166-1218, y2841-2928) holds 1228 of the 1283 ink px: 43 px below at y2929-2932 x1170-1185 (the base arc riding the last 4 rows before the rule), 8 px left at x1165 y2906-2915, 4 px right at x1219 y2869-2872, 0 above; the box is kept exactly as stored, not widened, moved or re-tightened. IN WORDS no word: pen dashes only, upper x1740-1838 y2854-2863 (310 px) with entry ticks x1674-1680 y2866-2868 and x1721-1732 y2865-2867, second dash x1779-1840 y2876-2883 (184 px) running on at x1847-1865 y2874-2877 (62 px), a broken third line x1725-1773 y2882-2890 (40+39+36 px) and a speck x1694-1698 y2895-2897; every column run is 1-5 px against 60-120 px lengths, no loop, stem or crossing, so pen testing and dashes, not a written word (same as positions 9-13). A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD."
+    },
+    {
+      "bbox": [
+        1148,
+        2974,
+        55,
+        76
+      ],
+      "ink": "hand",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "PARTY CELL 'ZLP' printed: three dark (lum<160) letters x703-740, x744-775 and x781-816, all y2972-3034, read at lum<160 because the photo shadow washes the whole column (rows 11-14 precedent). L1 (1323 px) is Z: full-width top bar y2978-2987 (x708-739 at y2985), straight diagonal descending left x723-733 at y2995, x714-726 at y3005, x705-718 at y3017, full-width bottom bar y3021-3033 (x703-739 at y3030); enclosed air 19 px at lum<160 shrinks to 9 px at lum<175, a shadow-blur sliver, not a bowl. L2 (885 px) is L: one vertical stem x745-755 carried y2973 to the baseline y3033 with the foot bar y3021-3033 extending to x775; no top bar and no counter (air 5 px at lum<160, 2 at lum<175), so not I, not 1. L3 (1184 px) is P: bowl arc x800-816 y2987-3001 closing onto the stem at y3005-3012, upper counter 177 px at lum<160 (119 px at lum<175), stem x782-791 carried below the bowl to y3033 with exactly 0 px of lum<160 ink in x809-816 y3003-3034, so no R leg. Matches stored party ZLP. IN FIGURES '0': one hand figure, 1026 blue-strict px ((b-r)>12, (b-g)>8, lum<185) as a single 8-connected blob in band x1049-1437 y2940-3080, spanning x1148-1203 y2973-3049. The oval leans right: crown hook y2972-2975 x1181-1188, apex centre ~x1181, base closure ~x1158; left arc B-R median 38, right arc 28. The right arc runs thin: it drops off the strict mask at y3031-3033 and off the (B-R)>4 mask, but the ink is present across the break (y3031 x1180-1184 B-R 0..+3 at lum 147-172; y3032 x1181-1183 B-R 0 at lum 144-174; y3033 same columns B-R -2..-5 at lum 147-184 against paper 185-190), and the B-R>-6 mask bridges it to enclose 1134 interior air px (bbox x1155-1196 y2975-3042), so the loop is closed by the writer's own faint ink, not by a rule: the base y3040-3049 is 10-19 strict px per row with per-row B-R medians +26..+36 through y3046 (hand ballpoint; printed rules are warm black, B-R negative), and the printed lower rule band y3060-3069 holds 0 strict px in x1140-1215 while the hand ink ends at y3049, 10 rows clear. Not an 8 (no waist crossing: exactly two loose crossings on every row y2980-3040; the third short run x1168-1172 at y2993-2995 hugs the left band and is a re-traced inner line, as on row 13), not a C (closed base plus enclosed interior), no slash, tail or flag (0 strict px on every row y3050-3080 and x-extent unchanged). Ink stands 23 rows below the upper printed rule (dark band y2941-2949) and touches neither rule. Stored bbox [1148,2974,55,76] (x1148-1202, y2974-3049) holds 1021 of the 1026 ink px: 4 px above at y2973 x1181-1184, 1 px right at x1203 y2999, 0 left, 0 below; the box is kept exactly as stored, not widened, moved or re-tightened. Nothing else in the figures column: 0 strict px in x900-1048 and x1260-1437 across y2950-3070, so no flanking dash and no leading zero. IN WORDS no word: two parallel pen dashes, upper x1678-1831 y2968-2985 (668 px) and lower x1696-1856 y2995-3013 (677 px); maximum vertical run 6 px against lengths 154 and 161 px, no loop, stem, counter or crossing anywhere, so pen testing and dashes, not a written word (same as positions 9-14). A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD."
+    }
+  ],
+  "sheet_id": "SENT3-12",
+  "status": "INCOMPLETE"
+}

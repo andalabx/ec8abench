@@ -10,7 +10,8 @@ test:
 # and every .label.json sibling, prints one line per file, and exits
 # non-zero when a canonical artifact (a label sibling, or a base record
 # that passes C3 itself) fails C3 or is stale against its base record.
-# RECORDS_DIR overrides the default bench records directory.
+# RECORDS_DIR overrides the default in-repo records directory
+# (docs/evidence/records-full); EC8ABENCH_RECORDS_DIR also overrides it.
 RECORDS_DIR ?=
 check-c3:
 	$(PYTHON) tools/check_c3.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR))

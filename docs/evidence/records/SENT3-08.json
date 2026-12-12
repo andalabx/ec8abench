@@ -16,23 +16,6 @@
   "read_at": "2026-12-08T23:04:29Z",
   "rows_filled_observed": true
  },
- "groundTruthVotes": {
-  "A": 426,
-  "AA": 5,
-  "AAC": 0,
-  "ADC": 5,
-  "ADP": 1,
-  "APC": 42,
-  "APGA": 1,
-  "APM": 0,
-  "APP": 0,
-  "BP": 0,
-  "NNPP": 0,
-  "PRP": 0,
-  "SDP": 0,
-  "YPP": 0,
-  "ZLP": 0
- },
  "id": 8,
  "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/607/6938/96539/6cf12dd5-f9d9-4a00-aa3f-c9dd9bc0c0f1.jpg",
  "lga": "EDE SOUTH",

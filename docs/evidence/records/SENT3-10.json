@@ -16,23 +16,6 @@
   "read_at": "2026-12-08T23:04:29Z",
   "rows_filled_observed": true
  },
- "groundTruthVotes": {
-  "A": 182,
-  "AA": 1,
-  "AAC": 1,
-  "ADC": 58,
-  "ADP": 3,
-  "APC": 111,
-  "APGA": 1,
-  "APM": 0,
-  "APP": 0,
-  "BP": 0,
-  "NNPP": 0,
-  "PRP": 0,
-  "SDP": 0,
-  "YPP": 0,
-  "ZLP": 0
- },
  "id": 10,
  "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/609/6958/96655/c145d79a-324e-4b1f-ad87-10764bb1d73f.jpg",
  "lga": "EJIGBO",

@@ -1,0 +1,284 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "liskov",
+      "finished_at": "2026-12-12T00:46:43Z",
+      "minutes": 188.8,
+      "pass": 1,
+      "started_at": "2026-12-11T21:37:56Z",
+      "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "IFE SOUTH",
+    "party_count_observed": 15,
+    "pu_code": "29/16/01/001",
+    "state": "Osun",
+    "ward": "AYESAN"
+  },
+  "created_at": "2026-12-12T00:46:43Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_16.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:15:14Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3905954,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "9ed7fff7553eae2a2f988c1c48dd285e2617b887aa58a3ec65b81afe9ce56339",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001754. The printed polling unit reads IFE SOUTH / AYESAN / AYESAN COMPOUND. 15 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 16 and were NOT transcribed here.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        1106,
+        1430,
+        143,
+        67
+      ],
+      "ink": "hand",
+      "note": "Blue pen in IN FIGURES: '=114=', flanked by hand double dashes (left x984-1083 y1454+1475, right x1287-1367 y1424+1452, excluded from the window). Three strokes: two bare near-verticals (x1106 w15 h59, x1148 w12 h60, ASCII tapers downward, no counter, no crossbar: 1s) and a third glyph x1184 w65 h67 with a steep diagonal arm from x1215 y1430 and a crossbar arm at x1210-1255 y1452-1462 closing into a vertical: open-top 4. IN WORDS: line 1 'ONE HUNDRED AND', line 2 'FOURTEEN' (its F has a crossbar running left past the stem at x1424-1444 y1473-1479, struck-through look). Figures and words agree: ONE HUNDRED AND FOURTEEN = 114. After AND a crossed-out capital cluster crosses the right column rule (x1945-2115, ADEF-like fragments sit in the third column); it is struck, not a figure, and not counted. The first letters of the words (O at x1398-1435) sit inside the figures column strip: the printed IN FIGURES / IN WORDS vertical rule is too faint to localize by ink scan on this sheet (no column beats the paper shadow at any threshold tried), so the words are quoted from the row cell block and the bbox is measured on the figures cell ink only. bbox = ink extent in window x1090-1270 y1415-1515; exactly 3 components, 0 ink just outside all four sides.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 114
+    },
+    {
+      "bbox": [
+        1105,
+        1530,
+        73,
+        74
+      ],
+      "ink": "hand",
+      "note": "Blue pen in IN FIGURES: '=0=', flanked by hand double dashes (left x992-1051 y1548+1577, right x1207-1297 y1542+1572, excluded from the window). One closed oval x1105 w73 h74, open counter through the middle, top and bottom arcs joined, no internal slash (ASCII shows left and right arcs at x1105-1111/x1170-1177 y1556-1572 and closure y1530-1538 / y1594-1602): a single 0. IN WORDS: single line 'ZERO' (x1512-1775 y1521-1590): Z top bar+diagonal+bottom bar, E, R bowl+leg, closed O. Figures and words agree: 0. bbox = ink extent in window x1090-1195 y1520-1615; exactly 1 component, 0 ink just outside all four sides.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1088,
+        1633,
+        68,
+        79
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 0 =': blue double dashes each side (leading x997-1042 y1656-1667 and x992-1043 y1686-1697; trailing x1206-1259 y1650-1656 and x1210-1275 y1680-1688), all outside the window. One glyph x1088-1155 y1633-1711 (w 68, h 79): a closed oval retraced on its left flank. Outer left arc x1088-1108 and inner parallel arc (x1111-1118 at y1650, x1098-1105 at y1670) run y1644-1701 2-4 px apart (separate at y1644-1662, fused y1663-1668, closed into the bottom from y1699); right arc x1134-1155 single, descending from y1636 and sweeping left y1679-1701 into the bottom arc. Top y1633-1643 is two overlapping lobes, start x1096-1115 from y1633 and finish x1117-1155 from y1636; bottom y1702-1711 tapers to x1112-1126. Per-pixel blue-mask ASCII and a 6x stroke pass agree: one dominant oval, left side doubled (retrace), interior crescent gap open only at the top - not two digits: the same writer's words O in this row shows the same overlap-start/finish doubled stroke. One digit: 0. IN WORDS 'ZERO', one line: Z x1559-1643 (y1629-1699), E x1651-1712 (y1628-1688), R x1725-1782 (y1629-1694), O x1805-1855 (y1629-1696). Figures 0 and words ZERO agree: value 0, PRESENT (a written 0 in a cell that carries ink, never UNREAD; rule 3.1). Ambiguity: the glyph bottom rows y1710-1711 sit on the printed row-boundary rule band (dark y1711-1714); blue pixels at y1710 are only run x1110-1127 and at y1711 only x1112-1126, under the oval's closure, and x1044-1206 y1712 holds 0 blue - the box bottom is ink, not rule. Small marks x2061-2159 y1603-1646 (mq-like, 3x) lie beyond the quoted word, at the third-column boundary; residue, not counted. Box = blue-mask extent in window x1080-1164 y1628-1711; ink just outside the box: col 1087 0, col 1156 0, row 1632 0, row 1712 0 (last via the bottom probe; window bottom equals box bottom, margin B 0, L 8 R 9 T 5). Party/S/N columns carry print only: S/N 3, AAC.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1148,
+        1733,
+        78,
+        75
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 2 =': blue double dashes each side (leading x990-1109 y1764-1775 and x995-1084 y1794-1807; trailing x1272-1343 y1746-1759 and x1275-1349 y1786-1802), all outside the window. One connected blue component x1148-1225 y1733-1807 (w 78, h 75): top arch y1733-1738 x1173-1202; its left shoulder x1162-1179 descends only y1739-1759 and stops free - x1150-1163 over y1762-1794 holds 0 blue pixels (0 under any dark threshold), and x1164-1170 re-enters ink only at y1789-1794, which is the diagonal stroke itself, so nothing connects the shoulder to the base corner and no loop closes; the right side x1188-1195 runs y1738-1770, curves down-left through x1188-1154 y1770-1799 into a left-to-right horizontal base stroke y1796-1807 spanning x1149-1228, wider than the arch and reaching ~26 px past the curve's right end at its base. Arch with a partway left terminus + single top-to-bottom stroke + wide flat base: a 2, not a 0 (open left flank) and not a 7 (bottom runs horizontal, the descent lands at the base left corner). 6x stroke pass confirms one unbroken path with a heavier base. IN WORDS 'TWO', one line: T stem+bar joined with W in one component x1542-1705 (y1736-1805), O x1716-1762 (y1735-1790). Figures 2 and words TWO agree: value 2, PRESENT. Window x1135-1239 y1726-1814; ink just outside the box on all four sides 0: col 1147 0, col 1226 0, row 1732 0, row 1808 0; margins L 13 R 14 T 7 B 7; no printed rule below the box (dark <=3 px y1808-1812 in x1140-1235). Party/S/N columns carry print only: S/N 4, ADC.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 2
+    },
+    {
+      "bbox": [
+        1125,
+        1846,
+        67,
+        77
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES (measured box [1125,1846,67,77], window x1100-1224 y1840-1922): exactly one blue component in the window, x1125-1191 y1846-1922, w67 h77, 1170 blue pixels, frac 0.227. Stroke at 4x (t710_r5_fig.jpg) and in the per-pixel mask: a single closed tilted oval, open nowhere. Top y1846-1856 two overlapping lobes (x1146-1159 and x1163-1173) that merge by y1858 - the pen start/end overlap of one loop; left flank descends x1146->x1125 (min-x held y1888-1899), right flank descends x1184->x1191 (max-x held y1875-1887); sides converge y1904-1921 and close at the bottom y1921-1922 (x1155-1160). Interior hollow throughout (no pinch at mid-height, so not 8; no tail below the bowl, so not 2; no top entry stroke above x1152, so not 6 or 10); the single oval is this writer's 0 (the row 3 cell holds the same oval shape, box [1088,1633,68,79]). The cell is framed left by blue double dashes x986-1057 y1876-1886 and x987-1056 y1910-1920 and right by x1234-1310 y1862-1870 and x1238-1311 y1893-1905 (4 dash components, all excluded by the window; margins box->window L 25 R 33). Row rules: horizontal printed rule dark y1923-1929 (0 blue); just outside the box (cols x1124/x1192, rows y1845/y1923) 0 ink. At x1408-1445 y1920-1971 the printed vertical column rule carries 912 blue pixels (ballpoint stroke over the rule, mean B-R 44.7), excluded by the window. IN WORDS (window x1437-2160, y1815-1904, 2.5x t710_r5_words.jpg): exactly four letter groups in one line: x1593-1679 = Z (diagonals crossing between stems), x1696-1747 = E (three horizontals off one stem), x1760-1806 = R (loop on stem plus leg), x1822-1871 = O (open-topped oval, the writer's usual O); reads ZERO. The partial line below (x1454+ y1905+) belongs to row 6. Blue x2050-2160 in the row 5 band is 0, so no beyond-rule residue on this row. Party/S/N columns carry print only: the printed row shows S/N 5 with party ADP (3x crop t710_sn_party.jpg; row sequence AAC(3), ADC(4), ADP(5), APC(6) matches the T705 reading). Figures and words agree: 0 = ZERO; a written 0 in an inked cell is a present zero (rule 3.1), so state PRESENT, votes 0.",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1098,
+        1952,
+        168,
+        74
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES (measured box [1098,1952,168,74], window x1080-1275 y1945-2025): exactly three blue components, read left to right at 4x (t710_r6_fig.jpg) and per-pixel mask. g1 x1098-1111 y1969-2025 w14 h57 498 px: one near-vertical stroke, thick rounded top y1969-1978 tapering to a 6-8 px shaft, bottom flicks left onto x1103-1104 y2020-2025; no top flag, no crossbar, no base serif, no loop - this writer's 1. g2 x1126-1196 y1957-2024 w71 h68 1555 px: top horizontal bar y1957-1966 from x1131 to x1185 (not a diagonal, so not a 7-style head), short left vertical x1132-1146 y1966-1995, from y1983 a rightward bowl x1160-1196 with its right flank x1191-1196 y1992-2015 curving left and a wide flat base stroke x1127-1188 y2018-2024; the loop interior x1150-1190 stays OPEN at the left below the bar junction (no left wall y1997-2017) and the bowl joins the stem at mid-height - a 5, not a 3 (3 would have no left vertical under the bar) and not a 6 (bottom left unclosed). g3 x1206-1265 y1952-2025 w60 h74 1424 px: top hook x1234-1247 y1952-1957 with a long descender slanting left x1232->x1216->x1206 (min-x at y2008-2018), then a CLOSED bottom loop: top arc x1213-1250 y1993-1996, right flank x1256-1264 y1998-2007, bottom closes y2016-2025 sweeping left to the descender - a 6 (an 8 would close a second loop above; the region y1969-1990 x1210-1250 holds only the single slanting stroke). No component merges: nearest gaps g1-g2 15 px, g2-g3 10 px. Framing excluded by the window: leading double dashes x984-1060 y1981-1992 and x978-1067 y2005-2025; trailing double dashes x1284-1369 y1969-1980 and x1291-1369 y1998-2008 (margins box->window L 18 R 10; trailing dashes start 19 px right of the box edge). Row band: printed rule above at y1923-1929, the window rows y1923-1951 x1080-1276 hold 0 blue (min-y of this row at y1952); printed rule below at y2028-2035, rows y2026-2027 hold 0 blue; just outside the box (cols x1097/x1266, rows y1951/y2026) 0 ink. Stray x1098-1099 y1970-1983 is the top of g1 itself. IN WORDS (window x1437-2160, y1905-2039, 2.5x t710_r6_words.jpg): two lines. Line 1 (y1906-1966, x1454-2029): ONE HUNDRED AND - O x1454-1490, N x1504-1532, E x1564-1609, space, H x1617-1653 (two stems), U x1667-1699, N x1700-1743, D x1755-1791, R x1802-1835, E x1845-1875, D x1908-1944+bar, space, A x1947-1986, N x1999-2029 (writer's D = detached stem + open-left bowl, as in rows 3-5). Line 2 (y1959-2026, x1448-1832): FIFTY SIX - F x1448-1494, I x1509-1520, F x1539-1578, T x1590-1627, Y x1634-1677, space, S x1712-1752, I x1770-1781, X x1794-1832. The groups at x2058-2123 (y1911-1966) and x2131-2159 (y1912-1961) and x2062-2119 (y2008-2039) lie BEYOND the printed vertical column rule at x2052-2059 and belong to the next column; they are not counted as this cell's words (same boundary residue as rows 3-4). Reading ONE HUNDRED AND FIFTY SIX = 156 agrees with the figures 1-5-6. Party/S/N columns carry print only: the printed row shows S/N 6 with party APC (3x crop t710_sn_party.jpg). State PRESENT, votes 156.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 156
+    },
+    {
+      "bbox": [
+        1152,
+        2065,
+        13,
+        69
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 1 =': blue double dashes each side (leading x996-1131 y2083-2106 and x1004-1147 y2108-2128; trailing x1184-1345 y2068-2092 and x1201-1354 y2092-2114, h ~24 here), all outside the window x1150-1183 y2060-2135. One blue component x1152-1164 y2065-2133 (w 13, h 69, 517 px): a single near-straight vertical stroke, pointed top y2065-2067, uniform 7-9 px shaft drifting right as it descends (x1152-1159 y2065-2084, x1154-1161 y2085-2101, x1156-1163 y2102-2119, x1158-1164 y2120-2131), tapering to x1161-1162 y2132-2133; no top flag, no crossbar, no base serif, no loop, no arch - this writer's plain 1 (row 6 g1 x1098-1111 w14 h57 is the same bare shaft); not a 7 (no top horizontal) and not a separator stroke (it sits exactly between the dash groups, in the figure slot rows 3-6 use, h 69 in the digit height range). Per-pixel blue-mask ASCII confirms one straight path, dark-not-blue in box only 15 px. IN WORDS 'ONE', one line, three letter groups: O x1611-1670 y2051-2131 (top arc y2049-2058, left flank x1609-1618, right flank x1657-1666, retrace-thickened closed bottom y2106-2131), N x1685-1751 y2038-2123 (left stem x1684-1696 y2055-2112, diagonal top-right x1732 y2040 down-left to x1697 y2085, right stem x1729-1741 y2038-2112 - the writer's slant lifts the right stem top), E x1772-1828 y2047-2116 (stem x1771-1777 full height, top bar y2046-2052 x1771-1795, middle bar x1787-1823 y2073-2081 detached at the tip, bottom bar y2106-2112 x1771-1793+); 4 blue components, 3 letters. Figures 1 and words ONE agree: value 1, PRESENT. Ink just outside the box on all four sides 0: col 1151 0, col 1165 0, row 2064 0, row 2134 0; margins L 2 R 19 T 5 B 2 (leading dashes end x1147, 5 px left of the box, still 0 blue at col 1151); no printed rule below the box: the row rule is dark y2136-2143, rows y2134-2135 hold 0 blue. Hand ink did not smear the printed figures rule x1402-1405 (0 blue comps in x1405-1440). Beyond-rule residue x2063-2160 y2037-2059 (3 comps past the boundary rule x2052-2059) is not counted as this cell's words. Party/S/N columns carry print only: S/N 7, APGA (4 letters as printed, 3x-4x crops; the printed sequence AAC(3), ADC(4), ADP(5), APC(6) continues).",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1152,
+        2169,
+        76,
+        75
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 0 =': blue double dashes each side (leading x993-1118 y2223-2244 and x1004-1127 y2182-2206; trailing x1262-1349 y2182-2197 and x1271-1366 y2209-2224), all outside the window x1132-1261 y2146-2244. One connected blue component x1152-1227 y2169-2243 (w 76, h 75, 1296 px, frac 0.227): pen-start blob y2168-2174 x1183-1197 (single short entry, same overlap-start lobe this writer's zeros carry: row 3 [1088,1633,68,79], row 5 [1125,1846,67,77]); top arch y2176-2181 spanning x1173-1211; left flank continuous from the arch left end drifting down-left x1171 (y2182) to x1149-1157 (y2197-2232); right flank from the arch right end x1203-1213 (y2182) out to x1215-1227 (y2190-2214); both sweep into a wide flat base stroke y2236-2243 spanning x1159-1211 (fully joined rows y2236-2238), tapering to x1158-1170 by y2242-2243. Interior hollow throughout y2182-2234 (x1180-1200 y2195-2220: 0 blue) - one closed ring: not 8 (no mid pinch, no second loop), not 6 (the top connects to BOTH flanks; no free-standing entry stroke beside a lower loop as in row 6 g3), not 2 (no open left flank, the base closes the loop), not 7 (horizontal base, both sides run top-to-bottom). Trapezoid variant of this writer's 0 (flat top bar, splayed sides, wide flat bottom) instead of the oval of rows 3/5. Base ink is not the rule: printed rule below is dark y2245-2253, row y2244 holds 0 blue; rows y2230-2243 hold 12-58 blue each (stroke taper). IN WORDS 'ZERO', one line, 3 blue components / 4 letters: Z x1602-1691 y2153-2234 (top bar y2153-2163 x1613-1683, diagonal x1675 y2165 down-left to x1609 y2217, retraced bottom bar y2219-2233 x1601-1691); E+R fused in one component x1707-1829 y2155-2225 (E: stem x1712-1722 y2159-2223, top bar y2155-2165, middle bar y2195-2197 x1712-1752, bottom bar y2215-2223 x1712-1755; R: stem x1766-1790 top-to-bottom, bowl arch y2153-2159 x1772-1800, right flank x1796-1808 closing into the stem y2187-2197, leg y2199-2213 down-right to x1834); O x1841-1899 y2147-2220 (open-topped oval, the writer's usual O). Reads Z-E-R-O. Figures 0 and words ZERO agree: value 0, PRESENT (a written 0 in an inked cell is a present zero, never UNREAD; rule 3.1). Ink just outside the box on all four sides 0: col 1151 0, col 1228 0, row 2168 0, row 2244 0; margins L 20 R 34 T 23 B 1; window first/last 6 cols 0 ink. Beyond-rule residue x2106-2160 y2232-2255 (1 component past the boundary rule x2052-2059) is not counted as this cell's words. Party/S/N columns carry print only: S/N 8, APM (3x-4x crops).",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1139,
+        2272,
+        85,
+        84
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 0 =': blue double dashes each side (leading x995-1097 y2297-2312 and x982-1085 y2347-2361; trailing x1245-1335 y2296-2309 and x1251-1339 y2322-2335), all outside the window x1100-1243 y2256-2357. One connected blue component x1139-1223 y2272-2355 (w 85, h 84, 1803 px, frac 0.253): pen-start point y2272 x1193-1200; top bar y2274-2281 spanning x1156-1219 and joining BOTH flanks (not 6 - no free entry stroke beside a lower loop); left flank continuous, arch left end x1160 (y2282) drifting down-left to x1139-1146 (y2310-2324), then sweeping down-right x1143-1152 (y2326-2340) into x1153-1163 (y2342-2348); right flank x1213-1223 (y2282-2296) down x1213-1221 (y2298-2320), in to x1208-1216 (y2322-2336), into the base at x1196-1208 (y2338-2346); base retrace stroke y2346-2355 x1156-1204 (fully joined y2348-2352), taper x1168-1184 by y2354-2355. Interior hollow throughout y2282-2346 (x1175-1200 y2300-2330: 0 blue) - one closed ring: not 8 (no mid pinch, no second loop), not 2 (the base closes the loop, both flanks run top-to-bottom), no descender (0 ink at row 2356), so 0, the writer's oval variant (rows 3/5), not row 8's trapezoid. Ink just outside the box on all four sides 0: col 1138 0, col 1224 0, row 2271 0, row 2356 0; margins L 39 R 20 T 16 B 2; window first/last 6 cols 0 ink. Printed rule below is dark y2359-2363; rows y2356-2358 hold 0 blue, so the base ink is not the rule. IN WORDS 'ZERO', one line, 3 blue components / 4 letters: Z x1607-1695 y2264-2341 (top bar y2264-2274 x1607-1685, diagonal from x1675-1681 y2276 down-left to x1611-1619 y2332-2340, retraced bottom bar y2328-2342 x1611-1689); E+R fused in one component x1729-1853 y2253-2331 (E: stem x1731-1737 y2266-2318, top bar y2260-2266 x1729-1759, middle bar y2286-2292 x1731-1777+, bottom bar y2314-2322 x1733-1779; R: stem x1799-1807 y2262-2330 slanting, bowl top arch y2262-2264 x1813-1849, right flank x1837-1853 y2266-2280 closing back toward the stem y2286-2300, leg y2312-2328 down-right to x1841-1847); O x1872-1909 y2261-2319 (open-topped oval, this writer's usual O). Reads Z-E-R-O. Figures 0 and words ZERO agree: value 0, PRESENT (a written 0 in an inked cell is a present zero, never UNREAD; rule 3.1). Hand ink did not smear the printed figures rule x1405-1440 (0 blue comps there). Beyond-rule residue x2075-2199 (8 components past the boundary rule x2052-2059) is not counted as this cell's words. Party/S/N columns carry print only: S/N 9, APP (3 letters as printed, 6x-8x crops; the printed sequence AAC, ADC, ADP, APC, APGA, APM continues alphabetically).",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1144,
+        2392,
+        74,
+        73
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '= 0 =': blue double dashes each side (leading x1000-1085 y2406-2426 and x995-1089 y2447-2467; trailing x1253-1340 y2391-2407 and x1251-1351 y2430-2446), all outside the window x1100-1249 y2366-2469. One connected blue component x1144-1217 y2392-2464 (w 74, h 73, 1349 px, frac 0.250): pen-start overlap blob y2392-2398 x1190-1214 (single short entry, the overlap-start lobe this writer's zeros carry, same as row 8); top arch y2394-2400 spanning x1160-1214 and joining both flanks; left flank from the arch left end x1158-1162 (y2400) drifting down-left x1150-1156 (y2410-2422) to x1144-1150 (y2424-2438), sweeping into the base x1152-1166 (y2444-2456); right flank x1206-1217 (y2400-2438), in to x1199-1211 (y2440-2452); base stroke y2458-2464 x1162-1202 (joined y2458-2460), taper x1178-1180 at y2464. Interior hollow y2410-2452 (x1175-1200 y2415-2445: 0 blue) - one closed ring: not 8 (no mid pinch), not 6 (top connects to BOTH flanks), not 9 (no stroke below y2465; 0 blue row 2465); reads 0. Ink just outside the box on all four sides 0: col 1143 0, col 1218 0, row 2391 0, row 2465 0; margins L 44 R 32 T 26 B 5; window first/last 6 cols 0 ink. Printed rule below is dark y2471-2472; rows y2465-2470 hold 0 blue. IN WORDS 'ZERO', one line, 4 blue components / 4 letters: Z x1602-1690 y2363-2446 (top bar slanting down-left x1680 y2364 to x1602 y2382 with the diagonal head at x1674-1688 y2364-2386, diagonal down-left x1670 (y2388) to x1616 (y2436), bottom bar y2438-2446 x1606-1686); E x1710-1787 y2366-2439 (stem x1723-1729 y2378-2438, slant top bar y2366-2376 x1709-1743, middle bar y2394-2404 x1731-1765, bottom bar y2426-2436 x1721-1767); R x1781-1848 y2365-2434 (stem x1787-1793 y2376-2432, bowl arch y2366-2370 x1787-1825, right flank x1819-1829 y2372-2390 closing into the stem y2394-2404, leg y2412-2428 down-right to x1839-1847); O x1870-1930 y2367-2431 (open-topped oval: left flank x1870-1877, right flank x1919-1930, base joined y2426-2431 x1893-1917). Reads Z-E-R-O. Figures 0 and words ZERO agree: value 0, PRESENT (rule 3.1). Hand ink did not smear the printed figures rule x1405-1440 (0 blue comps there). Beyond-rule residue x2084-2199 (6 components past the boundary rule) is not counted as this cell's words. Party/S/N columns carry print only: S/N 10, BP (2 letters as printed, 6x-8x crops).",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1154,
+        2501,
+        66,
+        75
+      ],
+      "ink": "hand",
+      "note": "row 11 NNPP. Figures: one glyph, single closed ring, read 0. Mask components >=25 px inside window x1140-1227 y2496-2577: exactly one, the digit (x1154-1219 y2501-2575, 1286 px, box fill 1286/(66x75)=0.260, interior third x1176-1198 y2526-2551: 0 blue px). Dashes outside the window on both sides (blue-mask evidence, never colour): leading pair x1004-1134 (1019 px, y2524-2544) and x1000-1137 (912 px, y2550-2581), trailing pair x1229-1336 (580 px, y2503-2525) and x1236-1333 (524 px, y2530-2549). Box edges clean on all four sides: window margin L 14 R 8 T 5 B 2, first/last-6-col ink 0/0, ink in the just-outside adjacent column/row (x1153, x1220, y2500, y2576) = 0/0/0/0. One loop, not 8: no mid-height pinch (flanks run straight through y2530-2546 at x1154-1160 left and x1213-1219 right), hollow interior 0 px, 4x visual pass says one oval with a hollow centre. Not 6: at the top the arc joins BOTH flanks in y2502-2510, max-x witness at y2526-2533 (right flank present in the upper third), no open ascender, only the pen start/stop cusp hooking inward at x1172-1184 y2508-2519 above an empty interior. Not 7/1: full left and right flanks. The min-x witness (y2535-2542) and max-x witness (y2526-2533) sit on opposite flanks of one loop, max-y x1171 = bottom base. Base y2570-2575 (12 px wide); the printed row rule is y2583-2588 (blue 0 dark 47 at y2584) and is not merged with the ink. Figures-column vertical rule x1405-1440: 0 blue comps, no smearing, so the glyph is wholly inside the figures cell. Words: read ZERO, three letter groups x1610-1715, x1720-1837, x1862-1911 (1510, 2354 and 1072 px) x y2478-2564; Z/E/R/O, E+R fused into one component (E x1720-1775 + R bowl/leg x1776-1837, exactly the row 9 and sheet_08 pattern). (A 85 px fragment x1788-1817 y2588-2591 inside this wider band belongs to the top of row 12's R, not to row 11.) Agreement: figures 0, words ZERO = 0, row written, PRESENT. bbox = ink extent in the window, measured on the figures-cell ink: the printed IN FIGURES / IN WORDS separator stays too faint in this band for an ink-defined box (same as rows 1-10 of this sheet).",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1126,
+        2611,
+        75,
+        70
+      ],
+      "ink": "hand",
+      "note": "row 12 PRP. Figures: one glyph, single closed ring, read 0. Mask components >=25 px inside window x1125-1200 y2605-2689: the digit (x1126-1200 y2611-2680, 1614 px, box fill 1614/(75x70)=0.307) plus a 36 px piece of the trailing dash at x1194-1200 y2661-2667 (merge below; the bbox is unchanged because the piece lies inside the digit extent; ink 1650 = 1614 digit + 36 dash). Dashes outside the window (blue-mask evidence, never colour): leading pair x1008-1080 (416 px, y2627-2645) and x999-1124 (689 px, y2658-2682); trailing pair x1211-1293 (496 px, y2621-2639) and x1194-1287 (540 px, y2648-2667). The lower trailing dash crosses the digit's right-flank columns: its left tip x1194 sits 6 px inside the digit's x range at y2648-2667, so a rectangular window cannot separate them (documented limit; same class as sheet_08 rows 11-12 where the leading dash reached the box column). Just-outside-box proof: left column x1125 (y2611-2680) = 0, top row y2610 = 0, bottom row y2681 = 0; right column x1201 carries ink only at y2661-2667, and every one of those 7 px belongs to the 540 px trailing-dash component (x1194-1287 y2648-2667), not to the digit (component-verified by label flood fill from x1125); window first-6-col ink 57 px = the digit's own left flank x1126-1130. One loop, not 8: no mid-height pinch, hollow interior third x1151-1176 y2634-2657 = 0 blue px, flanks run continuously y2628-2652; 4x visual pass says single ring with one open counter. Not 6: the top arc y2612-2620 joins both flanks (max-x witness y2628-2636 upper right, min-x witness y2659-2660 lower left, min-y x1166, max-y x1150-1157 = bottom base y2674-2680). Not 7/1: full left and right flanks. Base closes leftward x1126-1157 y2661-2680. Rows y2681-2690: blue 0 dark 0; the printed row rule y2698-2704 is not merged with the ink. Figures-column vertical rule x1405-1440: 0 blue comps, no smearing. Words: read ZERO, four letters x1614-1679, x1705-1767, x1780-1851, x1862-1908 (1231, 1096, 1264 and 1032 px) x y2588-2668; Z/E/R/O, the R's bowl top starts at y2588. Agreement: figures 0, words ZERO = 0, row written, PRESENT. bbox = ink extent in the window, measured on the figures-cell ink (same as rows 1-11).",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1099,
+        2724,
+        80,
+        90
+      ],
+      "ink": "hand",
+      "note": "row 13 SDP. Figures: one glyph, single closed ring, read 0. Mask components >=25 px inside window x1096-1185 y2716-2819: exactly one, the digit (x1099-1178 y2724-2813, 1756 px, box fill 1756/(80x90)=0.244, interior third x1125-1152 y2754-2784: 0 blue px). Dashes outside the window (blue-mask evidence, never colour): leading pair x993-1072 (479 px, y2754-2772) and x988-1091 (624 px, y2784-2807); trailing pair x1193-1287 (557 px, y2741-2760) and x1197-1296 (588 px, y2776-2792); the lower trailing dash carries a 46 px pale split tip at x1187-1195 y2788-2795 (known sheet trap, treated as one dash) which window edge x1185 keeps out. Box edges clean on all four sides: just-outside adjacent column/row ink L(x1098) 0, R(x1179) 0, T(y2723) 0, B(y2814) 0; margins L 3 R 7 T 8 B 6; window first/last 6 cols 63/0 (the 63 px is the digit's own left flank x1099-1101). One loop, not 8: no mid-height pinch (flanks run continuously, left x1099-1104 y2755-2785, right x1173-1178 y2741-2801), hollow interior 0 px, top arc y2725-2735 joins both flanks; min-x witness y2774-2781 and max-x witness y2767-2776 sit on opposite flanks, min-y x1134-1135 top arc, max-y x1139-1142 bottom base. Not 6 (right flank present at the upper third in ASCII rows y2737-2741), not 9/7/1 (full left AND right flanks). Base closes y2805-2813; the printed row rule y2816-2822 is dark-only (blue 0), not merged with the ink. Figures-column vertical rule x1405-1440: 0 blue comps, no smearing. Words: read ZERO, one line, four separate letter groups x1616-1695, x1716-1767, x1791-1851, x1871-1929 (1351, 1026, 1243 and 1198 px) x y2702-2790 = Z / E / R / O, none fused (unlike rows 9/11); 8x visual pass confirms ZERO letter by letter. Beyond-rule x2060-2199: no >=25 px blue comps (clean). Agreement: figures 0, words ZERO = 0, row written, PRESENT. bbox = ink extent in the window, blue-minus-red mask, method t637.",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1122,
+        2843,
+        92,
+        85
+      ],
+      "ink": "hand",
+      "note": "row 14 YPP. Figures: one glyph, single closed ring, read 0. Mask components >=25 px inside window x1115-1229 y2836-2931: the digit (x1122-1213 y2843-2927, 1906 px; window box total 1907, 1 px speck below the 25 px threshold; box fill 1907/(92x85)=0.244, interior third x1152-1183 y2871-2899: 0 blue px). Dashes outside the window (blue-mask evidence, never colour): leading pair x993-1094 (650 px, y2868-2895) and x996-1093 (522 px, y2910-2929); trailing pair x1241-1323 (487 px, y2858-2873) and x1233-1331 (597 px, y2890-2910). Gaps digit-to-dash: 28 px left, 20 px right, no cross-touch, so no merge of the row-12 class. Box edges clean on all four sides: just-outside ink L(x1121) 0, R(x1214) 0, T(y2842) 0, B(y2928) 0; margins L 7 R 16 T 7 B 4; window first/last 6 cols 0/0. One loop, not 8: hollow interior 0 px, no mid-height pinch; the lower-left shows a retrace double stroke along the same flank (x1125-1131 y2895-2911), not an inward crossing; min-x witness y2901-2905 and max-x witness y2880-2883 on opposite flanks; min-y x1178-1185 (top arc, with entry hook y2849-2855 x1147-1153), max-y x1147-1158 = bottom base y2919-2927. Not 6: top arc y2843-2849 spans x1157-1195 and joins both flanks; not 9 (0 blue below y2928; printed rule y2933+ dark-only, not merged). Figures-column vertical rule x1405-1440: 0 blue comps, no smearing. Words: read ZERO, one line, four separate letter groups x1618-1703, x1732-1795, x1809-1869, x1895-1940 (1603, 1198, 1192 and 1116 px) x y2818-2904 = Z / E / R / O; the O is the writer's open-topped oval with a detached pen-start dot above it (sheet-wide 0 glyph trait); 8x visual pass confirms ZERO letter by letter. Beyond-rule x2060-2199: no >=25 px blue comps. Agreement: figures 0, words ZERO = 0, row written, PRESENT. bbox = ink extent in the window, blue-minus-red mask, method t637.",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1145,
+        2953,
+        70,
+        91
+      ],
+      "ink": "hand",
+      "note": "row 15 ZLP. Figures: one glyph, single closed ring, read 0. Mask components >=25 px inside window x1115-1229 y2950-3049: exactly one, the digit (x1145-1214 y2953-3043, 1473 px, box fill 1473/(70x91)=0.231, interior third x1168-1191 y2983-3013: 0 blue px). Dashes outside the window (blue-mask evidence, never colour): leading pair x988-1098 (736 px, y2988-3008) and x993-1100 (the lower dash trails 28 px of pale diagonal ink to x1100 y3032-3059 into the bottom-rule band; 679 px); trailing pair x1246-1314 (620 px, y2967-2988) and x1236-1328 (613 px, y3008-3028). Gaps digit-to-dash: 45 px left, 21 px right, no cross-touch. Box edges clean on all four sides: just-outside adjacent column/row ink L(x1144) 0, R(x1215) 0, T(y2952) 0, B(y3044) 0; margins L 30 R 15 T 3 B 6; window first/last 6 cols 0/0. One loop, not 8: hollow interior 0 px, no mid-height pinch (flanks continuous: left 6 cols 142 px, right 6 cols 146 px at the mid third); top arc y2953-2965 joins both flanks (entry hook descends the right inside y2961-2965); min-x witness y2996-3005 and max-x witness y2992-2999 sit on opposite flanks, min-y x1169-1174 top arc, max-y x1166-1171/x1177-1178 bottom base y3037-3043. Not 6: left flank present at the upper third (ASCII rows y2966-2981); not 9/7/1 (full left AND right flanks). Base closes y3037-3043; below-box scan y3044-3048 blue 0, dark 0; the next block's printed band starts dark y3049+ (blue 0), not merged with the ink. Figures-column vertical rule x1405-1440: 0 blue comps, no smearing. Words: read ZERO, one line, four separate letter groups x1627-1714, x1732-1793, x1797-1858, x1872-1923 (1659, 1310, 1304 and 1225 px) x y2933-3025 = Z / E / R / O, none fused; the O is the writer's open-topped oval with a detached pen-start dot above it (sheet-wide 0 glyph trait); 4x visual pass confirms ZERO letter by letter. Band cut y3030 keeps the summary block out: the y3020-3030 fragments x1920-1943/x1950-1970 ride the rule band 51 px right of the O (excluded, not a fifth group); beyond-rule x2060-2199 above y3020: no >=25 px blue comps (the rule-band fragments x2060-2114 y3020-3056 belong to the next block, excluded). Agreement: figures 0, words ZERO = 0, row written, PRESENT. bbox = ink extent in the window, blue-minus-red mask, method t637.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 0
+    }
+  ],
+  "sheet_id": "SENT3-16",
+  "status": "INCOMPLETE"
+}

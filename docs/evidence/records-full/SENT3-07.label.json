@@ -1,0 +1,284 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-09T16:21:41Z",
+      "minutes": 198.2,
+      "pass": 1,
+      "started_at": "2026-12-09T13:03:26Z",
+      "tool_version": "handlabel-sentinel3/0.3.0"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "EDE NORTH",
+    "party_count_observed": 15,
+    "pu_code": "29/07/01/001",
+    "state": "Osun",
+    "ward": "OLABA/ATAPARA"
+  },
+  "created_at": "2026-12-09T16:21:41Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_07.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:04:29Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3680566,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "26c22242af3528d3dca93093067cfaa2de511d7833b2548df870e9f6e30671d4",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000557. The printed polling unit reads EDE NORTH / OLABA/ATAPARA / BESIDE FUNMI COSMETICS. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 314. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 7 and were NOT transcribed here. T578 read positions 1-4 (A, AA, AAC, ADC) from labels/sentinel3/img/sheet_07.jpg and added them as rows with a measured bbox on each. The four boxes are blue-minus-red ink extents measured from the JPEG (docs/evidence/t578_measure_boxes.py), not drawn by eye, and each window holds the figure only: the flanking dashes, the printed rules and the tall mark right of the 243 are excluded. AAC is a written 0, not a blank. Positions 5-15 are not annotated by this ticket, and no annotation pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the four rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T582 then read positions 5-6 (ADP, APC) the same way and appended them: same field set, bbox measured with the same mask (docs/evidence/t582_measure_boxes.py). Row 6's right dash abuts the 3 and is outside its bbox. Positions 7-15 remain unannotated, still no annotation pass block, so C2 stays FAIL on this record. groundTruthVotes was not touched and was compared only after the write. T593 then read positions 9-15 (APP, BP, NNPP, PRP, SDP, YPP, ZLP) the same way and appended them: same field set, each box the measured blue-ink extent of the figure only (docs/evidence/t593_measure_boxes.py), each value confirmed by a second read written independently (docs/evidence/t593_reverify.py). Five are written zeros, YPP is a 1 and ZLP a 2. Positions 7-8 (APGA, APM) are still not in rows[]: no ticket has read them, so the record holds 13 of 15 rows and the C2 pass block is withheld rather than closed over a gap (docs/SENT_C2_SHEET07.md section 4). groundTruthVotes was not touched and was compared only after the write. T613 then read the two rows T593 measured but did not write: positions 7 (APGA) and 8 (APM), both written zeros, each box the measured blue-ink extent of the figure only and each value confirmed by a second read written independently (docs/evidence/t613_measure_pass1.py, docs/evidence/t613_measure_pass2.py). The record now holds 15 of 15 rows and the single pass block is closed over them (docs/SENT_C2_SHEET07_ROWS_7_8.md). groundTruthVotes was not touched and was compared only after the write.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        1133,
+        1250,
+        191,
+        68
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 243, a dash at the left, no leading zero; IN WORDS 'TWO HUNDRED AND FORTY' with 'THREE' inserted after it, i.e. TWO HUNDRED AND FORTY THREE. A separate tall mark sits to the right of the 3, rising above the digit line; it is not a fourth digit and is outside the bbox.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 243
+    },
+    {
+      "bbox": [
+        1219,
+        1335,
+        46,
+        50
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 2 with a dash at each side, no leading zero; IN WORDS 'Two' followed by a trailing dash. Written figure, not a blank.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 2
+    },
+    {
+      "bbox": [
+        1212,
+        1422,
+        43,
+        45
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0 with a dash at each side; IN WORDS 'ZERO' between dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1198,
+        1495,
+        10,
+        49
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 1 with a dash at each side, no leading zero; IN WORDS 'ONE' followed by a trailing dash.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1174,
+        1579,
+        42,
+        44
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 2 with a dash at each side, no leading zero; IN WORDS 'TWO' between dashes. Written figure, not a blank.",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 2
+    },
+    {
+      "bbox": [
+        1162,
+        1655,
+        76,
+        49
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 63 as two digits set close together, with a dash at each side and no leading zero; IN WORDS 'SIXTY THREE' between dashes. The right dash abuts the 3 and is excluded from the bbox, as is the short stroke running from that dash toward the printed rule below.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 63
+    },
+    {
+      "bbox": [
+        1174,
+        1757,
+        45,
+        38
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: an oval loop 45 px wide and 38 px tall whose lower right stroke is broken, so the loop does not close: 0 enclosed holes under 8-connectivity and 0 under a 4-connected test, where the written zeros elsewhere on this page have 1, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The nearest ink outside the bbox is the left dash, ending at x 1154, and the right dash, starting at x 1240; neither is inside the box.",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1168,
+        1840,
+        50,
+        41
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 50 px wide and 41 px tall with one enclosed hole under both an 8-connected flood fill and a 4-connected union-find, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The left dash ends 21 px left of the bbox and the right dash starts 9 px right of it; neither is inside the box.",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1176,
+        1922,
+        60,
+        46
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 60 px wide and 46 px tall with one enclosed hole, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The right dash is fused to the loop's right edge and is outside the bbox, which stops where the loop's own ink ends.",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1177,
+        2000,
+        55,
+        48
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 55 px wide and 48 px tall with one enclosed hole, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The 4-connected hole count is 2: the loop plus a small enclosed pen speck inside the heavy top stroke.",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1176,
+        2096,
+        50,
+        40
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 50 px wide and 40 px tall with one enclosed hole, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1149,
+        2183,
+        56,
+        49
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 56 px wide and 49 px tall with one enclosed hole, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The left dash ends 3 px left of the bbox.",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1132,
+        2266,
+        54,
+        48
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop 54 px wide and 48 px tall with one enclosed hole, and a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1163,
+        2355,
+        12,
+        59
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 1: a bare vertical stroke 12 px wide and 59 px tall, no cross-stroke at the head, no leading digit, a dash at each side. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. Written figure, not a blank.",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1157,
+        2443,
+        60,
+        68
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 2: a top arc, a right shoulder and a diagonal brought down left past the printed rule, 60 px wide and 68 px tall, with a dash at the right. The descender crosses the rule line and the bbox follows the ink to y 2510, so this box is taller than the six zeros above it. IN WORDS the cell carries ink but was not read by this ticket, which ran no model and no OCR engine, so the value rests on the figure cell alone. Written figure, not a blank.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 2
+    }
+  ],
+  "sheet_id": "SENT3-07",
+  "status": "INCOMPLETE"
+}

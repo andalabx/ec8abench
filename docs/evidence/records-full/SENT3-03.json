@@ -1,0 +1,314 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T05:06:00Z",
+   "minutes": 46.0,
+   "pass": 1,
+   "started_at": "2026-12-09T04:20:00Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": true,
+  "rows_sum_matches_total_valid": true,
+  "valid_plus_rejected_matches_cast": true
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "AYEDAADE",
+  "party_count_observed": 15,
+  "pu_code": "29/03/01/001",
+  "state": "Osun",
+  "ward": "BALOGUN"
+ },
+ "created_at": "2026-12-09T05:06:00Z",
+ "double_annotated": false,
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2468,
+    854,
+    179,
+    77
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 321
+  },
+  "rejected": {
+   "bbox": [
+    2474,
+    1245,
+    122,
+    88
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 2
+  },
+  "total_cast": {
+   "bbox": [
+    2412,
+    1448,
+    207,
+    87
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 321
+  },
+  "total_valid": {
+   "bbox": [
+    2434,
+    1351,
+    186,
+    83
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 319
+  }
+ },
+ "filename": "sheet_03.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T22:21:40Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 4060660,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "sha256": "86b30cef0ef62fdc38c5e57a28a1b171f72ee76573f11d70ce61a77e8bf9abc3",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_03.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 0308ae6c-24a1-457d-9953-73b136b34bce",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "T482 annotation pass 1, smallest-gap sheet in the T442 audit. The page was read from labels/sentinel3/img/sheet_03.jpg (3072x4096) on 2026-12-09: whole-page locator view first, then each summary line and each of the 15 party figures cropped from its own cell and read at 2x to 4x. No OCR package was run and no value was copied from labels/sentinel3/manifest.json; the manifest's groundTruthVotes was compared only after the read and agrees row for row. Summary box: 1 register 812, 2 accredited 321, 3 issued 812, 4 unused 491, 5 spoiled a dash (nil, no digit written), 6 rejected 02, 7 total valid 319, 8 total used 321. Party figures 135, 0, 0, 03, 01, 179, 0, 0, 0, 0, 0, 0, 0, 0, 01: they sum to 319 = total valid; rejected 2 + valid 319 = 321 = total used; cast 321 = accredited 321; unused 491 + used 321 = issued 812. The IN WORDS column agrees on every non-zero row (ONE HUNDRED AND THIRTY FIVE, THREE, ONE, ONE HUNDRED AND SEVENTY NINE, ONE). The sheet is skewed 1.75 degrees clockwise and crossed by a long blue diagonal strike-through over the blank rows; boxes are the blue-ink extent inside each value's own cell, so the ditto dash written beside a zero is inside the zero's box where it abuts the glyph. The summary boxes were measured on the strict ink mask (B-R>22, B-G>8, luminance<155); the row boxes on the looser mask (B-R>7, luminance<172) inside each row band, because the figures there are fainter. One annotation pass only, by one reader: double_annotated is false and this is not inter-annotator agreement. form_read is carried over from the T410 page read.",
+ "quality": {
+  "band": "low_light",
+  "clipped_fraction": 0.0,
+  "laplacian_variance": 267.4,
+  "mean_luminance": 152.4,
+  "rotation_deg": 1.75
+ },
+ "rows": [
+  {
+   "bbox": [
+    788,
+    1705,
+    202,
+    86
+   ],
+   "ink": "hand",
+   "note": "figures 135; IN WORDS ONE HUNDRED AND THIRTY FIVE",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 135
+  },
+  {
+   "bbox": [
+    700,
+    1816,
+    75,
+    82
+   ],
+   "ink": "hand",
+   "note": "party AA; figures 0, a closed oval with a pen-start tick inside the upper left, measured inside bbox [700,1816,75,82]; one trailing hand dash runs from x773 to x1012 and the bbox right edge catches only its first 2 px where it touches the loop. IN WORDS a single long hand dash arches across the whole words cell (x1128-1798); no spelled number is written.",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    692,
+    1932,
+    118,
+    92
+   ],
+   "ink": "hand",
+   "note": "party AAC; figures 0, one wide closed oval measured inside bbox [692,1932,118,92] (118 px wide, one counter, no mid stem, so one zero not two); one trailing hand dash runs from x822 to x1020. IN WORDS a single long hand dash arches across the words cell (x1147-1791); no spelled number is written.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    822,
+    2044,
+    143,
+    80
+   ],
+   "ink": "hand",
+   "note": "figures 03; IN WORDS THREE",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 3
+  },
+  {
+   "bbox": [
+    840,
+    2150,
+    88,
+    85
+   ],
+   "ink": "hand",
+   "note": "figures 01; IN WORDS ONE",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    789,
+    2262,
+    161,
+    87
+   ],
+   "ink": "hand",
+   "note": "figures 179; IN WORDS ONE HUNDRED AND SEVENTY NINE",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 179
+  },
+  {
+   "bbox": [
+    687,
+    2373,
+    93,
+    107
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval x686-799 y2365-2455 (enclosed counter 4361 px, B-R>4) with a pen-start tick x751-757 y2384-2388 and one trailing hand dash x786-1125 y2404-2418 that ends at the figures/words rule x1127; no second digit. party cell reads APGA, four printed glyphs x355-526. bbox [687,2373,93,107] clips 120 px of oval top above y2373 and 400 px of right arc beyond x780, excludes the dash entirely, and its band y2463-2479 holds 527 px of row 8's oval top rather than row 7 ink. IN WORDS a hand dash arches x1128-1690 y2408-2485, no spelled number; a long cancellation slash crosses the cell at x1706-1781 and continues down through the words cells of rows 8-14.",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    684,
+    2484,
+    81,
+    108
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval x684-802 y2463-2559 whose right arc x765-802 is faint (above y2473 it registers only at B-R>4, not at B-R>7/lum<172) with a pen-start tick x748-766 y2472-2494 and one trailing hand dash x790-1079 y2497-2531 stopping short of the rule; no second digit. party cell reads APM, three printed glyphs x376-501. bbox [684,2484,81,108] excludes 477 px of this oval's own top arc above y2484 and 467 px of its right arc beyond x765 (only 1019 px of row 8's own ink inside), and its band y2580-2591 catches 37 px of row 9's oval top. IN WORDS the cell holds no own dash and no spelled number; the only ink in the band is the cancellation slash crossing x1597-1679 y2486-2570 from the row 7 block.",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    672,
+    2596,
+    122,
+    90
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval x671-794 with one trailing horizontal hand dash x811-1093; no second digit",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    681,
+    2707,
+    103,
+    108
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval joined to one trailing horizontal hand dash extending to x1084; no second digit",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    696,
+    2819,
+    108,
+    107
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval x692-809 with one trailing horizontal hand dash x814-1070; no second digit",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    672,
+    2930,
+    143,
+    107
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval joined to one trailing horizontal hand stroke extending to x1064; no second digit",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    696,
+    3041,
+    84,
+    108
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval joined to one trailing horizontal hand dash extending to x1064; no second digit",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    676,
+    3153,
+    89,
+    84
+   ],
+   "ink": "hand",
+   "note": "figures 0 -, a single closed hand oval joined to one trailing horizontal hand dash extending to x1129 at the figures/words rule; no second digit",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    767,
+    3264,
+    124,
+    78
+   ],
+   "ink": "hand",
+   "note": "figures 01; IN WORDS ONE",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 1
+  }
+ ],
+ "sheet_id": "SENT3-03",
+ "status": "COMPLETE"
+}

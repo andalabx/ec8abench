@@ -1,0 +1,259 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-08T20:07:00Z",
+   "minutes": 22.0,
+   "pass": 1,
+   "started_at": "2026-12-08T19:01:00Z",
+   "tool_version": "handlabel-sentinel3/0.1.0"
+  },
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T00:06:16Z",
+   "minutes": 6.7,
+   "pass": 2,
+   "started_at": "2026-12-08T23:59:32Z",
+   "tool_version": "handlabel-sentinel3/0.2.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": null,
+  "rows_sum_matches_total_valid": null,
+  "valid_plus_rejected_matches_cast": null
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "BORIPE",
+  "party_count_observed": 15,
+  "pu_code": "29/06/01/001",
+  "state": "Osun",
+  "ward": "OLOTI IRAGBIJI"
+ },
+ "created_at": "2026-12-08T20:20:00Z",
+ "double_annotated": false,
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2349,
+    818,
+    158,
+    61
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 441
+  },
+  "rejected": {
+   "bbox": [
+    2401,
+    1157,
+    83,
+    53
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 19
+  },
+  "total_cast": {
+   "bbox": [
+    2372,
+    1325,
+    134,
+    55
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 441
+  },
+  "total_valid": {
+   "bbox": [
+    2384,
+    1241,
+    170,
+    55
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 422
+  }
+ },
+ "filename": "sheet_06.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T21:26:34Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3551670,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "sha256": "219d5790421659b53c18eb69ad1082912ebea5335e4722ac4dddf4a285149d7c",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_06.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 0ec98121-f68d-4e02-b6c8-38a9d51e7900",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "Printed header, OCR-read from the image: '2026 OSUN STATE GOVERNORSHIP ELECTION'. context.election is set to governorship_osun_2026, which is truthful but is NOT a member of the published enum in schema/sheet_label.schema.json. See labels/sentinel3/ANNOTATION_NOTES.md section 5. Values read by eye from the 3072x4096 JPEG at 2x to 7x zoom; boxes are blue-ink extents from work/cells.py, +-10 px except where noted. Single annotation pass. Summary row 5 (spoiled ballot papers) holds a single dash at [2379,1084,129,17]; rule 3.1 makes a single dash 0, PRESENT, but the mark is not blue like the other figures, so its ink colour was not established and it is not a schema field. Summary row 3 (issued) is 468, not 1168: its ink splits into three wide glyphs over 170 px, while row 1 (register, 1168) splits into four over 129 px. The officer's own figures are then inconsistent, because 468 issued is less than 727 unused; that is a property of the form, not a reading error, and no schema check covers it (issued/unused are not schema fields). form_read added by T390 after a fresh full-page read of the JPEG on 2026-12-08: the printed code box reads 'FORM EC 8A' (a space between EC and 8A, no suffix), normalised to the contract value EC8A; the header also prints '2026 OSUN STATE GOVERNORSHIP ELECTION'; the party table carries handwritten rows (6 of 15 on sheet 06, 15 of 15 on sheets 12 and 18). read_at is the completion time of that re-read, not a per-page stopwatch. filename is the basename of the JPEG under labels/sentinel3/img/ whose sha256 equals image.sha256. Pass 2 (T434, 2026-12-08T23:59:32Z to 2026-12-09T00:06:16Z) re-read the page from the JPEG: the whole page fitted to 760 px wide to locate the summary box and the party table, then each of the 10 transcribed values cropped from its own bbox with a 45 px margin at 3x and read separately, then the 15 party rows cropped as one column strip with row guides to check party order and the blank cells. All 10 values matched pass 1 and no box was moved: 441, 19, 422, 441 in the summary, and 174, 7, 5, 232, 2, 2 in rows 1, 4, 5, 6, 14, 15. The arithmetic closes -- 174+7+5+232+2+2 = 422 total valid, 422+19 = 441 total cast, 441 cast against 441 accredited. Rows 2, 3, 7 to 13 stay UNREAD: at 4x their cells carry only diffuse grey show-through from the reverse of the paper, with no surface ink, so a low-zoom read that reports 8, 0, 2 there is reading the bleed and not the page. Both passes were made by the same reader, so double_annotated stays false and pass 2 is a self-consistency check, not agreement. Pass 2's digits were read through this host's vision tool on 3x crops, which is weaker evidence than an unaided read; crops are labels/sentinel3/work/s06_t434_*.png.",
+ "quality": {
+  "band": "low_light",
+  "clipped_fraction": 0.0001,
+  "laplacian_variance": 67.7,
+  "mean_luminance": 131.9,
+  "rotation_deg": -0.75
+ },
+ "rows": [
+  {
+   "bbox": [
+    875,
+    1569,
+    218,
+    96
+   ],
+   "ink": "hand",
+   "note": "figures 174; IN WORDS reads ONE HUNDRED AND SEVENTY FOUR",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 174
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "AA",
+   "position": 2,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "AAC",
+   "position": 3,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": [
+    937,
+    1863,
+    67,
+    89
+   ],
+   "ink": "hand",
+   "note": "figures 7; IN WORDS reads SEVEN (V drawn U-shaped, N drawn M-shaped, as in rows 1, 5 and 6)",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 7
+  },
+  {
+   "bbox": [
+    938,
+    1976,
+    83,
+    84
+   ],
+   "ink": "hand",
+   "note": "figures 5; IN WORDS reads FIVE",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 5
+  },
+  {
+   "bbox": [
+    844,
+    2080,
+    274,
+    83
+   ],
+   "ink": "hand",
+   "note": "figures 232; IN WORDS reads TWO HUNDRED AND THIRTY TWO",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 232
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "APGA",
+   "position": 7,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "APM",
+   "position": 8,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "APP",
+   "position": 9,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "BP",
+   "position": 10,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "NNPP",
+   "position": 11,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "PRP",
+   "position": 12,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "cell left blank; blank is not zero (rule 3.1)",
+   "party": "SDP",
+   "position": 13,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": [
+    911,
+    2946,
+    84,
+    82
+   ],
+   "ink": "hand",
+   "note": "figures 2; IN WORDS reads TWO",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    906,
+    3068,
+    83,
+    81
+   ],
+   "ink": "hand",
+   "note": "figures 2; IN WORDS reads TWO",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 2
+  }
+ ],
+ "sheet_id": "SENT3-06",
+ "status": "INCOMPLETE"
+}

@@ -1,0 +1,322 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T02:45:25Z",
+   "minutes": 21.4,
+   "pass": 1,
+   "started_at": "2026-12-09T02:24:00Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  },
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-09T03:04:59Z",
+   "minutes": 15.2,
+   "pass": 2,
+   "started_at": "2026-12-09T02:49:48Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": false,
+  "rows_sum_matches_total_valid": true,
+  "valid_plus_rejected_matches_cast": false
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "ATAKUMOSA WEST",
+  "party_count_observed": 15,
+  "pu_code": "29/02/01/001",
+  "state": "Osun",
+  "ward": "OSU I"
+ },
+ "created_at": "2026-12-09T04:11:31Z",
+ "double_annotated": false,
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2575,
+    735,
+    142,
+    83
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 378
+  },
+  "rejected": {
+   "bbox": [
+    2598,
+    1141,
+    58,
+    62
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 2
+  },
+  "total_cast": {
+   "bbox": [
+    2541,
+    1313,
+    173,
+    94
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 384
+  },
+  "total_valid": {
+   "bbox": [
+    2556,
+    1228,
+    137,
+    85
+   ],
+   "ink": "hand",
+   "state": "PRESENT",
+   "value": 376
+  }
+ },
+ "filename": "sheet_02.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T22:21:40Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3992367,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "sha256": "dbe49d2dad55b7903f10ab1d5ff4837e2a0b60dd19fcaf8bcc0d1879ed2657a0",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_02.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 481e97bd-98c5-4107-b920-86cb031c59b0",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "T467. Pass 2 completes the party rows of sheet_02: rows 9-15 are APP 0, BP 0, NNPP 0, PRP 0, SDP 0, YPP 0, ZLP 0, each with a bbox in image pixels, so all 15 party rows now carry a value and a box. Read from the JPEG labels/sentinel3/img/sheet_02.jpg (3072x4096) on 2026-12-09: a page overview located rows 8-15 and the printed TOTAL VALID VOTES row, then each of the seven figures was cropped from its own cell and read at 3x-4x, and the same row's IN WORDS entry was read from a separate crop; all seven figures read 0 and all seven words read ZERO. All 15 rows now sum to 376 (200+3+172+1), which matches the printed TOTAL VALID VOTES 376 / THREE HUNDRED AND SEVENTY SIX. Boxes are blue-minus-red ink extents (B-R>30, B-G>20, B>G+12, luminance<200) in the IN FIGURES cell x 900-1300, unioned per row band, then drawn back over the image and checked against each cell. The threshold is stricter than pass 1's (B-R>25, B-G>12) because the printed rule at y 2958-2961 is bluish enough to pass the looser mask and bridge the zeros of rows 13 and 14; at the stricter threshold those two boxes separate cleanly with paper and the rule between them. No OCR package was run and no model was called. No value was copied from labels/sentinel3/manifest.json or from any other record. The record's existing groundTruthVotes already listed zeros for these parties, so this reading was not blind to that prior; every figure and word above was still read from the page. The annotation block now has pass 1 (rows 1-8) and pass 2 (rows 9-15), both by the same reader over disjoint rows; double_annotated is not set and nothing here is an inter-annotator measurement. T475 closed the label. The eight required blocks are added: label_version, sheet_id, created_at, image, context, quality, fields and checks. The 15 party rows and both annotation passes are byte-identical to T467; nothing in them was re-read, re-boxed or re-valued. created_at is the instant this record was assembled as a full label (2026-12-09T04:11:31Z), not the earlier module-loading date: before T475 the file was a partial row block and had no creation stamp. The seven legacy top-level keys were retired because the schema forbids additional properties: id, lga, ward, puCode, puName, imageUrl and groundTruthVotes. Nothing is lost by that. lga, ward and pu_code are now read from context; image.source_ref carries the IReV upload uuid that imageUrl encoded; and id, puName and groundTruthVotes remain in labels/sentinel3/manifest.json row 2, which is the file those keys came from. The summary block was read from the same JPEG in T475: register 1029, accredited voters 378, ballot papers issued 1029, unused 645, spoiled 6, rejected 2, total valid 376, used ballot papers 384. The printed instruction under row 8 reads 'Total of #5 + #6 + #7 above', and the officer's 6 + 2 + 376 = 384 obeys it. Four of those eight rows are schema fields; the four boxes in fields are blue-minus-red ink extents (B-R>4, B-G>2, luminance<210) over the connected ink of each figure, with printed rules excluded by width, then drawn back over the image at 6x and checked. Rows 1, 3, 4 and 5 of the summary (register, issued, unused, spoiled) are not schema fields; their figures are recorded here for the arithmetic cross-check only. Consequence: total_cast is the row-8 figure 384 as written, so total_valid + rejected = 378 is not 384 and 384 exceeds accredited 378. Both dependent checks are therefore false and status is ARITHMETIC_FAIL. That is the form's own arithmetic, not a reading error: the used-ballot-papers total carries the six spoiled papers, which were never votes. No value was changed to make the checks close. quality numbers were measured on this host in T475: mean_luminance 167.9 and clipped_fraction 0.0016 over the mean of the RGB channels with saturation at 250; laplacian_variance 95.8 as the variance of the 4-neighbour absolute Laplacian; rotation_deg -0.3 as the median slope of the printed horizontal rules between x 150-650 and x 2350-2850. The same rule-slope method returns 0.25 on sheet_12, which is that record's published value, but the T351 blocks for sheets 01, 06 and 18 carry numbers from an intake tool that is not in this repository, so these four measurements are internally consistent and comparable with each other, not with those literals. band is sharp by elimination: no clipping, mid exposure, under half a degree of skew, and a sharper Laplacian variance than sheet_01 (43.2 by this kernel). No OCR package was run for the summary block and no model call was made for it; the figures and the printed row instructions were read through this host's vision tool from crops taken in T475. double_annotated is false: the two annotation entries are one reader over disjoint rows, not an inter-annotator measurement.",
+ "quality": {
+  "band": "sharp",
+  "clipped_fraction": 0.0016,
+  "laplacian_variance": 95.8,
+  "mean_luminance": 167.9,
+  "rotation_deg": -0.3
+ },
+ "rows": [
+  {
+   "bbox": [
+    963,
+    1605,
+    191,
+    69
+   ],
+   "ink": "hand",
+   "note": "figures 200; IN WORDS reads TWO HUNDRED",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 200
+  },
+  {
+   "bbox": [
+    1045,
+    1695,
+    65,
+    86
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; loop could be read as the letter O, digits-only cell so 0",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1060,
+    1815,
+    71,
+    82
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; closed loop, small top notch",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1067,
+    1909,
+    55,
+    94
+   ],
+   "ink": "hand",
+   "note": "figures 3; IN WORDS reads THREE",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 3
+  },
+  {
+   "bbox": [
+    1068,
+    2023,
+    68,
+    81
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1000,
+    2135,
+    155,
+    78
+   ],
+   "ink": "hand",
+   "note": "figures 172; IN WORDS reads ONE HUNDRED AND SEVENTY-TWO across two physical lines",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 172
+  },
+  {
+   "bbox": [
+    1045,
+    2231,
+    19,
+    85
+   ],
+   "ink": "hand",
+   "note": "figures 1; single vertical stroke, no loop or bar; IN WORDS reads ONE",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1050,
+    2329,
+    76,
+    94
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; loop has a V-shaped notch at the top",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1052,
+    2434,
+    70,
+    94
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; closed oval with a slight top notch",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1067,
+    2540,
+    70,
+    93
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; oval with a short top-left entry hook",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1068,
+    2642,
+    78,
+    94
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; retraced oval, top sits on the printed rule",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1063,
+    2747,
+    65,
+    98
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; tall oval with two pen-start ticks inside the top",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1066,
+    2875,
+    70,
+    81
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; rounded oval with a small inner top hook",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1064,
+    2963,
+    88,
+    88
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; larger retraced oval with a top notch",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1074,
+    3069,
+    72,
+    88
+   ],
+   "ink": "hand",
+   "note": "figures 0; IN WORDS reads ZERO; slanted oval with a short inner top stroke",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 0
+  }
+ ],
+ "sheet_id": "SENT3-02",
+ "status": "ARITHMETIC_FAIL"
+}

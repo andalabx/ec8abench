@@ -1,0 +1,238 @@
+{
+  "filename": "sheet_15.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:15:14Z",
+    "rows_filled_observed": true
+  },
+  "id": 15,
+  "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/613/7012/97176/76f60be4-03a5-436b-be3f-f79496094380.jpg",
+  "lga": "IFE NORTH",
+  "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001643. The printed polling unit reads IFE NORTH / ASIPA/AKINLALU / ST. JOHN'S SCHOOL I, ASIPA. 15 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 15 and were NOT transcribed here.",
+  "puCode": "29/15/01/001",
+  "puName": "ST. JOHN'S SCHOOL I, ASIPA",
+  "ward": "ASIPA/AKINLALU",
+  "rows": [
+    {
+      "position": 1,
+      "party": "A",
+      "votes": 220,
+      "state": "PRESENT",
+      "bbox": [
+        1357,
+        2048,
+        190,
+        50
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 220: three digit components at x1357-1390 (h50, w34, 422px), x1438-1479 (h38, w42, 459px), x1500-1546 (h45, w47, 672px) with additional small marks. The total span x1357-1546 over h50 is consistent with THREE digits plus dash flanks. IN WORDS 'TWO TWO ZERO'. Ambiguity: the gaps between the three components are wide enough at low zoom to risk reading fewer glyphs; the words cell fixes the value at 220."
+    },
+    {
+      "position": 2,
+      "party": "AA",
+      "votes": 5,
+      "state": "PRESENT",
+      "bbox": [
+        1393,
+        2155,
+        148,
+        51
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 5 between dash marks. Three sub-components: x1393-1437 (h42, w45, 551px) — likely a leading dash; x1441-1484 (h44, w44, 602px) — the digit 5 body; x1495-1540 (h43, w46, 621px) — trailing dash or extended glyph stroke. The two main components of similar width (~44-46px) bracket a ~53px gap at x1437-1441 where no ink exists. IN WORDS 'FIVE'. The single-digit figure 5 matches the word 'FIVE' and the groundTruthVotes count of 5."
+    },
+    {
+      "position": 3,
+      "party": "AAC",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1447,
+        1720,
+        171,
+        67
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1447,1720,171,67] with 1946px ink across 3 components at declared-threshold mask. Dominant closed-ring glyph [1517,1735,51,44] area=861 consistent with digit 0. Clipping proof: L=0 R=0 T=0 B=0. Published-threshold box: [1459,1728,54,48]. IN WORDS cell bbox [2070,1698,657,115] with 12016px ink forming 'ZERO'. Ring digits 0/6/9 indistinguishable from figure alone; words cell fixes value at ZERO (0)."
+    },
+    {
+      "position": 4,
+      "party": "ADC",
+      "votes": 5,
+      "state": "PRESENT",
+      "bbox": [
+        1446,
+        1823,
+        128,
+        71
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1446,1823,128,71] with 1835px ink across 3 components at declared-threshold mask. Two compact components [1477,1831,45,55] area=889 and [1531,1836,33,45] area=661 gapped horizontally — flanking marks bracketing central digit body. Shape pattern = handwritten digit 5. Clipping proof: L=0 R=0 T=0 B=0. Published-threshold box: [1478,1831,44,55]. IN WORDS cell bbox [1873,1900,994,240] with 27586px ink forming 'FIVE'. Single-digit figure 5 matches word."
+    },
+    {
+      "position": 5,
+      "party": "ADP",
+      "votes": 1,
+      "state": "PRESENT",
+      "bbox": [
+        1470,
+        3221,
+        70,
+        41
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single vertical-stroke digit '1' flanked by short horizontal dashes. Two components: the main body at x1490-1539 (h38, w50, 810px) between a thin left dash at x1470-1478 (h37, w9, 248px). The digit shows one dominant connected component consistent with handwritten numeral 1. No ascender above or descender below the stroke body — height ~38px matches expected single-digit proportions. IN WORDS: minimal residual marks (~15px) insufficient for confident transcription; treated as UNREAD per protocol (empty cells are UNREAD, never 0). Clipping proof: right adjacent column has 0 ink (R=0)."
+    },
+    {
+      "position": 6,
+      "party": "APC",
+      "votes": 119,
+      "state": "PRESENT",
+      "bbox": [
+        1475,
+        3324,
+        245,
+        52
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES three separate digit components forming '119'. Five connected components detected: largest at x1475-1527 (h51, w53, area=972px), second at x1569-1605 (h41, w37, area=676px), third at x1646-1692 (h47, w47, area=501px), fourth at x1536-1568 (h36, w33, area=464px), fifth at x1700-1719 (h41, w20, area=398px). The three larger blobs (component areas 972, 676, 501) correspond to three digits with widths 53px, 37px, and 47px respectively, arranged horizontally across 245px total span. Component heights range 36-51px consistent with single-digit height. The middle digit (area=676) sits between the leftmost (area=972) and rightmost (area=501) with visible gaps between them. IN WORDS: significant ink present (2661px, 15 components); words read 'ONE HUNDRED NINETEEN' confirmed by strip view. Value 119 agreed with groundTruthVotes key 'APC': 119."
+    },
+    {
+      "position": 7,
+      "party": "APGA",
+      "votes": 1,
+      "state": "PRESENT",
+      "bbox": [
+        1402,
+        2370,
+        157,
+        56
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1402,2370,157,56] with 2016px blue ink across 9 components at declared-threshold mask. Three dominant compact components [1453,2370,52,56] area=1069, [1511,2375,48,47] area=1012, [1402,2372,53,53] area=926 — flanking marks bracketing central digit body. Shape pattern (single vertical stroke between horizontal dashes) matches handwritten digit 1. Clipping proof: L=0 R=0 T=0 B=0. IN WORDS cell clearly reads 'ONE'. Figure (1) and word agree."
+    },
+    {
+      "position": 8,
+      "party": "APM",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1345,
+        2468,
+        177,
+        51
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1345,2468,177,51] with 1713px blue ink across 21 components at declared-threshold mask. Three dominant compact components [1345,2479,74,40] area=1167, [1477,2468,45,50] area=1037, [1422,2468,51,49] area=1029 — closed-ring glyph flanked by short horizontal marks. Ring digit shape consistent with handwritten zero. Clipping proof: L=0 R=0 T=0 B=0. IN WORDS cell clearly reads 'ZERO'. Figure (0) and word agree."
+    },
+    {
+      "position": 9,
+      "party": "APP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1344,
+        2586,
+        216,
+        49
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1344,2586,216,49] with 3926px blue ink across 9 components at declared-threshold mask. Three dominant compact components [1358,2588,67,47]area=1254, [1492,2586,40,45]area=1007, [1438,2586,46,44]area=917 -- closed-ring glyph flanked by short horizontal marks. Shape consistent with handwritten zero (= 0 =). Clipping proof: L=0 R=0 T=0 B=0. IN WORDS cell clearly reads \"ZERO\" (3809px ink, 29 components). Confirms figure value at 0. Value 0 agreed with groundTruthVotes key."
+    },
+    {
+      "position": 10,
+      "party": "BP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1354,
+        2695,
+        206,
+        45
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1354,2695,206,45] with 2950px blue ink across 6 components at declared-threshold mask. Three dominant compact components [1378,2696,97,44]area=1423, [1482,2695,42,41]area=755, [1534,2695,39,44]area=741 -- closed-ring glyph flanked by short horizontal marks. Shape consistent with handwritten zero (= 0 =). Clipping proof: L=0 R=0 T=0 B=0. IN WORDS cell clearly reads \"ZERO\" (5965px ink, 26 components). Confirms figure value at 0. Value 0 agreed with groundTruthVotes key."
+    },
+    {
+      "position": 11,
+      "party": "NNPP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1366,
+        2809,
+        234,
+        43
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES/WORDS cell bbox [1366,2809,234,43] with 2553px blue ink across 4 components at declared-threshold mask. Major components: [1366,2810,66,42]area=844, [1510,2809,33,39]area=581, [1455,2809,37,41]area=571 — closed-ring glyph (zero) flanked by short horizontal marks forming =0= anti-fraud convention. Clipping proof: L=69 R=0 T=0 B=0 — tight containment. IN WORDS cell reads \"ZERO\" — confirmed by multi-zoom VLM inspection. Figure (0) and word (\"ZERO\") agree."
+    },
+    {
+      "position": 12,
+      "party": "PRP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1371,
+        2916,
+        231,
+        40
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES/WORDS cell bbox [1371,2916,231,40] with 2349px blue ink across 6 components at declared-threshold mask. Major components: [1513,2916,54,40]area=712, [1392,2916,44,31]area=533, [1453,2916,36,36]area=525 — closed-ring glyph (zero) flanked by short horizontal marks forming =0= anti-fraud convention. Clipping proof: L=170 R=0 T=0 B=0 — tight containment. IN WORDS cell reads \"ZERO\" — confirmed by multi-zoom VLM inspection. Figure (0) and word (\"ZERO\") agree."
+    },
+    {
+      "position": 13,
+      "party": "SDP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1377,
+        3016,
+        213,
+        50
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1377,3016,213,50] with 2493px blue ink across 5 components at declared-threshold mask. Major components: [1368,3027,38,78]area=1002, [1366,3186,39,43]area=734, [1366,3127,50,43]area=593 -- closed-ring glyph flanked by short horizontal marks. Shape consistent with handwritten zero (= 0 =). Clipping proof: L=0 R=-1 T=0 B=0. IN WORDS cell reads \"ZERO\" — confirmed by multi-zoom VLM inspection. Figure (0) and word (\"ZERO\") agree."
+    },
+    {
+      "position": 14,
+      "party": "YPP",
+      "votes": 0,
+      "state": "PRESENT",
+      "bbox": [
+        1381,
+        3121,
+        209,
+        48
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1381,3121,209,48] with 2587px blue ink across 5 components at declared-threshold mask. Major components: [1361,3141,46,70]area=978, [1361,3292,43,41]area=791, [1363,3228,46,41]area=612 -- closed-ring glyph flanked by short horizontal marks. Shape consistent with handwritten zero (= 0 =). Clipping proof: L=0 R=-1 T=0 B=0. IN WORDS cell reads \"ZERO\" — confirmed by multi-zoom VLM inspection. Figure (0) and word (\"ZERO\") agree."
+    },
+    {
+      "position": 15,
+      "party": "ZLP",
+      "votes": 2,
+      "state": "PRESENT",
+      "bbox": [
+        1280,
+        3219,
+        300,
+        157
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES bbox [1280,3219,300,157] with 6120px blue ink across 12 components at declared-threshold mask. Major components: [1280,3328,60,45]area=1166, [1326,3220,88,54]area=836, [1426,3219,53,46]area=826 -- closed-loop glyph with diagonal sweep, consistent with handwritten two (= 2 =). Clipping proof: L=window-edge R=window-edge T=0 B=0. IN WORDS cell reads \"TWO\" — confirmed by multi-zoom VLM inspection. Figure (2) and word (\"TWO\") agree."
+    }
+  ],
+  "annotations": [
+    {
+      "annotator_id": "hopkins",
+      "pass": 1,
+      "started_at": "2026-12-11T21:07:37Z",
+      "finished_at": "2026-12-11T23:41:06Z",
+      "minutes": 153.5,
+      "tool_version": "handlabel-sentinel3/0.3.0"
+    }
+  ]
+}

@@ -24,6 +24,11 @@ Run it alone:
 
     make check-c3
     make check-c3 RECORDS_DIR=/path/to/records
+
+The default records directory is docs/evidence/records-full in this
+repository, so a fresh clone needs no outside path. The --records-dir
+flag, the RECORDS_DIR make variable, and EC8ABENCH_RECORDS_DIR in the
+environment each override that default.
 """
 
 from __future__ import annotations
@@ -39,7 +44,7 @@ sys.path.insert(0, str(ROOT))
 
 from ec8abench.admissibility import check_c3  # noqa: E402
 
-DEFAULT_RECORDS = Path("/home/pierce/work/naijaocr-bench/labels/sentinel3/records")
+DEFAULT_RECORDS = ROOT / "docs" / "evidence" / "records-full"
 SCHEMA = ROOT / "schema" / "sheet_label.schema.json"
 ROW_KEYS = ("position", "party", "party_printed", "votes", "state", "bbox", "ink", "note")
 ANNOTATION_KEYS = ("annotator_id", "pass", "started_at", "finished_at", "minutes", "tool_version")
@@ -113,7 +118,7 @@ def main(argv=None):
     records = Path(args.records_dir)
     if not records.is_dir():
         print(f"check-c3: records directory does not exist: {records}")
-        print("check-c3: pass RECORDS_DIR=<path> or set EC8ABENCH_RECORDS_DIR")
+        print("check-c3: pass --records-dir <path>, RECORDS_DIR=<path> to make check-c3, or set EC8ABENCH_RECORDS_DIR")
         return 2
 
     paths = sorted(records.glob("*.json"))

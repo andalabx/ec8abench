@@ -16,23 +16,6 @@
   "read_at": "2026-12-08T23:04:29Z",
   "rows_filled_observed": true
  },
- "groundTruthVotes": {
-  "A": 243,
-  "AA": 2,
-  "AAC": 0,
-  "ADC": 1,
-  "ADP": 2,
-  "APC": 63,
-  "APGA": 0,
-  "APM": 0,
-  "APP": 0,
-  "BP": 0,
-  "NNPP": 0,
-  "PRP": 0,
-  "SDP": 0,
-  "YPP": 1,
-  "ZLP": 2
- },
  "id": 7,
  "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/606/6927/96405/0859a36a-b076-4071-a0be-859acc175f28.jpg",
  "lga": "EDE NORTH",

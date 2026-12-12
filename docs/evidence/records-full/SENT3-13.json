@@ -1,0 +1,317 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "pierce",
+   "finished_at": "2026-12-11T20:04:02Z",
+   "minutes": 2908.3,
+   "pass": 1,
+   "started_at": "2026-12-09T19:35:45Z",
+   "tool_version": "handlabel-sentinel3/0.3.0"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": true,
+  "rows_sum_matches_total_valid": true,
+  "valid_plus_rejected_matches_cast": true
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "IFE EAST",
+  "party_count_observed": 15,
+  "pu_code": "29/13/01/001",
+  "state": "Osun",
+  "ward": "MOORE"
+ },
+ "created_at": "2026-12-11T20:41:11Z",
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2655,
+    704,
+    149,
+    64
+   ],
+   "ink": "hand",
+   "note": "summary line 2, Number of Accredited Voters; figures only, no words line",
+   "state": "PRESENT",
+   "value": 374
+  },
+  "rejected": {
+   "bbox": [
+    2656,
+    1065,
+    74,
+    63
+   ],
+   "ink": "hand",
+   "note": "summary line 6, Number of Rejected Ballots",
+   "state": "PRESENT",
+   "value": 2
+  },
+  "total_cast": {
+   "bbox": [
+    2613,
+    1247,
+    199,
+    83
+   ],
+   "ink": "hand",
+   "note": "summary line 8, Total Number of Used Ballot Papers, printed as total of lines 5+6+7",
+   "state": "PRESENT",
+   "value": 374
+  },
+  "total_valid": {
+   "bbox": [
+    2630,
+    1153,
+    176,
+    66
+   ],
+   "ink": "hand",
+   "note": "summary line 7, Number of Total Valid Votes; equals the sum of the fifteen party rows",
+   "state": "PRESENT",
+   "value": 372
+  }
+ },
+ "filename": "sheet_13.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T23:04:29Z",
+  "rows_filled_observed": true
+ },
+ "image": {
+  "bytes": 3945116,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "retrieved_at": "2026-12-08T21:32:44+00:00",
+  "sha256": "d9c44285c2e80f5ae55240cc36676e2e4f4ec31d6e7e54305d7ed822fdf1489c",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_13.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 3cf1906a-511e-4eb1-b7f5-537ab2be470d",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001298. The printed polling unit reads IFE EAST / MOORE / IFE CITY COLLEGE I ILESHA ROAD. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 372. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 13 and were NOT transcribed here.",
+ "quality": {
+  "band": "sharp",
+  "laplacian_variance": 100.9,
+  "mean_luminance": 154.5,
+  "rotation_deg": 0.03
+ },
+ "rows": [
+  {
+   "bbox": [
+    966,
+    1520,
+    214,
+    79
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '261' in three separate strokes, no leading zero and no flanking dash: the 2 at x 966-1040, y 1520-1598, an open-top 2 - a free hook at the upper left, the crown of the arc over the top to the right, a steep diagonal down to the lower left, a small closed triangular loop where the diagonal meets the baseline, then a flat base running right; the 6 at x 1057-1125, y 1521-1592, an open stem from a free tip at the top right curving down the left into a closed oval bowl; the 1 at x 1166-1179, y 1523-1594, one bare near-vertical stroke 14 px wide with no top flag and no foot, which is a 1 and not a 7 because a 7 needs a horizontal bar across the top. The box is the union of the three glyphs, so the gaps x 1041-1056 and, much wider, x 1126-1165 are inside it by construction. IN WORDS 'TWO HUNDRED AND' over 'SIXTY - ONE', upper case block letters, two lines in the same cell starting at x 1350, y 1505-1611; the words are the independent check on the figures cell and read 261 too.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 261
+  },
+  {
+   "bbox": [
+    971,
+    1630,
+    247,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '002', a zero-padded three-digit entry: the first 0 at x 971-1043, y 1636-1713 and the second 0 at x 1063-1132, y 1636-1710, each a right-slanted closed oval traced counter-clockwise, with no stem leaving the loop, so neither is a 6 or a 9; the 2 at x 1140-1217, y 1630-1696, an open-top 2 - left hook, crown of the arc, diagonal down to the left, horizontal base with an upward tick at each end. The gaps x 1044-1062 and x 1133-1139 are inside the union box by construction. No flanking dash before or after the three digits. IN WORDS 'Two' - capital T, lower-case w and o - a single line, with no dash and no second line in the cell. A transcribed written zero-padded entry, so PRESENT with votes 2; this page pads its figures to three digits, so the reading is the numeric value 2, not the string.",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    976,
+    1743,
+    243,
+    79
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '002', a zero-padded three-digit entry: the first 0 at x 976-1034, y 1753-1821 and the second 0 at x 1060-1123, y 1749-1815, each a closed oval - each encloses one counter, x 983-1026 y 1761-1814 (1,910 px) and x 1068-1116 y 1757-1808 (1,966 px), and neither has any stem leaving the loop, so neither is a 6 or a 9; the third glyph at x 1152-1218, y 1743-1806 encloses no counter at all, which is what separates it from both 0s: a hook x 1169-1179 at y 1743 widening right into the arc that reaches x 1193 by y 1748, the free left shoulder x 1159-1168 ending at y 1758, a near-vertical right side x 1190-1195 down to y 1775, a diagonal back left to x 1152 by y 1792, then a flat base x 1152-1218 at y 1799-1802 whose right end lifts in a tick to x 1216-1218 at y 1793. That is an open-top 2. The gaps x 1035-1059 and x 1124-1151 are inside the union box by construction. No flanking dash before or after the three digits: the nearest ink left of x 976 and right of x 1218 on this band is the words cell, which starts at x 1539. IN WORDS 'TWO' - capital T, W and O - a single line at x 1539-1779, y 1754-1818, with no dash and no second line. A transcribed written zero-padded entry, so PRESENT with votes 2; this page pads its figures to three digits, so the reading is the numeric value 2, not the string.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    988,
+    1847,
+    225,
+    85
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '009', a zero-padded three-digit entry: the first 0 at x 988-1051, y 1857-1930 and the second 0 at x 1067-1138, y 1849-1925, each a closed oval with no stem leaving the loop - counters x 995-1043 y 1865-1923 (2,296 px) and x 1074-1131 y 1856-1917 (2,636 px); the third glyph at x 1154-1212, y 1847-1931 is a 9, not a 0 or a 6: its bowl sits at the TOP of the glyph, the closed counter x 1161-1203 y 1854-1890 being less than half the area of either 0's counter, the bowl closes on the stroke x 1154-1190 at y 1889-1895, and a straight stem x 1194-1203 leaves the bowl's right side at y 1877 and runs down to the baseline at y 1931, where the 0s in the same cell have no stem at all. A 6 would have the bowl below the stem and a 0 would have no stem. The gaps x 1052-1066 and x 1139-1153 are inside the union box by construction. No flanking dash before or after the three digits. IN WORDS 'NINE' - capital N, I, N and E, four block letters - a single line at x 1517-1800, y 1845-1931, with no dash and no second line. A transcribed written zero-padded entry, so PRESENT with votes 9; this page pads its figures to three digits, so the reading is the numeric value 9, not the string.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 9
+  },
+  {
+   "bbox": [
+    1040,
+    1963,
+    74,
+    85
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero, not a zero-padded group: one closed oval at x 1040-1113, y 1963-2047, a single counter x 1048-1106, y 1971-2039 (3,052 px), and no stem leaves the loop, so it is a 0 and not a 6 or a 9; there is no second glyph and no flanking dash - the only ink in the figures window x 950-1300 on this band is this one component. IN WORDS 'ZERO' - capital Z, E, R and O - a single line at x 1512-1827, y 1965-2028, with no dash and no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    992,
+    2056,
+    231,
+    103
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '092', a zero-padded three-digit entry: the first 0 at x 992-1072, y 2074-2158, one closed oval with a single counter x 999-1065, y 2081-2152 (3,647 px) and no stem leaving the loop; the 9 at x 1084-1141, y 2056-2151 has its bowl at the TOP, the closed counter x 1091-1129, y 2068-2098 (742 px) being about a fifth of the 0's counter, with a stem leaving the bowl's right side and running down to y 2151, where the 0 has no stem, so it is a 9 and not a 0; the third glyph at x 1148-1222, y 2064-2131 encloses no counter at all, with an open hook top and a flat base running right, which is a 2. A 6 would put the bowl below the stem. The gaps x 1073-1083 and x 1142-1147 are inside the union box by construction. No flanking dash before or after the three digits: the words cell starts at x 1357 and x 1223-1356 carries 0 ink on this band. IN WORDS 'NINETY - TWO' - block capitals, a single line at x 1357-1979, y 2064-2145, with one dash at x 1680-1731, y 2106-2114. A transcribed written zero-padded entry, so PRESENT with votes 92; this page pads its figures to three digits, so the reading is the numeric value 92, not the string.",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 92
+  },
+  {
+   "bbox": [
+    1006,
+    2182,
+    180,
+    80
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '001', a zero-padded three-digit entry: the first 0 at x 1006-1069, y 2182-2261, a closed oval enclosing one counter, x 1018-1062, y 2188-2254, 2,169 px, with no stem leaving the loop, so it is a 0 and not a 6 or a 9; the second 0 at x 1080-1133, y 2184-2253, also a closed oval with one counter, x 1087-1126, y 2192-2244, 1,435 px, and again no stem; the third glyph at x 1139-1185, y 2183-2248 encloses no counter at all: a near-vertical stem in the x 1159-1172 columns from y 2183 to y 2241, a flag that leaves the stem's left side near y 2200 and descends left to x 1147 at y 2207-2208, thinning to a tip at x 1149-1151, y 2212, and a flat base bar x 1139-1185 at y 2242-2244 whose right end lifts in a tick at x 1173-1185, y 2237-2241. A stem with a downward-left top flag and a separate base bar is a 1; a 7 would carry a horizontal top bar in place of the stem and no base bar. The gaps x 1070-1079 and x 1134-1138 are inside the union box by construction. No flanking dash before or after the three digits: x 990-1005 and x 1186-1199 carry 0 ink, and the next ink to the right is the words cell at x 1528. IN WORDS 'ONE' - capital O, N and E at x 1528-1605, x 1630-1694 and x 1716-1800, y 2182-2261 - a single line, with no dash and no second line. A transcribed written zero-padded entry, so PRESENT with votes 1; this page pads its figures to three digits, so the reading is the numeric value 1, not the string.",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1053,
+    2295,
+    77,
+    76
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero, not a zero-padded group: one closed oval at x 1053-1129, y 2295-2370, enclosing a single counter x 1061-1121, y 2303-2362, 2,822 px, and no stem leaves the loop anywhere on the top or the right side, so it is a 0 and not a 6 or a 9. There is no second glyph and no flanking dash: x 1040-1052 and x 1130-1149 carry 0 ink in the window, and the band probe finds no ink between x 1130 and the words cell at x 1506. IN WORDS 'ZERO' - capital Z, E, R and O across x 1506-1818, y 2304-2370, in three column components at x 1506-1597, x 1606-1748 and x 1760-1818, the middle one carrying two letters because the E and the R touch - a single line, with no dash and no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1007,
+    2405,
+    195,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '001', a zero-padded three-digit entry: the first 0 at x 1007-1075, y 2414-2488, a closed oval enclosing one counter, x 1014-1068, y 2423-2481, 2,470 px, with no stem leaving the loop, so it is a 0 and not a 6 or a 9; the second 0 at x 1078-1137, y 2413-2481, also a closed oval with one counter, x 1086-1130, y 2425-2473, 1,634 px, and again no stem; the third glyph at x 1147-1201, y 2405-2474 encloses no counter at all: a stem that starts 3 px wide at x 1188-1190 on y 2405 and leans left down the x 1176-1192 columns to y 2474, a flag that leaves the stem's left side at y 2433 and descends left to x 1147 by y 2445, standing clear of the stem from y 2448, and a flat base bar x 1155-1201 at y 2465-2474. A stem with a mid-height downward-left flag and a separate base bar is a 1; a 7 would carry a horizontal top bar across the glyph's width in place of the plain stem top, and no base bar. The gaps x 1076-1077 and x 1138-1146 are inside the union box by construction. No flanking dash before or after the three digits: x 990-1006 and x 1202-1214 carry 0 ink in the window, and the next ink to the right is the words cell at x 1542. IN WORDS 'ONE' - capital O, N and E at x 1542-1626, x 1637-1706 and x 1720-1791, y 2407-2488 - a single line, with no dash and no second line. A transcribed written zero-padded entry, so PRESENT with votes 1; this page pads its figures to three digits, so the reading is the numeric value 1, not the string.",
+   "party": "APP",
+   "position": 9,
+   "state": "PRESENT",
+   "votes": 1
+  },
+  {
+   "bbox": [
+    1052,
+    2521,
+    77,
+    81
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero, not a zero-padded group: one closed oval at x 1052-1128, y 2521-2601, enclosing a single counter x 1060-1121, y 2529-2593, 3,181 px, and no stem leaves the loop anywhere on the top or the right side, so it is a 0 and not a 6 or a 9. There is no second glyph and no flanking dash: x 1040-1051 and x 1129-1144 carry 0 ink in the window, and the band probe finds no ink between x 1129 and the words cell at x 1505. IN WORDS 'ZERO' - capital Z, E, R and O across x 1505-1819, y 2521-2601, in four column components at x 1505-1605, x 1616-1675, x 1693-1757 and x 1764-1819 - a single line, with no dash and no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "BP",
+   "position": 10,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1041,
+    2625,
+    80,
+    93
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1041-1120, y 2625-2717 (80 x 93), enclosing one counter x 1048-1113, y 2635-2711, 3,506 px, which spans nearly the full interior height, and no stem leaves the loop at the top or the right side, so it is a 0 and not a 6 or a 9. An extra straight stroke runs from the loop's top-right shoulder down-left across the upper half of the loop and ends free inside it at y 2663-2664, about 8 px clear of the left arc; it does not divide the counter (one counter remains), does not leave the loop and is not a second glyph - the figures cell holds one component - so it is a pen mark inside the zero, and it is why this box is 93 px tall against row 12's 80. No flanking dash: x 1025-1040 and x 1121-1139 carry 0 ink in the window, and the band probe finds no ink between x 800 and the figures cell on this band. IN WORDS 'ZERO' - four column components at x 1501-1601, x 1614-1668, x 1690-1747 and x 1750-1820, y 2644-2710 - a single line, no dash. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "NNPP",
+   "position": 11,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1046,
+    2748,
+    72,
+    80
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1046-1117, y 2748-2827 (72 x 80), enclosing one counter x 1054-1110, y 2757-2819, 2,772 px, with no stem leaving the loop and no interior mark of any kind, so it is a 0 and not a 6 or a 9 and unlike row 11 it carries no diagonal. No second glyph and no flanking dash: x 1030-1045 and x 1118-1139 carry 0 ink in the window, and the band probe finds no ink between x 800 and the figures cell. IN WORDS 'ZERO' - three column components at x 1514-1624, x 1639-1695 and x 1716-1847 (the last two letters joined in one component), y 2759-2827 - a single line, no dash. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1040,
+    2857,
+    76,
+    89
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1040-1115, y 2857-2945 (76 x 89), enclosing one counter x 1048-1108, y 2868-2937, 3,289 px, which spans 70 of the 89 px of the glyph, so the counter fills the interior rather than sitting in half of it; no stem leaves the loop at the top or the right side, so it is a 0 and not a 6, a 9 or an 8. The window holds one figure component and no interior mark of any kind. No flanking dash: x 1025-1039 and x 1116-1139 carry 0 ink in the window, and the band probe finds 0 ink in x 800-999 on this band, so there is no dash before the figure anywhere on the row. IN WORDS 'ZERO' - four column components at x 1512-1623 (112 px wide), x 1640-1698, x 1711-1769 and x 1777-1835 (59 px each), y 2873-2945 - a single line, no dash, no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1040,
+    2977,
+    80,
+    82
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0', a single zero: one closed oval at x 1040-1119, y 2977-3058 (80 x 82), enclosing one counter x 1049-1111, y 2987-3049, 3,161 px, a 63 x 63 square that fills the interior; no stem leaves the loop on the top or the right side and there is no interior mark, so it is a 0 and not a 6, a 9 or an 8. The window holds one figure component and no second glyph. No flanking dash: x 1025-1039 and x 1120-1139 carry 0 ink in the window, and the band probe finds 0 ink in x 800-999 on this band. IN WORDS 'ZERO' - four column components at x 1504-1606 (103 px wide), x 1624-1696, x 1706-1779 and x 1784-1839, y 2987-3058 - a single line, no dash, no second line. A written zero is PRESENT with a box, not blank, so state PRESENT with votes 0.",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    978,
+    3078,
+    229,
+    93
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '004', a zero-padded three-digit entry: the first 0 at x 978-1035, y 3078-3158 (58 x 81), a closed oval enclosing a single counter x 984-1027, y 3092-3153 (2,017 px, 62 px tall inside an 81 px glyph), with no stem leaving the loop on any side, so it is a 0 and not a 6 or a 9; the second 0 at x 1040-1114, y 3086-3164 (75 x 79), also a closed oval with one counter x 1048-1106, y 3093-3158 (2,913 px, 66 px of 79) and again no stem; the third glyph at x 1128-1206, y 3089-3170 (79 x 82) encloses no counter at all and is a 4, drawn open at the top: a diagonal that starts at x 1160-1165 on y 3093 and runs down-left to x 1128 by y 3137, a bar at y 3125-3137 whose right end reaches x 1199-1205 and whose left end the diagonal joins at y 3133-3137 near x 1130-1148, and a stem that begins at y 3089 in the x 1172-1179 columns, crosses the bar, drifts to x 1164-1174 and continues 32 px below the bar to y 3169. The bar crossing the stem rules out 1, the stem running below the bar with no top crossbar rules out 7, and the absence of a closed counter rules out 0, 6, 8 and 9; a diagonal, a bar and a stem below the bar together give a 4. The gaps x 1036-1039 and x 1115-1127 are inside the union box by construction. No flanking dash: the blue mask carries 0 ink in x 800-973 and 0 ink in x 1212-1504, so no handwriting touches the digits on either side; the printed S/N '15' at x 330-520 and the printed party 'ZLP' at x 600-760 are grey rather than blue, sit left of the figures column, and were read by the local tesseract binary off crops of this page. IN WORDS 'FOUR' - block capitals, one line at x 1521-1820, y 3085-3178, as four separate components x 1521-1591 (F), x 1592-1650 (O), x 1670-1721 (U) and x 1736-1820 (R), with no dash and no second line. Two machine checks on the same local pixels, no network: the 32x32 template match puts both leading glyphs on the 0 template at IoU 0.620 and 0.725 against the 18 zero glyphs cut from rows 1-14 of this page, the next candidate being a 6 at 0.325 and 0.315, while glyph C has no 4 template to match because rows 1-14 contain none, and its best score of 0.328 (on the 1 template) is why its identity is argued from structure; and the local tesseract binary reads the figures cell as '0O4' and 'OO 4' and the words cell as 'FOUR' and 'FouR'. A transcribed written zero-padded entry, so PRESENT with votes 4; this page pads its figures to three digits, so the reading is the numeric value 4, not the string.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 4
+  }
+ ],
+ "sheet_id": "SENT3-13",
+ "status": "COMPLETE"
+}

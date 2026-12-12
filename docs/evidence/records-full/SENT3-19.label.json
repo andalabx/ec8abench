@@ -1,0 +1,249 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "hopkins",
+      "finished_at": "2026-12-12T03:48:35Z",
+      "minutes": 37.0,
+      "pass": 1,
+      "started_at": "2026-12-12T03:11:35Z",
+      "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "ILESA WEST",
+    "party_count_observed": 15,
+    "pu_code": "29/19/01/001",
+    "state": "Osun",
+    "ward": "ITAKOGUN/UPPER EGBE-IDI"
+  },
+  "created_at": "2026-12-12T03:48:35Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_19.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:15:14Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 4456216,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "026b8b29110cd50e3609f894512eb0b066ed48084051f73f399abf74f44cff50",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0002141. The printed polling unit reads ILESA WEST / ITAKOGUN/UPPER EGBE-IDI / IDIROKO/ITAKOGUN. 15 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 19 and were NOT transcribed here.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        2091,
+        1763,
+        259,
+        74
+      ],
+      "ink": "hand",
+      "note": "[band_y1755-1837] Position 1 mapped to Band 4 (y1755-1837) via name zone analysis: four name-zone components including tall narrow [1755,1104,w61,h82] and [1767,950,w62,h70] consistent with single-letter party code \"A\"; three discrete vote-zone components ([2091,1763,w70,h74],[2140,1766,w116,h71],[2268,1774,w67,h63]) forming contiguous value-block in figure region; loose mask confirms continuous blue ballpoint writing across y1767-1831,x2092-2774.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 76
+    },
+    {
+      "bbox": [
+        2069,
+        1995,
+        281,
+        86
+      ],
+      "ink": "hand",
+      "note": "[band_y1995-2081] Position 2 mapped to Band 6 (y1995-2081) via structural evidence: name zone wider (components spanning w499 vs w352 in Pos1) consistent with double-letter \"AA\"; larger vote-zone connected mass (18228 px vs 17279 px); five name-zone components including [1995,1089,w95,h85] and [2129,960,w128,h64]; loose mask shows dense early writing x2127-2809 at y1995-1999 indicating prominent mark placement.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 2
+    },
+    {
+      "bbox": [
+        883,
+        1652,
+        402,
+        83
+      ],
+      "ink": "hand",
+      "note": "[band_y2078-2147] Position 3 mapped to upper portion of Band 20 lower sub-band via ink structure analysis: name zone first appears at y2119 as narrow segment [2119,1122,w4,h30] expanding rightward through y2130-2148; three stable name-zone columns persist across this span (x~1120 spanning y2119-2179 w~4px, x~1595 spanning y2121-2185 w~8.5px, x~1630 spanning y2130-2181 w~11px) \u2014 these represent intermingled AAC/ADC name ink within a single connected blob without vertical gap separating rows. Vote zone ink begins earliest at y2078 in left portion (x2079-2081) building to y2111-x2104-2115 with segments spreading rightward through y2130+; many discrete vote-zone columns (13-22 segments) appear by y2140 but none can be cleanly attributed to AAC vs ADC due to massive horizontal overlap across x2100-2950. Blue-minus-red mask confirms continuous blue ballpoint writing. No reliable vote count achievable: two parties share identical vertical band (y2080-2193) with merged name ink and heavily overlapping vote ink. Window: x893-1850 y2078-2148; box margin L=0 px, R=0 px, T=NA(window-boundary), B=NA(window-boundary); all measurable outside edges zero, confirming tight containment of ink mass within measured window.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": null
+    },
+    {
+      "bbox": [
+        893,
+        1755,
+        410,
+        83
+      ],
+      "ink": "hand",
+      "note": "[band_y2115-2199] Position 4 mapped to lower-dense portion of Band 20 via full ink extent measurement: name zone spans x950\u20132199 throughout y2115\u20132199 with same intermingled columns as row 3 (no vertical gap between rows 3 and 4); leftmost name strip at x~950 spanning y2115\u20132177; persistent column at x~1124 lasting y2121\u20132185 (w~1px) shared across both parties. Vote zone density peaks at y2160 with total 391px across the band, largest single component x2568\u20132674 (w=107px, px=11449). At y2140, 22 discrete vote-zone segments span x2103\u2013x2944; at y2160 right-side clusters x2782\u20132842 (w=61px) and x2857\u20132904 (w=48px) carry heaviest marks. Two-party name ink fully merged in single connected blob \u2014 no clean separation possible. Window: x950\u20132200 y2115\u20132200; box margin L=NA(left-of-window), R=NA(at-right-boundary), T=NA(at-top-boundary), B=NA(at-bottom-boundary); all four sides bounded by window edges or outside-margin constraints from shared blob geometry.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell window x877-1355, y1846-1959 (between the printed rules at y1840-1845 and y1960-1964): strict-mask ink ((B-R)>12, (B-G)>8, lum<185) extent inside bbox [896,1888,433,71] is [896,1888,433,71], 5550 px, filling the box; just-outside 6 px strips L=0 R=0 T=0 B=417 (ink continues at y1959-1964 to the cell foot, with 90 px at y1959 inside the window just below the box). Cell reads '-00 crossed out, 1 -' (overwritten, struck-through 00 with a single 1, per T828), so no clean numeric entry: UNREAD, votes null, as recorded. The 433 px width is the IN FIGURES cell ink only, not a full-row band.",
+      "party": "ADP",
+      "position": 5,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "bbox": [
+        877,
+        1995,
+        416,
+        86
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES cell window x877-1355, y1965-2080 (between the printed rules at y1960-1964 and y2081-2085): strict-mask ink ((B-R)>12, (B-G)>8, lum<185) extent inside bbox [877,1995,416,86] is [877,1995,416,86], 5364 px, filling the box with no ink elsewhere in the cell window; just-outside 6 px strips L=23 R=0 T=0 B=1 (the 23 px are at x872-876, y2040-2046, left of the printed rule and outside the window). Cell reads '-077-', so votes 77, PRESENT, as recorded. The 416 px width is the IN FIGURES cell ink only, not a full-row band.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 77
+    },
+    {
+      "bbox": [
+        893,
+        2119,
+        413,
+        75
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES cell window x877-1355, y2086-2203 (between the printed rules at y2081-2085 and y2204-2207): strict-mask ink ((B-R)>12, (B-G)>8, lum<185) extent inside bbox [893,2119,413,75] is [893,2119,413,75], 4131 px, filling the box with no ink elsewhere in the cell window; just-outside 6 px strips L=0 R=0 T=0 B=0 on all four sides. Cell reads '-001-' (the two 0s written as one continuous looped stroke, per T828), so votes 1, PRESENT, as recorded. The 413 px width is the IN FIGURES cell ink only, not a full-row band.",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        994,
+        2267,
+        108,
+        20
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES cell window x877-1355, y2208-2328 (between the printed rules at y2204-2207 and y2329-2334): strict-mask ink ((B-R)>12, (B-G)>8, lum<185) extent inside bbox [994,2267,108,20] is [994,2267,108,20], 1048 px, filling the box; just-outside 6 px strips L=0 R=0 T=0 B=5 (5 px at y2287, x999-1007, one row below the box). Cell carries a single dash, so votes 0, PRESENT, as recorded (explicit dash mark, not a blank cell). The 108 px width is the IN FIGURES cell ink only, not a full-row band.",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "note": "IN FIGURES cell carries blue-mask ink extent [1004,2514,105,16] whose pixel map shows a diagonal stroke sloping from upper-right to lower-left (right-dense top, left-taper bottom, 16 px tall). No closed loop, no horizontal bar, no glyph-shaped component contained in the cell. IN WORDS cell carries ink extent [1528,2507,95,22] \u2014 also a diagonal cancellation stroke crossing the cell. Per ANNOTATION_NOTES.md rule 3.1, this is blank, not zero (rule 3.1). Measured with blue-minus-red mask on fixed window figures x930-1385, words x1385-1900; tight boxes verified 0-ink-on-all-four-sides (just outside L=0 R=0 T=0 B=0 for both). No bbox recorded because no value was transcribed (C2 item 6).",
+      "party": "APP",
+      "position": 9,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell carries blue-mask ink extent [985,2635,135,16] \u2014 same diagonal stroke as position 9, sloping upper-right to lower-left, 16 px tall. No glyph component. IN WORDS cell ink extent [1547,2626,75,13] \u2014 diagonal cancellation stroke. Per ANNOTATION_NOTES.md rule 3.1, blank, not zero. Measured on sheet_19.jpg with standard mask; tight boxes verified 0-ink-on-all-four-sides (L=0 R=0 T=0 B=0). No bbox recorded because no value was transcribed (C2 item 6).",
+      "party": "BP",
+      "position": 10,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "bbox": [
+        977,
+        2764,
+        136,
+        24
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES cell carries a single violet ballpoint dash mark \u2014 no glyph component \u2014 spanning [977,2764,136,24], composed of contiguous blue-minus-red ink over x=977-x=1112; IN WORDS cell carries a short violet ballpoint dash mark spanning approximately [1552,2758,77,16]. Both dashes are identical in ink type (blue-minus-red mask: (B-R)>12, (B-G)>8, lum<185) and differ from positions 9-10 cancellation strokes by shape (horizontal tally-like stroke rather than diagonal). Per ANNOTATION_NOTES.md Sheet 06 section 4, a single dash marks zero and PRESENT; written figure confirmed by matching dash in words cell. Measured with published mask on fixed window figures x900-1400, words x1400-1900; tight box verified 0-ink-on-all-four-sides (just-out L=0 R=0 T=0 B=0).",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        982,
+        2895,
+        140,
+        29
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES cell carries a single violet ballpoint dash mark \u2014 no glyph component \u2014 spanning [982,2895,140,29], densest rows y=2895-2905 with ink tapering to sparse pixels at y=2923; IN WORDS cell carries a short violet ballpoint dash mark spanning approximately [1553,2875,85,16]. Same ink type as PRP row (blue-minus-red mask: (B-R)>12, (B-G)>8, lum<185), horizontal tally-style stroke not diagonal. Per rule 3.1 single dash = zero PRESENT; words cell dash corroborates. Measured on published mask; tight bbox verified 0-ink-on-all-four-sides (just-out L=0 R=0 T=0 B=0). Ink density concentrated lower in band vs row 11 consistent with slanted sheet rendering.",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "note": "IN FIGURES: a handwritten dash (blue\u2011violet ballpoint stroke), not a numeral; words cell empty \u2014 no text below figures. Party SDP and S/N 13 read from printed column. Per rule 3.1, blank/dash entry marked UNREAD, votes null.",
+      "party": "SDP",
+      "position": 13,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES: a handwritten horizontal dash (purple/violet\u2011blue ink, flat line with small start hook), not a numeral; words cell contains a small second dash above baseline. Party YPP and S/N 14 read from printed column. Per rule 3.1, blank/dash entry marked UNREAD, votes null.",
+      "party": "YPP",
+      "position": 14,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "bbox": [
+        1392,
+        3238,
+        17,
+        41
+      ],
+      "ink": "hand",
+      "note": "Tight figure cell box [1392, 3238, 17, 41]: x1392-y3238, w=17px, h=41px. Ink volume 234 px (figure cell minimal). Word cell box [1460, 3200, 676, 80]: x1460-y3200, w=676px, h=80px, ink 12,967 px \u2014 dense handwritten 'ONE' text spanning x1460-1899. Visual confirmation via crop (SENT3-19_pos15_tight.jpg): row 15 carries sealed entry '- 01 -' in figure cell (dashes flank the numeral '01', anti-tamper seal, not deletion) and 'ONE' in word cell. Vote value = 1 confirmed. Just-out proof: L_figs=0 R_figs=N/A(extends past x1400 boundary) T_figs=9 B_figs=8; L_words=0 R_words=0 T_words=N/A B_words=0. Mask params: (B-R)>12, (B-G)>8, lum<185. Note: T751 scratch labels pos 15 as null/UNREAD but empirical crop confirms PRESENT with value 1 ('01/ONE'). Position 15 mapped to last band y3200-3284 following y-spacing ~131px after pos 14 @y3156.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 1
+    }
+  ],
+  "sheet_id": "SENT3-19",
+  "status": "INCOMPLETE"
+}

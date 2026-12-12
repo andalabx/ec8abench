@@ -160,9 +160,9 @@ your interpreter does not have it, or pass an interpreter that has it with
 
     make check-c3
 
-The default records directory is host-specific. It is
-`/home/pierce/work/naijaocr-bench/labels/sentinel3/records` in the source as
-committed. On any other machine, pass the records directory explicitly:
+The default records directory is `docs/evidence/records-full` in this
+repository, so a fresh clone needs no outside path. To check a different
+records directory instead, pass it explicitly:
 
     make check-c3 RECORDS_DIR=<path>
 

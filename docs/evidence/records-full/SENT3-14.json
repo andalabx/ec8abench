@@ -1,0 +1,305 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "rivest",
+   "finished_at": "2026-12-12T02:57:55Z",
+   "minutes": 258.8,
+   "pass": 1,
+   "started_at": "2026-12-11T22:39:05Z",
+   "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+  },
+  {
+   "annotator_id": "rivest",
+   "finished_at": "2026-12-12T07:15:51Z",
+   "minutes": 92.8,
+   "pass": 1,
+   "started_at": "2026-12-12T05:43:00Z",
+   "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+  }
+ ],
+ "checks": {
+  "cast_within_accredited": null,
+  "rows_sum_matches_total_valid": null,
+  "valid_plus_rejected_matches_cast": null
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "IFELODUN",
+  "party_count_observed": 15,
+  "pu_code": "29/14/01/001",
+  "state": "Osun",
+  "ward": "EESA IKIRUN"
+ },
+ "created_at": "2026-12-12T07:24:43Z",
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2583,
+    1010,
+    150,
+    64
+   ],
+   "figure_word_agreement": null,
+   "ink": "hand",
+   "note": "summary line 2, Number of Accredited Voters; figures only, no words line",
+   "state": "PRESENT",
+   "value": 483,
+   "value_words": null
+  },
+  "rejected": {
+   "bbox": [
+    2621,
+    1365,
+    48,
+    56
+   ],
+   "figure_word_agreement": null,
+   "ink": "hand",
+   "note": "summary line 6, Number of Rejected Ballots; figures only, no words line",
+   "state": "PRESENT",
+   "value": 7,
+   "value_words": null
+  },
+  "total_cast": {
+   "bbox": [
+    2597,
+    1548,
+    147,
+    54
+   ],
+   "figure_word_agreement": null,
+   "ink": "hand",
+   "note": "summary line 8, Total Number of Used Ballot Papers; printed as the total of lines 5+6+7",
+   "state": "PRESENT",
+   "value": 482,
+   "value_words": null
+  },
+  "total_valid": {
+   "bbox": [
+    2603,
+    1464,
+    140,
+    55
+   ],
+   "figure_word_agreement": null,
+   "ink": "hand",
+   "note": "summary line 7, Total Valid Votes; the figure equals the sum of the 15 party rows",
+   "state": "PRESENT",
+   "value": 475,
+   "value_words": null
+  }
+ },
+ "image": {
+  "bytes": 4326220,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "retrieved_at": "2026-12-08T21:32:45Z",
+  "sha256": "ff9741df24e31aa828b8f2835da7898fae703d23461c4f8b8b910336f041643a",
+  "source_id": "S3",
+  "source_ref": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/772/7000/97071/80d4fb8d-71ef-4980-ac01-f3f72a83a032.jpg",
+  "width": 3072
+ },
+ "label_version": "1.0.0",
+ "quality": {
+  "band": "sharp",
+  "clipped_fraction": 0.0003,
+  "laplacian_variance": 2895.2,
+  "mean_luminance": 143.1,
+  "rotation_deg": 0.0
+ },
+ "rows": [
+  {
+   "bbox": [
+    1092,
+    1856,
+    244,
+    72
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 292 =': three hand glyphs on y 1856-1928, x 1092-1149 a '2' (top arch, right descender, wide base bar), x 1163-1231 a '9' (closed top loop, right side descending into the base), x 1264-1335 a second '2', framed by hand dashes on both sides. IN WORDS: upper line 'TWO HUNDRED' on y 1826-1876 (T = bar x 1417-1493 with stem x 1444-1461, W = three-stroke glyph x 1482-1554, O = closed oval x 1559-1607, HUNDRED in hand capitals x 1647-1896 whose final D's exit stroke merges into a multi-stroke pen flourish x 1899-2048), lower line 'AND NINETY-TWO' on y 1876-1915 (A = apex with legs and crossbar x 1469-1520, N = stems x 1565-1665, capitals thereafter fuse with the dense hand underline y 1900-1914, and a vertical closure stroke runs x 2058-2062). Figures and words agree at 292. Ambiguity: the figures digits are each pinned by pixel geometry and carry the vote; beyond the pinned T, W, O, A and N letters the capitals were read at lower confidence because line B's middle letters fuse with the underline and the flourish x 1899-2048 carries letter-like ink colour (RGB 112/102/161 against letter ink 106/95/163), so the wording past the pinned letters was completed from the sheet's number-word convention rather than letter-by-letter pixel reads.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 292
+  },
+  {
+   "bbox": [
+    1167,
+    1962,
+    85,
+    63
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '= 0 =': one hand oval x 1167-1251 on y 1962-2024 (filled top band y 1962-1977, sides descending to a closing base y 2019-2024), framed by hand dashes; the left dash slopes from x 1130 y 1982-1985 down to a tail at x 1153-1162 y 2000-2002 that ends 5 px left of the oval's rim, the columns x 1163-1166 carry 0 ink, and the right dash runs x 1276-1336 y 1983-2012, so the box holds the oval only. IN WORDS: 'ZERO' - Z (top bar y 1948-1952, descending diagonal, base bar y 2002-2006, x 1557-1656), E (left stem x 1672-1682 with arms at y 1958-1964, 1976-1984 and 1998-2002, x 1669-1772), R (filled top band y 1940-1944, left vertical, bowl and leg descending to y 2004, x 1769-1841), O (closed bowl x 1842-1895), over hand underline segments y 1996-2010 with a vertical closure stroke at x 2052. Figures and words agree at 0. Ambiguity: none material; the only reading risk was dash ink near the oval, and the empty columns x 1163-1166 settle the box's left edge at the rim.",
+   "party": "AA",
+   "position": 2,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1166,
+    2062,
+    71,
+    61
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES one loopy zero, ink extent x 1166-1236 y 2062-2122, 1006 strict ink px (loose 1533), 71 px wide; the loop closes on all four sides (top band y 2062-2066 x 1180-1212, left rim x 1180-1192 running y 2067-2117, right side x 1211-1236 running y 2067-2117 with a 2-row retrace gap at y 2083-2084, bottom band y 2118-2122 x 1188-1224), so the glyph is a closed oval zero, not a six; the left guard dash's tail crosses and joins the left rim at y 2090-2093 (row runs reach x 1170-1174) and its detached tip speck sits at x 1166-1170 y 2104-2108, so the measured box's left edge lands on dash-tail ink, the one merge this box cannot avoid; the dash body x 1126-1151 and the right dash from x 1247 sit outside the window x 1160-1246 and are excluded. IN WORDS ZERO, ink extent x 1540-1925 y 2033-2130, 5378 px: letters-band column runs Z x 1540-1635 y 2047-2107 (top bar y 2047-2052, diagonal down-left, bottom bar y 2088-2095, tail to x 1540), E+R x 1674-1857 (E x 1674-1755 y 2042-2107 with its middle arm sweeping to x 1755, R x 1750-1857 y 2033-2113 with bowl x 1757-1826 y 2033-2071 and a leg descending to x 1846 plus a flick x 1846-1857; E and R are joined at mid-height by the E's long middle arm y 2066-2071, which is why their column run merges), O x 1863-1925 y 2059-2113; a hand underline runs y 2112-2130 x 1574-1666 with the R leg tail x 1776-1780 below the baseline; the word ends at x 1925, clear of the lighter-blue cell rule x 2049-2069. Party printed AAC from pixels: dark-mask extent x 775-886 y 2064-2120, 2968 px at lum<150; tesseract 5.3.4 on the 6x render returns AAC at psm 7 and psm 8. Row 4 (band y 2141-2223) is excluded from this ticket and stays for the next one.",
+   "party": "AAC",
+   "position": 3,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1174,
+    2157,
+    55,
+    67
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '2': one handwritten digit, x 1174-1228, y 2157-2223, 640 strict px, fill 0.174, loose 950 px. The run table gives the path: a dome opens at the top (y 2157 single run x 1199-1200 widening to x 1192-1209, split into x 1191-1198 and x 1200-1210 by y 2162), the left side ends at y 2185 while the right stem descends alone and drifts left (x 1212-1215 at y 2186 to x 1206-1207 at y 2201), then a wide base bar with a bottom-left entry curve (x 1174-1196 at y 2218 narrowing to x 1175-1186 at y 2223) and a tail tip that skips off the bar's right end (x 1222-1228, y 2214-2216, disconnected under the strict mask but bridged by loose ink spanning x 1189-1230 at y 2213-2215, included in the box as part of the written figure, matching the row-1 officer's '2' whose tail sweeps right). Not '9': the dome never closes into a bowl, the spine drifts left rather than running straight, and the bottom is a wide bar, not the thin bowl base of the row-1 '9'. The printed guard dashes (x 1109-1148 y 2208-2211 and x 1262-1309 y 2194-2204) stay outside the box and the 0-ink proof holds on all four sides. IN WORDS 'TWO': three capitals, x 1621-1861, y 2141-2204, 2682 strict px: a right-leaning stem with the crossbar omitted in haste (x 1621-1655, stem to y 2204), a 104-px zigzag whose entry and peak strokes converge at a rounded bottom valley and close in a right loop (x 1686-1789), and an open oval (x 1794-1861, y 2141-2203). The figures and the words agree at 2. Party column printed 'ADC', x 779-889, y 2165-2220, 3175 px under the dark mask: A x 779-817 (apex y 2169, crossbar y 2198-2207), D x 819-851 (straight stem x 819-828, closed bowl), C x 855-889 open on the right at its vertical centre (no ink right of x 864 for y 2186-2193), so not an O. Machine help disclosed: vision_analyze read the figures '2', the words 'TWO' and the party 'ADC', with one low-zoom QC pass misreading the words as '100', refuted by the zigzag middle group which no oval '0' can produce; tesseract 5.3.4 loose 8x read '2' (psm 7 and 10, psm 8 said '9', refuted by structure) and the party 'ADC' (6x), and garbled the words.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": [
+    1175,
+    2264,
+    85,
+    65
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one loopy zero, x 1175-1259, y 2264-2328, 966 ink px, fill 0.175, 85 px wide, the same width as the row-2 zero, written between guard dashes left (x 1124-1159, y 2286-2307, 84 ink px) and right (x 1276-1352, y 2294-2314, 448 ink px) which are excluded from the measured box; the strict annotator mask (B-R>12, B-G>8, lum<185) holds 966 ink px on it and the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1414, the box edges identical under both masks to a pixel. Ambiguity, recorded not hidden: an entry stroke crosses the top of the loop and the bottom converges to a point, which at coarse resolution masquerades as a 6, and tesseract read the gray render as '50' and the gray-inverse as '6'; the full-resolution 1 px-per-character ink render settles it, the loop closes across the top-right, a mound x 1179-1224 at y 2263-2267 joining a right branch x 1215-1234 into a right side x 1231-1258 that runs unbroken from y 2267 to y 2323, a stroke a 6 does not have, and the words cell decides it. IN WORDS 'ZERO': four capitals, strict ink extent x 1588-1958, y 2233-2313, 4656 ink px; a Z with top bar x 1595-1653 at y 2239-2245, a diagonal down-left to x 1610-1624 at y 2293, a bottom bar x 1604-1702 at y 2294-2302 and a below-baseline tail x 1587-1618 reaching y 2313; an E with top arm x 1722-1759 at y 2245-2252, spine x 1702-1710 at y 2252-2290, middle arm x 1705-1775 at y 2261-2267 and bottom arm x 1712-1775 at y 2291-2298; an R with arch x 1802-1848 at y 2233-2238, stem x 1799-1819 down to y 2308, bowl closing x 1815-1853 at y 2265-2276 and a leg descending to x 1874-1894 at y 2299-2304 with a rightward flick below the baseline; and an O with top x 1897-1933 at y 2240-2248, left side x 1896-1927, right side x 1920-1958 and bottom closing x 1920-1952 at y 2293-2298; the word ends at x 1959, well left of the lighter-blue vertical rule at x 2049-2069 that closes the words cell on the right, and no ink of this row touches that rule. Figures and words agree at 0, so the 0-versus-6 question is closed by both cells, not by the figures alone. The printed party code reads ADP, an A x 775-823 with an apex at y 2271, splayed legs and a crossbar at y 2300-2303, a D x 824-858 and a P x 861-889 whose bowl bottom at y 2293-2300 stops 6 px short of the stem; tesseract read the strip as ADF, the P bowl misread as an F, and the render shows ink below the bowl at x 878-886, y 2301-2304, which an F does not have. The row-6 ink band at y 2344-2426 sits below the measurement window and is excluded; row 6 stays for the next ticket and is not transcribed here.",
+   "party": "ADP",
+   "position": 5,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1194,
+    2360,
+    65,
+    67
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '8': one digit, x 1194-1258, y 2360-2426, 960 ink px, fill 0.220, 65 px wide, the single figure written between the hand guard strokes left (x 1137-1155, y 2362-2426, 370 ink px) and right (x 1296-1311, y 2360-2425, 388 ink px), which are excluded from the measured box; this row's guards are near-vertical strokes rather than the horizontal dashes of rows 1 and 2, and vision on the 8x cell render saw them as single upright lines fencing the digit. The strict annotator mask (B-R>12, B-G>8, lum<185) holds 960 ink px on the digit and the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1413 in the same box, the loose box one pixel larger on all four sides with 26 halo px, plus a 9 px faint bridge at x 1222-1225, y 2418-2420 under the lower loop that strict does not see; the 3-px ring around the box holds zero strict ink on all four sides, so the box is tight. The glyph is one connected stroke group, a closed upper bowl with its top arc at y 2360-2363 and an entry knot at the top right, a central X crossing at y 2396-2402, and a closed lower loop tilted to the right, read as 8; a 6 is excluded because the top closes and a 9 because the bottom closes, and vision read the 12x glyph render, the strict-binary render and the 8x cell render as one glyph, a single digit 8, no strike-through, no second numeral; tesseract read the figure renders as '\\ Sy |' (psm 7), 'NS)' (psm 8) and 'oan ee' (loose, psm 8), disclosed as failed corroboration. The gaps from the left guard to the digit (x 1156-1193) and from the digit to the right guard (x 1259-1295) hold no ink under either mask, so no second figure exists in the cell to either side of the 8. IN WORDS 'ONE HUNDRED AND' with the continuation cut off: strict ink extent x 1465-2097, y 2347-2419, 8280 ink px in the region against 12338 under the loose mask, loose extent x 1464-2097, y 2347-2420; the cell runs between the printed rules at x 1443-1448 and x 2066-2071, the first letter sits 17 px right of the left rule, and the writing runs past the right rule with 229 strict px of overflow at x 2075-2097 that the crop edge at x 2098 cuts off mid-word, so the units word is unrecoverable from this crop. The hand is a purple-blue ballpoint. 'ONE' starts at x 1465 with an O x 1465-1501 whose left side is over-traced, a cursive N x 1503-1580 whose tall right stem crosses its own diagonal and dips below the baseline to y 2419, and a cursive E x 1591-1637 with a looped top and a long exit stroke; the second word begins with a corrected letter, the group x 1654-1742, y 2347-2414, 2297 ink px, where the clerk first wrote an N of two verticals (x 1655-1661 and x 1684-1692) with a corner-to-corner diagonal, then over-wrote the horizontal crossbar and the ascender loop to turn it into an H, the N's diagonal surviving as a slash through the finished letter, so the letter is an H and the word is 'HUNDRED', its u at x 1742-1760, its n at x 1771-1823, its tall d at x 1823-1866, its r written large at x 1867-1883, and its closing e and d fusing across x 1888-1990; 'AND' follows with the A at x 2007-2049, an n, and a tall d whose ascender x 2056-2067 leans onto the right rule. Vision read the 4x full cell as 'One Hundred And' with the next word cut off at the edge, the 8x head render as ONE and not NINE, the 8x junction render as the E of ONE, then the corrected N-to-H group, then u and n, and the 8x tail render as the A, n and d of AND ending at the rule with the overflow strokes past it; tesseract read the 3x words render as '' (psm 7) and 'Saye Suabhcar\u00e9e' (psm 8 and 10), disclosed as failed corroboration; the fused middle letters rest on those renders and the 6x halves, and the phrase reading follows the sheet's number-word convention from the pinned letters O, N, E, H, u, n, d, r, A, n and d. Figures and words disagree and the disagreement is recorded, not adjudicated: the figures cell holds exactly one digit, 8, with empty gaps to both guards, and the words cell reads 'ONE HUNDRED AND' plus a continuation lost beyond the crop edge, a number of at least one hundred, so the sheet is internally inconsistent at this row; per the house convention the votes value is taken from the figures cell and recorded as 8, and the groundTruthVotes comparison stays for a later ticket because this task did not open it. The printed party code reads APC, an A and a P merged into one dark component x 786-857, y 2366-2421, 2110 dark px, the A a flat-topped triangle with a crossbar and the P a stem with a closed upper bowl and an open lower right, and a C at x 860-894, y 2365-2418, 1054 dark px, an open arc; tesseract read the 6x strip as 'APC' (psm 7 and 10) and 'APC.' (psm 8), and vision read the letters A, P and C. Row 7 sits below the rule at y 2436-2443 and is not transcribed here; the whole row was measured from the T747 crop x 750-2098, y 2337-2537 of sheet_14.jpg (sha256 6bbdde023a191ded46bff50c141167cc9d1b2add1d4662291c06777f427a2e00) with no full-sheet open, and the absolute-coordinate remeasure that corrects T747's component offsets is work/t769_measure_out.txt.",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 8
+  },
+  {
+   "bbox": [
+    1192,
+    2469,
+    75,
+    61
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one loopy zero, x 1192-1266, y 2469-2529, 712 ink px, fill 0.156, 75 px wide, written between guard strokes left (strict x 1155-1161, y 2486-2489, 16 ink px, loose dashes x 1150-1166, y 2485-2491, 83 ink px, and x 1150-1170, y 2505-2508, 74 ink px) and right (strict x 1314-1318, y 2496, 5 ink px, and x 1316-1330, y 2506-2512, 73 ink px, loose x 1284-1324, y 2494-2498, 133 ink px, and x 1294-1331, y 2505-2513, 194 ink px), which are excluded from the measured box; both row 7 guards are short dashes of at most 9 rows, not the digit-height strokes flanking row 6's figure. The strict annotator mask (B-R>12, B-G>8, lum<185) holds 712 ink px on the glyph and the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1065 in the same box. The glyph is one oval in three pieces: under strict the loop body x 1192-1257, y 2469-2529, 645 ink px (entry knot at the top x 1202-1240, y 2469-2476, left side x 1192-1210 running y 2476-2513, bottom arc x 1194-1213, y 2513-2529, upper right side x 1246-1257, y 2477-2486) plus a detached lower right side x 1258-1266, y 2487-2504, 67 ink px, broken from the body by a one-pixel diagonal step at y 2486-2487, and under loose only a further detached faint patch x 1247-1255, y 2516-2522, 26 ink px, so the lower right quadrant of the loop never closes under either mask. The 3-px ring around the box holds zero strict ink on all four sides; its 47 loose px are the one-pixel halo of the box edges plus 19 px at x 1207-1219, y 2530-2531 where the row 7/8 boundary rule crosses the cell, not glyph ink. The gaps from the left guard to the glyph (x 1171-1190) and from the glyph to the right guard (x 1268-1283) hold no ink under either mask, so no second figure exists in the cell. Read as 0: vision read the 8x and 12x glyph renders as one glyph, a single digit 0, and excluded 8 (the loop has no waist, only the entry knot), 6 (nothing rises above the knot) and 9 (nothing hangs below the bottom arc); the open lower right quadrant is a pen skip rather than a second stroke, and the words cell corroborates the value; tesseract read the figure renders as 'aN :' (bin 8x, psm 7), 'ON' (bin 8x, psm 8), '7' (bin 8x, psm 10) and '\u2014 aD', 'Cy', '>' (12x), disclosed as failed corroboration as it was for rows 5 and 6. IN WORDS 'ZERO': four capitals, strict ink extent x 1573-1942, y 2439-2513, 3711 ink px in the cell against 6239 under the loose mask, loose extent x 1571-1943, y 2438-2515; the cell runs between the printed rules at x 1448-1450 and x 2070-2073 over this band (they sit at x 1443-1448 and x 2066-2071 over row 6's band; the rules drift right going down); the first letter sits 123 px right of the left rule and the word ends at x 1943, 127 px left of the right rule, with no ink of this row touching it. The letters ride the top rule band itself (loose top y 2438; the R crown and the Z top at y 2439-2441), the boundary rule printing dark across the party window at y 2438-2446 and across the figures window at y 2425-2431 but too light to appear in the dark scan inside the words window. Letter geometry: a Z with top bar x 1601-1641, y 2440-2451 (faint corner pieces x 1573-1590, y 2446-2451), a diagonal descending from x 1634-1641 at y 2452 to x 1580-1587 at y 2504-2513, and a bottom bar x 1587-1639, y 2499-2503; an E with spine x 1685-1691, y 2452-2503, top arm x 1700-1716, y 2452-2458, middle arm x 1687-1740, y 2474-2475 (dotted along x 1712-1720) and bottom arm x 1685-1742, y 2498-2503; an R, double-traced, whose thin pass leaves a crown x 1806-1822, y 2439-2441 with side strokes x 1792-1795 and x 1841-1847 down to y 2467-2471 and whose heavy pass leaves the bowl closure x 1810-1841, y 2474-2477, a 16-px-wide stem x 1803-1821, y 2474-2513 dipping below the baseline, and a leg descending x 1826-1866 to y 2484-2511, with a short detached connector x 1744-1749, y 2489-2496; an O closed on all sides, x 1883-1942, y 2459-2500. Vision read the 3x full-cell, 6x left-half and 6x right-half renders as ZERO, the Z's diagonal and the R's stem dipping below the wavy baseline; tesseract read the halves as garbage (psm 7 ': , ~ , | ; 2 | ' \u00e9 : ; . :', psm 8 '5D' and '(ee', psm 10 'paeam' and 'FO.', psm 7 'Se lice hinccat : ea' on the right half), disclosed as failed corroboration. Figures and words agree at 0, so the row is internally consistent, unlike row 6. The party code reads APGA: four printed letters, dark mask x 763-921, y 2460-2522 (A x 763-808, P x 808-840, G x 842-880, A x 882-921, letter blocks of 1058-1400 dark px each and 52-62 px tall, about 4908 dark px in all), markedly larger and denser than the rows 5 and 6 codes (row 6's APC spans 56 px and 3164 px); printed charcoal, mean RGB (105,104,100), neutral, against the glyph's blue (80,72,102), so it is print, not hand; broken rule-underside fragments y 2447-2456, x 750-872, a partial left cell rule at the crop edge x 750-762, y 2451-2518, and stray specks x 930-931 and x 957-958, y 2503-2507, at most 15 px, are all excluded from the letters; vision read the letters A, P, G (open C-curve with inward spur) and A on the 6x strip, and tesseract read 'APGA' (psm 7 and psm 10) with a leading quote artifact at psm 8. Row 8 sits below the boundary rule crossing the figures window at y 2527-2533, is T760's, and is not transcribed here; rows 1-6 are untouched by this ticket. Measured from the crop SENT3-14_rows_6_7_crop.jpg, x 750-2097, y 2337-2536 of sheet_14.jpg (sha256 6bbdde023a191ded46bff50c141167cc9d1b2add1d4662291c06777f427a2e00, byte-identical to work/t747_rows_6_7.jpg), with no full-sheet open; the absolute-coordinate remeasure that corrects T747's band-relative row 7 component y (short by 101) is work/t773_measure_out.txt; per the house convention the votes value is taken from the figures cell, recorded as 0 with figures and words in agreement, and the groundTruthVotes comparison stays for a later ticket.",
+   "party": "APGA",
+   "position": 7,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1210,
+    2565,
+    76,
+    62
+   ],
+   "ink": "hand",
+   "note": "single-row annotation for position 8 after T760 died reading rows 8-9 together at the 2700 s cap with repeated vision download timeouts and no crop and no row file; this ticket cut one row band only and all five vision reads completed with zero multimodal download timeouts, so the T760 failure mode did not reproduce at single-row scope and the bound was never reached. crop SENT3-14_rows_8_crop.jpg is the single-row band x 750-2097 y 2524-2655 of sheet_14.jpg, 1347 x 132, 35721 bytes, JPEG quality 85, long side 1347 px under the 1600 px limit, sha256 3a9378a768bfe8c4eac2a8643050c421834b32e40aec09a7e5450445d1639baf. row pitch from the ticket anchor set rows 1-5 (own tight bboxes, ink tops y 1856, 1962, 2062, 2157, 2264) runs 106, 100, 95, 107 with mean 102.0, so the ticket's about 97 px estimate sits inside the measured 95-107 range, and the row 8 ink top predicted from row 5 plus three pitches is 2570 against the measured 2565. the 7/8 boundary rule prints dark across the figures window at y 2527-2533 and across the party window at y 2538-2547, the 8/9 rule at y 2628-2638 and y 2633-2652, so the rule-to-rule pitch is 101. IN FIGURES '0': an oval drawn from a top apex at x 1231-1235 y 2564-2565, the left side sweeping down-left from x 1219 at y 2574 to a thin vertical stem x 1210-1216 over y 2583-2595, the bottom arc descending right from x 1211 at y 2596 to a point at x 1231 y 2626, and the right side a faint detached diagonal x 1263-1285 y 2585-2596 that drifts out to x 1287 and curves back left as a loose trace to (1264, 2619); the dome's right branch x 1239-1248 y 2574-2579 continues into loose bridging ink x 1251-1256 y 2579-2581 and x 1258-1263 y 2582-2584, so the piece chain follows one drifting stroke path. the main body holds 525 strict and 731 loose ink px inside x 1210-1256, the right-side pieces hold 70 strict (x 1263-1285 y 2585-2596) and 164 loose (x 1258-1287 y 2582-2619), and the pen matches across them (mean RGB 72/62/97 on the main body, 73/65/87 and 75/67/87 on the pieces), so the digit box is the published-mask tight extent [1210, 2565, 76, 62] holding 595 strict and 857 loose ink px at fill 0.126, 76 wide and 62 tall against the loopy zeros of rows 2, 3, 5 and 7 (71-85 wide, 61-65 tall); the alternative box without the right-side pieces would be 39 wide, narrower than any single-figure row on the sheet, and the officer's guard pair is already complete without the pieces, so the pieces read as the zero's right side rather than a third guard. strict-to-strict the right side is detached by 14 blank px over x 1249-1262, under the loose mask the main halo reaches x 1256 and the piece starts x 1258, and the lower right quadrant never closes under either mask (the loose return trace to (1264, 2619) is the only closure), while vision read the 12x glyph render and the 8x cell render as one digit 0, a closed teardrop loop with the right side present as part of the perimeter, matching this run's stroke-path reading. 8 is excluded because the two sides stay 50 px apart at mid-height with no central crossing, 6 and 9 are excluded because no closed bowl sits at the top or the bottom and nothing hangs below the loop, 2 is excluded because there is no wide base bar and no descending right stem, only a 20 px bottom sweep off a vertical left stem, and 1 is excluded because the 29 px top knot spreads into two descending sides. the guard marks sit clear of the box: the left pair x 1156-1193 y 2600-2623 (107 strict, 305 loose) with 16 blank columns to the box's left edge under the loose mask and 19 under strict (vision's claim that the lower left guard touches the digit does not reproduce in the masks), and the right pair x 1312-1352 y 2596-2613 (96 strict, 288 loose) clear of the box's right edge x 1285. 0-ink-on-all-four-sides proof on the published mask: the 1 px columns and rows just outside [1210, 2565, 76, 62] hold 0 strict px on all four sides (T637 clipping proof), the 6 px ring holds 0 strict px on all four sides, and the ring's loose px are 7 right and 4 top from the box-edge halo and 27 bottom from the sweep's faint tail and the 8/9 boundary rule beginning at y 2628; margins inside the window x 1060-1419 y 2536-2633 are L 150, R 134, T 29, B 7. IN WORDS 'ZERO': 3712 strict and 5596 loose ink px over x 1617-1993 with loose extent x 1616-1993 y 2537-2611, the letters riding the wavy 7/8 rule band. letter 1 is a Z at x 1617-1698 y 2549-2609 (977 strict px) with the entry loop at the top left and a thin tapered tip on the bottom bar; letter 2 is a curved-stem E whose double-traced middle arm runs right into the R stem, merging them into one column group x 1723-1851 y 2539-2604 (2205 strict px); the R carries stem, closed bowl, and a kicked leg; the O is faint and broken into four fragments, x 1862-1888 y 2542-2577, x 1902-1927 y 2570-2599, x 1942-1974 y 2560-2600, and x 1978-1993 y 2572-2594 (530 strict px total), with pen skip at the top and a re-entry tick at the upper left; the words cell runs between the printed rules x 1450-1453 and x 2074-2075, the right rule strip x 2049-2068 holds 0 strict, 0 loose, and 167 dark px, and the word ends 81 px left of the right rule. party: printed APM in charcoal, letters x 765-899 y 2548-2626 with 5543 dark px re-measured this run (the T760 band read printed 5562 over the same extent), mean RGB 111/110/107, the greyer left cell rule x 750-764 (652 dark px at 149/148/143) and the charcoal right strip x 900-925 (296 dark px) excluded, continuing the printed sequence A, AA, AAC, ADC, ADP, APC, APGA, and no handwritten ink crosses the printed code. machine reads: vision read the 12x glyph render as one digit 0, the 8x cell render as digit 0 with four guard dashes left and right and nothing else in the cell, the 6x word halves as Z then E and R then O spelling ZERO, and the 6x party render as printed APM clean of handwriting; tesseract corroborated the party as APM at psm 7, 8, and 10 but produced garbage on the figures ('-- ( \"~s', 'CN', '-C> =', '=C> =', 'oa') and on the words ('1h. St emiatorall', 'aL yee', 'sme sys'), so the figures and words read rests on vision plus the run-table geometry with tesseract disclosed as failed. masks held constant since T508/T637: the published strict mask (B-R)>12, (B-G)>8, luminance<185 carried the measurement, the loose read-only mask (B-R)>4, (B-G)>2, luminance<210 printed beside it for corroboration, and the dark mask luminance<150 carried the printed party column. per the house convention the votes value is taken from the figures cell, recorded as 0 with figures and words in agreement; the groundTruthVotes comparison stays for a later ticket and was not opened before this write. bounds held: row 8 only, one row band, no pass block, row 9 not transcribed (its band y 2640-2721 is untouched), rows 1-7 untouched, no other sheet.",
+   "party": "APM",
+   "position": 8,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "note": "UNREAD, pending its own ticket. No row file for position 9 exists outside /home/ojo/ec8abench-contrib/SENT3-14_rows_9.json, and that directory is the source the 08:25 fold copied groundTruthVotes from, so its rows were not opened and no value is written here. Not a blank reading and not a zero: no measurement of this cell has been accepted yet (ALERT_SENT3-14_gt_fold.md item 5).",
+   "party": "APP",
+   "position": 9,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "UNREAD, pending its own ticket. The only row file is hopkins SENT3-14_rows_10_11.json, whose position-10 box [1184,2958,169,68] sits on the y band 2958-3031 that the restored position 12 (PRP) occupies in liskov SENT3-14_rows_12_13.json, i.e. the file boxes position 12 and calls it BP; its 0 is therefore not this row's 0 and no value is written (ALERT_SENT3-14_gt_fold.md item 4).",
+   "party": "BP",
+   "position": 10,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "note": "UNREAD, pending its own ticket. The only row file is hopkins SENT3-14_rows_10_11.json, whose position-11 box [1191,3067,152,63] sits on the y band 3067-3130 that the restored position 13 (SDP) occupies in liskov SENT3-14_rows_12_13.json; the box is that row, not NNPP, so no value is written (ALERT_SENT3-14_gt_fold.md item 4).",
+   "party": "NNPP",
+   "position": 11,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": [
+    1226,
+    2958,
+    69,
+    73
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one closed oval, x 1226-1294, y 2958-3030, 714 strict ink px, fill 0.142, 69 px wide by 73 tall, the same size class as the row-5 zero (85x65); written between guard marks left (x 1177-1210, y 2988-3014) and right (x 1307-1358, y 2992-3013, strict core x 1312-1352) which are excluded from the measured box; the strict annotator mask (B-R>12, B-G>8, lum<185) holds 714 ink px on it and the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1143, the box edges identical under both masks and inked on all four sides (top/bottom/left/right = 3/2/17/19 strict, 19/27/21/26 loose). The loop: top arch x 1236-1282 at y 2958-2962, left side x 1226-1243 running y 2963-2992, right side x 1267-1295 running y 2963-3007, and a base converging to x 1254-1255 at y 3030. Ambiguity, recorded not hidden: the strict mask leaves the base a single convergence point rather than a bar, which at coarse resolution reads as a 6 closing late; the loose mask fills the base y 3030-3033 across x 1251-1277 showing the loop closes across the bottom, and no mid-crossbar (4) or twin-loop (8) ink exists anywhere in the cell. IN WORDS 'ZERO': strict ink extent x 1587-1984, 1878 strict px, loose extent x 1585-1985 with 3507 px; four loose components: a Z, top bar faint under strict (x 1606-1608 and x 1662-1668 at y 2948) with its right end and diagonal held by component x 1652-1668 y 2948-2978 and the diagonal, base bar and below-baseline tail by component x 1585-1674 y 2980-3018; an E, stem with arms x 1704-1759 y 2959-3011 plus a middle arm sweeping to x 1779 at y 2974-2983 and a top-arm fleck x 1757-1763 at y 2950-2956; an R, stem-and-bowl x 1800-1826 y 2967-3015 with the leg x 1826-1900 y 2948-3017; and a closed O bowl x 1929-1985 y 2964-3012; the word ends at x 1985, well left of the words-cell right rule, and no ink of this row touches it. Figures and words agree, votes = 0. The party cell is printed, not handwritten: this row sits in the lower-half shadow where absolute luminance masks fail (page mean lum 120-136 for y>=2560), so it was read with a local-contrast mask (box-mean31 minus lum > 22): three capitals x 814-841, x 848-881, x 885-913 at y 2966-3013 (644/802/660 adaptive px); tesseract psm-7 on the 5x autocontrast crop reads 'PRP', per-glyph psm-10 reads '', 'R', 'P'; 'PRP' is an EC8ABench party vocabulary entry (7 on-disk records), the first glyph's P read comes from the box shape closing at mid-height (y 2986-2993) with the left stem continuing to y 3012 and no lower-right leg, recorded as the weakest of the three. Row band y 2948-3044, between printed S/N 12 marks; rows 1-11 and 14-15 untouched; groundTruthVotes never read. Artifacts: t771_fig_row12.png and t771_words_row12.png (3x LANCZOS crops, red measured box), t771_runs/t771_runs2/t771_words2/t771_party2/t771_final outputs.",
+   "party": "PRP",
+   "position": 12,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1230,
+    3067,
+    75,
+    63
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one closed oval, x 1230-1304, y 3067-3129, 798 strict ink px, fill 0.169, 75 px wide by 63 tall; written between guard marks left (x 1185-1220, y 3089-3111, strict core x 1189-1206 at y 3107-3112) and right (x 1333-1350, y 3095-3112, strict core x 1335-1347) which are excluded from the measured box; the strict annotator mask (B-R>12, B-G>8, lum<185) holds 798 ink px on it and the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1313, the box edges identical under both masks and inked on all four sides (top/bottom/left/right = 12/18/8/9 strict, 29/25/21/18 loose). The loop: top bar x 1241-1279 at y 3067-3071, left side x 1230-1241 running y 3072-3106, right side x 1280-1305 running y 3072-3119, base closing x 1248-1285 at y 3124-3129. Ambiguity, recorded not hidden: the left guard mark's lower stroke ends within 10 px of the loop's left rim at y 3102-3111, close enough to look joined at coarse resolution; the run traces keep a separate column gap so the dash stays outside the box, and the unbroken right side x 1280-1305 from y 3072 to y 3119 rules out a 6 while the absence of any mid-crossbar or second loop rules out 4 and 8. IN WORDS 'ZERO': strict ink extent x 1568-1975, 2367 strict px, loose x 1568-1976 with 4306 px; four letters: a Z x 1568-1672 y 3044-3127 drawn heavily with its top bar, diagonal, base and tail fused into one component (the y 3044-3048 top bar runs x 1579-1611), an E x 1700-1783 y 3057-3121, an R x 1803-1891 y 3044-3115 (1353 loose / 880 strict px, the densest glyph on the row), and an O split by the mask into x 1920-1956 and x 1930-1976 components at y 3062-3107 whose union is a closed bowl; the word ends at x 1976, short of the words-cell right rule. Figures and words agree, votes = 0. The party cell is printed: read with the local-contrast mask (box-mean31 minus lum > 22) because the row sits in the lower-half shadow, three capitals x 818-846, x 852-883, x 890-917 at y 3062-3110 (697/803/636 adaptive px); tesseract psm-7 on the 5x autocontrast crop reads 'SDP' and per-glyph psm-10 reads 'S', 'D', 'P'; 'SDP' is an EC8ABench party vocabulary entry (8 on-disk records). Ambiguity, recorded not hidden: the first glyph's render shows a continuous left stroke with a mid-height band, which shape alone could read as A or R like the row-12 middle letter; both tesseract channels say S and A-shaped and R-shaped readings give no code in the vocabulary, so S stands. Row band y 3044-3136, between printed S/N 13 marks; rows 1-11 and 14-15 untouched; groundTruthVotes never read. Artifacts: t771_fig_row13.png and t771_words_row13.png (3x LANCZOS crops, red measured box), t771_runs/t771_runs2/t771_words2/t771_party2/t771_final outputs.",
+   "party": "SDP",
+   "position": 13,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1226,
+    3157,
+    83,
+    74
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one loopy zero, x 1226-1308, y 3157-3230, 1244 ink px under the strict annotator mask (B-R>12, B-G>8, lum<185), fill 0.197, 83 px wide, the same width class as the row-2 zero (85 px) and the row-5 zero (85 px), written between guard dashes left (x 1190-1211, y 3200-3220, 64 ink px) and right (x 1311-1361, y 3199-3216, 252 ink px) which the measured box excludes; the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1838 px on the same glyph, the box edges identical under both masks to a pixel, and the strict and loose renders are printed side by side in evidence_t772/t772_digits.txt rows 3150-3240. Ambiguity, recorded not hidden: an entry stroke rises at x 1262-1272 y 3157-3161 and crosses the top of the loop, and the bottom converges to a point at y 3225-3231, which at coarse resolution masquerades as a 6 or a 9. Tesseract 5.3.4 is not the arbiter here: at psm 10 it returns 'CS' on both masks for this glyph and 'T>' for the row-5 zero, so the machine read is noise for a single hand numeral. The full-resolution 1-px render settles it: the loop closes across the top-right at x 1272-1281 y 3165-3170 and the right side runs unbroken from x 1276 y 3170 down to x 1305 y 3210, a stroke a 6 does not have. IN WORDS 'ZERO': four capitals, strict ink extent x 1584-1955, y 3147-3221, 2308 ink px; a Z with faint top marks x 1612-1640 at y 3156-3159, a diagonal x 1624-1644 y 3157-3195 and a bottom bar x 1584-1646 y 3198-3221; an E in one strict component x 1690-1720 y 3172-3217 (282 ink px), spine x 1690-1696, middle arm reaching x 1720 at y 3174-3204, bottom arm x 1692-1712 at y 3213-3217; an R in one strict component x 1792-1870 y 3147-3217 (896 ink px), stem x 1788-1792 running y 3150-3213, an arch whose highest ink is x 1840-1844 at y 3147-3152 sweeping down-left to x 1808 at y 3174 and closing right at x 1832 by y 3177, and a leg descending to x 1860-1870 at y 3204-3213; and an O split into two arcs by the light pen, left arc x 1902-1928 y 3168-3211 (279 px) and top-right arc x 1912-1955 y 3156-3186 (321 px); the word ends at x 1955, well left of the vertical rule at x 2088-2102 that closes the words cell. Tesseract read that crop 'ZPEKMAD' on the strict mask, 'BZEKRO' on the loose mask and 'ZERO' on the loose mask inverted, so figures and words agree and no tie needed the words cell to break it. PARTY 'YPP' printed: a Y whose arms x 821-834 (y 3160-3179) and x 842-852 (y 3161-3179) converge into a stem x 833-844 running down to y 3206, then two P's, the first with stem x 859-864 and bowl x 863-883 closing at y 3181-3189, the second with a top bar x 890-902 at y 3160-3170, a bowl x 890-916 closing at y 3178-3189 and a stem to y 3206; the printed code spans x 822-922, y 3158-3207. POSITION 14 by count, not assumption: this is the 14th ink band of the figures column under the strict mask (bands 1814-1928, 1962-2025, 2062-2123, 2157-2224, 2264-2329, 2360-2427, 2468-2530, 2565-2627, 2669-2722, 2762-2819, 2867-2923, 2958-3031, 3067-3130, 3157-3231, 3265-3329) and the printed party codes read down the column ADP at y 2264, BP at y 2762, NNPP at y 2867, PRP at y 2958, SDP at y 3067, YPP at y 3157 and ZLP at y 3265, with the printed 'TOTAL VALID VOTES' label at x 600-1080 y 3400-3490 and its printed rule at y 3496-3499 closing the table, so this band is the 14th of 15 party rows. The box [1226, 3157, 83, 74] carries the 0-ink proof on three sides COMPLETE (6-px strips x 1218-1224, y 3149-3155 and y 3232-3238 all hold 0 strict px); on the right the 7-px strip x 1310-1316 holds 32 px only because the printed guard dash begins at x 1311 while the free column x 1310 holds 0, and row 13's band ends at y 3130 and row 15's starts at y 3265, both outside the window. No groundTruthVotes was read for this record and rows 1-13 were not touched.",
+   "party": "YPP",
+   "position": 14,
+   "state": "PRESENT",
+   "votes": 0
+  },
+  {
+   "bbox": [
+    1248,
+    3265,
+    77,
+    64
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '0': one loopy zero, x 1248-1324, y 3265-3328, 1099 ink px under the strict annotator mask (B-R>12, B-G>8, lum<185), fill 0.217, 77 px wide, the same width class as the row-2 zero (85 px) and the row-14 zero (83 px), written between guard dashes right (x 1338-1368, y 3289-3306, 135 ink px) and left (x 1201-1215, y 3292-3310, 53 ink px) which the measured box excludes; the loose read-only mask (B-R>4, B-G>2, lum<210) holds 1811 px on the same glyph, the box edges identical under both masks to a pixel, and the strict and loose renders are printed side by side in evidence_t772/t772_digits.txt rows 3258-3340. Ambiguity, recorded not hidden: the top bar runs y 3264-3275 and an entry stroke sweeps inside the loop at x 1256-1284 y 3276-3287, which at coarse resolution masquerades as a 6. Tesseract 5.3.4 is not the arbiter here: at psm 10 it returns 'a' on the strict mask and 'Ff)' on the loose mask for this glyph and 'T>' for the row-5 zero, so the machine read is noise for a single hand numeral. The full-resolution 1-px render settles it: the loop is closed on all four sides, top bar x 1262-1305, left side x 1249-1262 down to y 3311, bottom curl x 1258-1290 at y 3323-3327 and the right side back up to the top bar, with no rising tail and no descender, and every 6-px margin strip around the box holds 0 ink (x 1240-1246, x 1326-1332, y 3257-3263, y 3330-3336), the glyph stopping at x 1324 with x 1325 already empty. IN WORDS 'ZERO': four capitals, strict ink extent x 1565-1951, y 3240-3322, 3590 ink px, the same four letters in the same layout as row 14 but a heavier pen; a Z with broken top marks x 1566-1628 at y 3256-3262, a diagonal turning from x 1624-1628 at y 3262 down-left to x 1566 at y 3318 and a bottom bar x 1586-1658 at y 3301-3307; an E in one strict component x 1691-1778 y 3240-3311 (1334 ink px), spine x 1691-1701 y 3264-3310, top arm from x 1730 y 3240 down-left to x 1700 y 3258, bottom arm x 1708-1742 at y 3300-3304, and a middle arm running y 3264-3270 from x 1706 right to x 1798 where it meets the next stem, so a column-gap split gives three clusters and not four and the letter count comes from the stroke structure and from the same four-letter word in the same layout as rows 5 and 14; an R in two strict components, stem x 1789-1806 y 3260-3307 (357 px) and arch/bowl/leg x 1799-1866 y 3240-3315 (704 px), the arch descending from x 1802 y 3240 to x 1840 y 3260, the right side x 1838-1842 running down to y 3314, the bowl closed by a bar x 1810-1848 at y 3274-3284 and the leg ending at x 1862-1868 y 3312-3315; and an O split into two arcs by the light pen, left arc x 1896-1924 y 3264-3303 (221 px) and right arc x 1930-1951 y 3264-3295 (120 px); the word ends at x 1951, well left of the vertical rule at x 2088-2102 that closes the words cell. Tesseract read that crop 'DERRY' on the strict mask and 'DWDERO' on the loose mask, the leading Z splitting into D plus W because its top bar is faint while the trailing E-R-O is read directly, so figures and words agree and no tie needed the words cell to break it. PARTY 'ZLP' printed: a Z with top bar x 832-859 at y 3258-3267, a diagonal down-left to x 831 at y 3293 and a bottom bar x 831-859 at y 3293-3303; an L with stem x 865-873 y 3258-3303 and a foot right to x 890 at y 3293-3303; and a P with stem x 895-903 y 3258-3303 and bowl x 895-925 closing at y 3278-3287; the printed code spans x 831-925, y 3258-3305. POSITION 15 by count, not assumption: this is the 15th and last ink band of the figures column under the strict mask (y 3265-3329), the band after it is the printed 'TOTAL VALID VOTES' row whose handwritten figure sits at x 1160-1412 y 3381-3465 and whose printed label sits at x 600-1080 y 3400-3490 above the printed rule at y 3496-3499, so 15 party rows and this one is the 15th. No groundTruthVotes was read for this record and rows 1-13 were not touched.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 0
+  }
+ ],
+ "sheet_id": "SENT3-14",
+ "status": "INCOMPLETE"
+}

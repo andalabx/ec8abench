@@ -1,0 +1,314 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-09T01:47:44Z",
+      "minutes": 49.7,
+      "pass": 1,
+      "started_at": "2026-12-09T00:58:00Z",
+      "tool_version": "handlabel-sentinel3/0.3.0"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": true,
+    "rows_sum_matches_total_valid": true,
+    "valid_plus_rejected_matches_cast": true
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "ATAKUMOSA EAST",
+    "party_count_observed": 15,
+    "pu_code": "29/01/01/001",
+    "state": "Osun",
+    "ward": "IWARA"
+  },
+  "created_at": "2026-12-09T01:47:44Z",
+  "double_annotated": false,
+  "fields": {
+    "accredited_voters": {
+      "bbox": [
+        2690,
+        688,
+        164,
+        84
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 217
+    },
+    "rejected": {
+      "bbox": [
+        2724,
+        1001,
+        76,
+        90
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 4
+    },
+    "total_cast": {
+      "bbox": [
+        2707,
+        1177,
+        224,
+        84
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 217
+    },
+    "total_valid": {
+      "bbox": [
+        2716,
+        1086,
+        197,
+        85
+      ],
+      "ink": "hand",
+      "state": "PRESENT",
+      "value": 213
+    }
+  },
+  "filename": "sheet_01.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T22:21:40Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3268274,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "55f473256ab40b37f6d6118c3ba932e890e61e939106e49f9531a05041cabc97",
+    "source_id": "S3",
+    "source_ref": "EC8A-Sentinel dataset/sheet_01.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload d2243561-4701-4125-af94-0330c8c2e05f",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T445 annotation pass 1. The page was read from the JPEG labels/sentinel3/img/sheet_01.jpg (3072x4096) on 2026-12-09: first the whole page fitted to a locator view, then each of the four summary fields and each of the 15 party figures cropped from its own cell and read at 3x to 8x through this host's vision tool, then every reading checked against the sheet's own IN WORDS column and against the officer's arithmetic. No OCR package was run and no value was copied from labels/sentinel3/manifest.json or from the previous metadata-only record. Summary box: 1 register 949, 2 accredited 217, 3 issued 949, 4 unused 732, 5 spoiled 0, 6 rejected 4, 7 total valid 213, 8 votes cast 217. The party figures are 110, 1, 1, 9, 0, 90, 0, 0, 0, 0, 0, 0, 0, 1, 1; they sum to 213 = total valid, rejected 4 + valid 213 = 217 = cast, and cast 217 = accredited 217. The hand writes zeros as large loops 70-130 px wide with detached hooks, so a zero's box is the union of its strokes; the ADC 9's loop sits left of its stem and is inside the box. APC is the one ambiguous figure: its first glyph is drawn with an open top-left loop and reads like a 1, but the same row's words say NINETY and only 90 makes the officer's printed total of 213 close, so it is recorded as 90 and the glyph's shape is noted on the row rather than silently repaired. Boxes are blue-minus-red ink extents (B-R>10, B-G>6, luminance<205) unioned per row band, not drawn by eye; every box was rendered back over the image and checked against its cell. form_read is carried over from the T410 page read, which identified the printed header ('2026 OSUN STATE GOVERNORSHIP ELECTION', 'FORM EC 8A', S/N 0000001) but did not transcribe votes. One annotation pass only, made by one reader: double_annotated is false and this is not inter-annotator agreement.",
+  "quality": {
+    "band": "blurry",
+    "clipped_fraction": 0.2338,
+    "laplacian_variance": 65.2,
+    "mean_luminance": 210.9,
+    "rotation_deg": 1.6
+  },
+  "rows": [
+    {
+      "bbox": [
+        1181,
+        1389,
+        159,
+        99
+      ],
+      "ink": "hand",
+      "note": "figures 110; IN WORDS reads ONE HUNDRED AND TEN",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 110
+    },
+    {
+      "bbox": [
+        1209,
+        1505,
+        11,
+        67
+      ],
+      "ink": "hand",
+      "note": "figures 1; IN WORDS reads one",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1199,
+        1610,
+        13,
+        81
+      ],
+      "ink": "hand",
+      "note": "figures 1; IN WORDS reads ON",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1139,
+        1696,
+        59,
+        100
+      ],
+      "ink": "hand",
+      "party": "ADC",
+      "position": 4,
+      "note": "figures 9; IN WORDS reads NINE",
+      "state": "PRESENT",
+      "votes": 9
+    },
+    {
+      "bbox": [
+        1176,
+        1802,
+        74,
+        99
+      ],
+      "ink": "hand",
+      "party": "ADP",
+      "position": 5,
+      "note": "figures 0; IN WORDS reads ZERO",
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1134,
+        1914,
+        128,
+        100
+      ],
+      "ink": "hand",
+      "note": "figures glyph is an open-loop 9 followed by 0; the same line's IN WORDS reads NINETY and the officer's total (213) requires 90",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 90
+    },
+    {
+      "bbox": [
+        1157,
+        2042,
+        99,
+        89
+      ],
+      "ink": "hand",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1151,
+        2150,
+        104,
+        89
+      ],
+      "ink": "hand",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1183,
+        2251,
+        119,
+        89
+      ],
+      "ink": "hand",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1163,
+        2367,
+        111,
+        87
+      ],
+      "ink": "hand",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1144,
+        2482,
+        129,
+        94
+      ],
+      "ink": "hand",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1139,
+        2599,
+        132,
+        97
+      ],
+      "ink": "hand",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1123,
+        2724,
+        117,
+        89
+      ],
+      "ink": "hand",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0,
+      "note": "figures 0; IN WORDS reads ZERO"
+    },
+    {
+      "bbox": [
+        1138,
+        2867,
+        11,
+        76
+      ],
+      "ink": "hand",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 1,
+      "note": "figures 1; IN WORDS reads ONE"
+    },
+    {
+      "bbox": [
+        1132,
+        2975,
+        12,
+        84
+      ],
+      "ink": "hand",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 1,
+      "note": "figures 1; IN WORDS reads ONE"
+    }
+  ],
+  "sheet_id": "SENT3-01",
+  "status": "COMPLETE"
+}

@@ -1,0 +1,178 @@
+{
+ "annotations": [
+  {
+   "annotator_id": "liskov",
+   "finished_at": "2026-12-12T02:39:16Z",
+   "minutes": 118.3,
+   "pass": 1,
+   "started_at": "2026-12-12T00:41:00Z",
+   "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+  }
+ ],
+ "filename": "sheet_20.jpg",
+ "form_read": {
+  "form_code": "EC8A",
+  "header_identified": true,
+  "read_at": "2026-12-08T23:15:14Z",
+  "rows_filled_observed": true
+ },
+ "id": 20,
+ "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/770/7065/97702/29414717-fb94-4e34-a831-ee2b3254d2ba.jpg",
+ "lga": "IREPODUN",
+ "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0002262. The printed polling unit reads IREPODUN / OLOBU 'A' / OPEN SPACE OLOTIN. 3 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 20 and were NOT transcribed here.",
+ "puCode": "29/20/01/001",
+ "puName": "OPEN SPACE OLOTIN",
+ "rows": [
+  {
+   "bbox": [
+    1014,
+    1609,
+    292,
+    91
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '- 088 -' between dashes: first digit a closed loop x 1074-1157 (w 84, h 77, y 1612-1688) whose interior is open at every row y 1627-1683 with no mid pinch row, so it is a 0, not a third 8; second digit x 1176-1229 (w 54, h 91, y 1609-1699) and third x 1246-1305 (w 60, h 90, y 1609-1698), each with a closed top arc, a crossed middle (pinch rows y 1648-1657 and y 1645-1657) and a closed bottom loop, so both are 8. The leading dash x 1014-1081, y 1660-1667 is fused to the left flank of the 0 (shared columns x 1074-1080, one connected component under the mask), so the measured box starts at x 1014 and contains it; the digits alone span x 1074-1305. The trailing dash x 1318-1396, y 1661-1670 is detached and excluded, as is the printed vertical rule at x 1027-1029 (0 blue pixels on it). A leading 0 on a three-figure cell is this file series' padding habit (SENT3-11 rows 11-12 pad a written zero as '000'). IN WORDS 'EIGHTY-EIGHT' on one line x 1449-2044, y 1638-1690: EIGHTY x 1449-1699, hyphen x 1709-1740, EIGHT x 1772-2044; ink at x 2064-2160 lies past the printed column rule at x 2053-2056 and belongs to the agent-signature column, not the words. Figures 088 = 88 and words EIGHTY-EIGHT = 88 agree. votes = 88.",
+   "party": "A",
+   "position": 1,
+   "state": "PRESENT",
+   "votes": 88
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 blue-mask pixels in x 1032-1427, y 1703-1801 (interior between the printed rules x 1027-1029 / x 1430-1432 and rows y 1701-1702 / y 1801-1803), and 0 under a looser mask (B-R>6, B-G>4, lum<200); the only dark marks are the printed vertical-rule bleed at x 1429-1432 (B-R median -11, a rule not ink) and rule residue at y 1703-1706. IN WORDS empty: the cell holds 87 blue pixels in 4 specks, every one in rows y 1703-1710 directly under the top printed rule (largest x 1524 w 12 h 3, x 1676 w 7 y 1703 h 8), nothing below y 1711; raw grayscale shows only the same rule smudge. The row is real: printed S/N '2' (x 528-548, y 1721-1769) and printed party 'AA' (two A glyphs x 780-857, y 1724-1772). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero.",
+   "party": "AA",
+   "position": 2,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 blue-mask pixels in x 1028-1427, y 1805-1899 (interior between the printed horizontal rules y 1799-1804 / y 1900-1905 and the printed vertical rules x 1024-1026 / x 1429-1431 of this row), 0 under a looser mask (B-R>6, B-G>4, lum<200), and 0 ink on all four sides just outside the window (L x1022-1027, R x1428-1433, T y1799-1804, B y1900-1905 all 0); the only dark marks are printed-rule bleed: a 16 px smudge x1406-1418 y1805-1806 and a strip x1462-2051 y1805-1810, both with B-R median -11 (a green rule, not blue ink). IN WORDS empty: 0 px strict and 0 px loose in x 1433-2051, y 1805-1899; dark pixels there (1564) sit in the same rule-bleed rows y1805-1810 under the top printed rule, none below y1811. The row is real: printed S/N '3' (x 505-560, y 1819-1896, tesseract psm7/8 '3') and printed party 'AAC' (x 700-1000, y 1823-1899, tesseract psm8 'AAC'). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero, unlike the written '000' precedent on SENT3-11 rows 11-12.",
+   "party": "AAC",
+   "position": 3,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": [
+    1070,
+    1920,
+    219,
+    73
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '- 02 -' between dashes: first digit a closed loop x 1070-1155 (w 86, h 67, y 1925-1991) whose interior is open at every row with no mid pinch (left flank x 1070-1078, right flank x 1149-1155 drifting left to x 1105-1112, joined by a top arc y 1925-1935 and a closing base arc y 1985-1991), so it is a 0, not an 8; second digit x 1192-1288 (w 97, h 73, y 1920-1992) is a top hook (arc y 1920-1932, tail to x 1192 at y 1930), a near-vertical right side y 1932-1956, a diagonal descending left to x 1206 y 1990, and a flat base stroke running right to x 1288 at y 1976-1982, so it is a 2. The leading dash x 1008-1046, y 1963-1966 crosses the printed vertical rule at x 1022-1025 (4 blue px on the rule columns) and is detached from the 0 (gap x 1047-1069), so it is excluded from the box; the trailing dash x 1293-1394, y 1948-1959 is detached from the 2 (gap 1289-1292) and excluded. Measured box is the digits only: [1070, 1920, 219, 73], ink extent of the mask in window x 1060-1291 y 1910-2000, with 0 ink on the adjacent column/row on all four sides (L 0 R 0 T 0 B 0). A leading 0 on a figure cell is this sheet's padding habit (row 1 wrote '088' for 88, T730). IN WORDS 'TWO' on one line x 1468-1752, y 1924-2001: T x 1468-1544 (top bar y 1924-1936 with a serif tail to x 1469 y 1940, vertical stem x 1513-1521 to y 2000), W x 1570-1653 (left vertical x 1570-1575, up-diagonal x 1578-1609, down-diagonal x 1606-1633, right stroke x 1636-1651), O x 1687-1752 (closed loop, crossing tick top-left); ink east of x 1752 in the words cell is 0 up to x 2051, and the marks at x 2071-2106 lie past the printed column rule x 2053-2056 and belong to the agent-signature column, not the words. Figures 02 = 2 and words TWO = 2 agree. votes = 2.",
+   "party": "ADC",
+   "position": 4,
+   "state": "PRESENT",
+   "votes": 2
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 blue-mask pixels in x 1024-1425, y 2012-2105 (interior between the printed horizontal rules y 2002-2010 / y 2106-2108 and the printed vertical rules x 1020-1023 / x 1426-1429 of this row), 0 under a looser mask (B-R>6, B-G>4, lum<200), and 0 ink on all four sides just outside the window (L x1018-1023, R x1426-1431, T y2006-2011, B y2106-2111 all 0), so no figure was bounded away by the window; the only dark marks are printed-rule residue: x1024 y2012-2014 (1 px/row), a 2x2 speck x1084-1085 y2094-2095, and the bottom-rule rows y2100-2104. IN WORDS empty: 0 px strict and 0 px loose in x 1431-2051, y 2012-2105; the dark pixels there (99) are top-rule rows y2012-2016, bottom-rule row y2104, and two single-pixel specks x1993 y2068 and x1854 y2083 with B-R median -13 (print material, not blue ink). The row is real: printed S/N '5' (x 505-560 band, vision read '5') and printed party 'ADP' (x 640-1018, y 2015-2103, tesseract psm8 on binarized print 'ADP'). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero, unlike the padded '- 128 -' in row 6 and the written '000' precedent on SENT3-11 rows 11-12.",
+   "party": "ADP",
+   "position": 5,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": [
+    1085,
+    2119,
+    247,
+    84
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '- 128 -' between dashes: first digit x 1085-1098 (w 14, h 77, y 2122-2198) is one near-vertical, slightly left-leaning tapered stroke, thicker at the top entry, no base serif and no mid crossing, so it is a 1; second digit x 1132-1202 (w 71, h 63, y 2130-2192) has the same construction as the row-4 2 (T734): entry curl top-left, top arc y 2130-2133, right side descending while drifting left (x1166 at y2134 to x1159 at y2176), diagonal reaching the baseline x 1141-1150 y 2183-2192, and a flat base stroke running right to x 1202 at y 2177-2181, so it is a 2; third digit x 1222-1331 (w 110, h 84, y 2119-2202) has a closed top loop (arc y 2119-2123, left flank, right flank closing at y 2157-2159), a crossed waist (pinch band y 2162-2170) and a closed bottom loop (left and right flanks meeting in a bottom arc y 2196-2202), so it is an 8, not 6/9/3; a short diagonal flick x 1286-1331 y 2156-2166 touches the 8's east side (pen flourish, one mask piece with it) and is inside the box. The leading dash x 1024-1077, y 2158-2172 is detached from the 1 (gap x 1078-1084) and excluded; the trailing dash x 1340-1385, y 2148-2156 is detached (gap x 1332-1339) and excluded. Measured box is the digits only: [1085, 2119, 247, 84], ink extent of the mask in window x 1080-1337 y 2115-2205, with 0 ink on the adjacent column/row on all four sides (L 0 R 0 T 0 B 0). IN WORDS two lines (row-profile minimum at y 2165): line 1 y 2114-2164 'ONE HUNDRED AND', letter groups x 1441-1489 O, x 1501-1546 N, x 1556-1587 E, x 1616-1650 H, x 1660-1724 U, x 1732-1788 N, x 1796-1822 D, x 1843-1879 R, x 1897-1907 E, x 1915-1932 D, x 1964-2009 A, x 2019-2052 N, the final D riding the printed boundary rule x 2053-2057; ink east of x 2058 (x 2058-2095 y 2155-2175) lies past that rule and belongs to the agent-signature column, not the words, and is excluded; line 2 y 2166-2208 'TWENTY - EIGHT': x 1431-1546 T W fused, x 1556-1586 E, x 1604-1622 N, x 1638-1666 T, x 1701-1725 y 2189-2194 the hyphen (h 6), x 1761-1801 E, x 1826-1833 I, x 1852-1861 G, x 1876-1895 H, x 1907-1991 T with entry stroke. Figures 128 and words ONE HUNDRED AND TWENTY-EIGHT = 128 agree. votes = 128.",
+   "party": "APC",
+   "position": 6,
+   "state": "PRESENT",
+   "votes": 128
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 blue-mask pixels in x 1020-1424, y 2216-2302 (interior between the printed horizontal rules y 2201-2213 / y 2305-2316 and the printed vertical rules x 1017-1019 / x 1425-1427 of this row), 0 under a looser mask (B-R>6, B-G>4, lum<200), and 0 ink on all four sides just outside the window (L x1014-1019, R x1425-1430, T y2210-2215, B y2303-2308 all 0), so no figure was bounded away by the window; the loose-blue marks in the rule band y2201-2210 x1238-1559 (233 px) are the tails of row 6's written 128 and words sinking into row 6's own bottom rule, not row 7 ink; the black-pen check (lum<130) finds 45 px, all on the rule-edge columns x1020/x1424, 0 interior; the 89 lum<150 px inside are 1-px-per-row specks on those same rule columns with B-R median -13 (print material). IN WORDS empty: 0 px strict and 0 px loose in x 1430-2053, y 2216-2302; the 1187 lum<150 px there are grainy stamp-ghost stipple (x1537-1643 big run, B-R median -8), not blue ink; the only loose-blue pixels anywhere in this band (84) sit at x 2100-2152 y 2214-2220, past the printed boundary rule x 2055-2058 in the agent-signature column, and are excluded. The row is real: printed S/N '7' (x 495-518, ASCII art: full top bar y2221-2225 then a single diagonal descending left to the baseline, no second loop) and printed party 'APGA' (x 575-1020, tesseract psm7 'APGA' and a letter-by-letter vision read A-P-G-A agreeing). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero, unlike row 4's '- 02 -' (T734) and unlike the written '000' precedent on SENT3-11 rows 11-12. Same encoding as rows 3 and 5 of this sheet (T734, T736).",
+   "party": "APGA",
+   "position": 7,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 blue-mask pixels in x 1018-1423, y 2319-2406 (interior between the printed horizontal rules y 2305-2316 / y 2409-2419 and the printed vertical rules x 1015-1017 / x 1424-1426 of this row), 0 under a looser mask (B-R>6, B-G>4, lum<200), and 0 ink on all four sides just outside the window (L x1012-1017, R x1424-1429, T y2313-2318, B y2407-2412 all 0), so no figure was bounded away by the window. The cell is not clean paper: 746 lum<150 px sit inside (clusters x1209-1234, x1243-1318, x1337-1423), but every cluster has negative B-R (medians -13 to -6) \u2014 neutral gray stamp-ghost stipple, not ballpoint \u2014 and the ASCII dump shows granular texture, no stroke bodies, entries or exits; the black-pen check (lum<130) finds 89 px, 72 on the rule-edge columns and 17 interior (27 px in x1022-1419 by a tighter test: isolated single pixels at x1348 y2328, x1339 y2332, x1359 y2348, x1409 y2350, x1385-1396 y2378-2386, x1415 y2390, x1251 y2392-2406, x1411 y2392, x1276 y2397, x1255 y2398, x1312 y2402, x1419 y2403, x1256 y2404, x1292/1308-1309 y2405-2406, x1296 y2406), each with B-R in -3..-15 \u2014 print specks, not a digit. IN WORDS empty: 0 px strict and 0 px loose in x 1428-2054, y 2319-2406; the 1527 lum<150 px (big run x1565-1684, B-R median -5) and 94 lum<130 scattered specks are the same neutral ghosting crossing the row, with no letter construction. The row is real: printed S/N '8' (x 495-515, ASCII art: closed top loop, pinched waist at the y2336-2340 row of left-flank gaps, closed bottom loop) and printed party 'APM' (x 575-1020: tesseract psm7 garbled on this row's lighter print, a letter-by-letter vision read returned exactly A-P-M, three capitals, no other glyph). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero. Same encoding as rows 3, 5 and 7 of this sheet.",
+   "party": "APM",
+   "position": 8,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1421, y 2420-2513 (interior between the printed horizontal rules y 2409-2419 / y 2514-2524 and the printed vertical rules x 1012-1015 / x 1422-1426 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1422-1427, T y2414-2419, B y2514-2519 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 167 px, 11 on the rule-edge columns and 156 interior, and the interior residue is 74 connected components of at most 6 px each with none spanning 20 px vertically (largest x1200-1202 y2480-2483, x1266-1269 y2497-2498, x1187-1190 y2512-2513) \u2014 specks, not a digit; the 2476 lum<150 px inside have B-R median -13, max -3 (negative = print material, not blue ink). IN WORDS empty: 0 px strict and 0 px loose in x 1427-2055, y 2420-2513; the 1230 lum<150 px (B-R median -5) are the same neutral stamp-ghost stipple crossing the row, with no letter construction; the agent-signature column x2061-2159 past the printed boundary rule x2056-2060 carries 0 loose-blue px. The row is real: printed S/N '9' (x 478-518, ASCII art y2431-2487: closed head loop with a hole pinched at x486/x500 y2449-2457 and a closing crossing at y2459, then a tail narrowing left to y2487; tesseract psm7 '9') and printed party 'APP' (x 575-1015, tesseract psm7 '- EOAPP' tail APP plus a letter-by-letter vision read exactly A-P-P). The continuing alphabetical run APGA, APM, APP, BP matches the party order of rows 7-8. A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero, unlike row 4's '- 02 -' (T734) and the written '000' precedent on SENT3-11. Same encoding as rows 2, 3, 5, 7 and 8 of this sheet (T730, T734, T736, T739).",
+   "party": "APP",
+   "position": 9,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1421, y 2525-2617 (interior between the printed horizontal rules y 2514-2524 / y 2618-2628 and the printed vertical rules x 1012-1015 / x 1422-1426 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1422-1427, T y2519-2524, B y2618-2623 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 173 px, 49 on the rule-edge columns and 124 interior, and the interior residue is 72 connected components of at most 6 px each with none spanning 20 px vertically (largest x1126-1128 y2529-2532, x1264-1268 y2617, x1141-1142 y2553-2555) \u2014 specks, not a digit; the 2548 lum<150 px inside have B-R median -12, max -8 (negative = print material, not blue ink). IN WORDS empty: 0 px strict and 0 px loose in x 1427-2055, y 2525-2617; the 426 lum<150 px (B-R median -15) are the same neutral ghosting crossing the row with no letter construction; the agent-signature column x2061-2159 past the printed boundary rule x2056-2060 carries 0 loose-blue px. The row is real: printed S/N '10' (x 468-548, ASCII art: left glyph y2534-2590 a flag-on-stem tapering to a vertical trunk \u2014 the '1' \u2014 and right glyph y2534-2590 a closed oval with pinched waist holes at x529/x535, the '0'; tesseract psm7 '10') and printed party 'BP' (x 575-1015, tesseract psm7 'BP' and a letter-by-letter vision read exactly B-P, two capitals, no other glyph). The continuing alphabetical run APM, APP, BP matches the party order of rows 8-9. A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero. Same encoding as rows 2, 3, 5, 7, 8 and 9 of this sheet.",
+   "party": "BP",
+   "position": 10,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1419, y 2629-2721 (interior between the printed horizontal rules y2618-2628 / y2722-2733 and the printed vertical rules x1008-1010 / x1420-1423 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1420-1425, T y2623-2628, B y2722-2727 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 22 px, 6 on the rule-edge columns and 16 interior, and the interior residue is 22 connected components of exactly 1 px each with none spanning 20 px vertically (largest singletons x1116@2629, x1152@2629, x1083-1084@2643) \u2014 specks, not a digit; the 1309 lum<150 px inside have B-R median -10, max -6 (negative = print material, not blue ink; a faint stamp-ghost arc crosses the cell top, no digit shape). IN WORDS empty: 0 px strict and 0 px loose in x 1428-2057, y 2629-2721; the 848 lum<150 px (B-R median -15) are the same neutral stamp-ghost stipple with 618 isolated single-pixel components, no letter construction; the agent-signature column x2066-2259 past the printed boundary rule x2059-2062 carries 0 loose-blue px. The row is real: printed S/N '11' (x 470-515, two separate glyph runs each a flag-on-stem vertical trunk, tesseract psm10 '1'+'1', ASCII dump shows identical shafts y2641-2694) and printed party 'NNPP' (x 575-1012, tesseract psm7 'NNPP', 2x crop vision read NNPP). The continuing alphabetical run BP (row 10), NNPP matches the party order of rows 1-10 and the sheet_08 precedent positions 11-12 (NNPP, PRP). A box left blank where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); it is not a written zero, unlike row 4's '- 02 -' (T734). Same encoding as rows 2, 3, 5, 7, 8, 9 and 10 of this sheet (T730, T734, T736, T739, T743).",
+   "party": "NNPP",
+   "position": 11,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1419, y 2734-2826 (interior between the printed horizontal rules y2722-2733 / y2828-2839 and the printed vertical rules x1008-1010 / x1420-1423 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1420-1425, T y2728-2733, B y2827-2832 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 92 px, all 92 on the rule-edge columns x1016/x1017/x1418/x1419 and 0 interior \u2014 the cell interior holds no dark pixel at all; the 123 lum<150 px inside have B-R median -13, max -10 (negative = print material, not blue ink). IN WORDS empty: 0 px strict and 0 px loose in x 1428-2057, y 2734-2826; the 810 lum<150 px (B-R median -13) are the same neutral ghosting as 533 isolated single-pixel components with no letter construction; the agent-signature column x2066-2259 past the printed boundary rule x2059-2062 carries 0 loose-blue px. The row is real: printed S/N '12' (x 466-519, left glyph a flag-on-stem '1' y2746-2798 and right glyph a closed-top arc with diagonal and flat base, tesseract psm10 digit '2'; ASCII dump agrees) and printed party 'PRP' (x 575-1012, tesseract psm7 'PRP', 2x crop vision read PRP). The continuing alphabetical run NNPP (row 11), PRP matches the party order established in T730-T743. Both cells blank where the form expects an entry \u2192 UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero. Same encoding as rows 2, 3, 5, 7, 8, 9, 10 and 11 of this sheet.",
+   "party": "PRP",
+   "position": 12,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1419, y 2836-2934 (interior between the printed horizontal rules y2828-2835 / y2935-2942 and the printed vertical rules x1008-1010 / x1420-1423 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1420-1425, T y2830-2835, B y2935-2940 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 221 px, 186 on the rule-edge columns and 35 interior, and all 5 interior components sit in column x1417 alone (sizes 10/3/3/2/1) \u2014 the printed figures rule, which leans left down the sheet from x1424 at y2400 to x1416 at y3159 (dark-column trace), is inside the fixed x1016-1419 window here; the 640 lum<150 px inside have B-R median -10, max -6 (negative = print material, not blue ink), as 93 components incl. 29 singletons with no digit construction. IN WORDS empty: 0 px strict and 0 px loose in x 1428-2057, y 2836-2934; 0 ink on all four sides just outside (L x1422-1427, R x2058-2063, T y2830-2835, B y2935-2940, strict 0 loose 0); the agent-signature column x2066-2259 past the printed boundary rule x2059-2062 carries 0 loose-blue px. The row is real: printed S/N '13' and printed party 'SDP', both read from the 3x crop of x150-1016, y2820-3055 and re-read from the QC overlay; SDP follows PRP (row 12, T745) in the alphabetical party run of rows 1-12. A blank cell where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero. Same encoding as rows 2, 3, 5, 7, 8, 9, 10, 11 and 12 of this sheet.",
+   "party": "SDP",
+   "position": 13,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. IN FIGURES empty: 0 strict blue-mask px and 0 loose-mask px in x 1016-1419, y 2943-3040 (interior between the printed horizontal rules y2935-2942 / y3041-3049 and the printed vertical rules x1008-1010 / x1420-1423 of this row), and 0 ink on all four sides just outside the window (L x1010-1015, R x1420-1425, T y2937-2942, B y3041-3046 all strict 0 and loose 0), so no figure was bounded away by the window; the black-pen check (lum<130) finds 326 px, 196 on the rule-edge columns and 130 interior, and the single interior component (125 px, span y2944-3039) occupies only columns x1416-1417 in one unbroken near-vertical thread \u2014 the same printed figures rule at its leaned position in this band (dark-column trace x1418 at y2940-3019, x1417 at y3020-3059), warm-black print rgb ~50,46,37, B-R negative; the 533 lum<150 px inside have B-R median -11, max -6 (negative = print material, not blue ink), as 72 components incl. 35 singletons with no digit construction. IN WORDS empty: 0 px strict and 0 px loose in x 1428-2057, y 2943-3040; 0 ink on all four sides just outside (L x1422-1427, R x2058-2063, T y2937-2942, B y3041-3046, strict 0 loose 0); the agent-signature column x2066-2259 past the printed boundary rule x2059-2062 carries 0 loose-blue px. The row is real: printed S/N '14' and printed party 'YPP', both read from the 3x crop of x150-1016, y2820-3055 and re-read from the QC overlay; YPP follows SDP (row 13 above) in the alphabetical party run. A blank cell where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero. Same encoding as rows 2, 3, 5, 7, 8, 9, 10, 11 and 12 of this sheet.",
+   "party": "YPP",
+   "position": 14,
+   "state": "UNREAD",
+   "votes": null
+  },
+  {
+   "bbox": null,
+   "ink": "none",
+   "note": "Both cells blank; nothing is written. Tight per-cell windows, never a full-row union: IN FIGURES x 1016-1419, y 3050-3146 (interior between the printed horizontal rules y3041-3049 / y3147-3156 and the printed verticals x1008-1010 / x1415-1419 of this row); IN WORDS x 1428-2057, y 3054-3149 (rules y3045-3053 / y3150-3160). Row 15 is the last party row before the summary block: the y3147-3156 rule is full-width (869-1693 dark px over x150-2260), the block's top edge, so the words band is cut above it. FIGURES empty: 0 strict blue-mask px and 0 loose-mask px (masks (B-R)>12,(B-G)>8,lum<185 and (B-R)>6,(B-G)>4,lum<200), and the printed 0-ink-on-all-four-sides proof is 0 under both masks on every six-px band just outside the window (L x1010-1015, R x1420-1425, T y3044-3049, B y3147-3152), so no figure was bounded away by the window; the black-pen check (lum<130) finds 353 px, 92 on the rule-edge columns and 261 interior, and the interior is ONE near-vertical thread in columns x1415-1417 only (63/95/95 px, span y3051-3145) \u2014 the printed figures right rule at its leaned position on this sheet (trace: x1417 at y3020-3099, x1416 at y3100-3159), warm-black print with B-R median -10, max -8 (negative = print material, not blue ballpoint); the 782 lum<150 px inside carry the same negative B-R signature with no digit construction. IN WORDS empty: 0 px strict and 0 px loose in its own window with the same 0-on-all-four-sides proof (L x1422-1427, R x2058-2063, T y3048-3053, B y3150-3155); the lum<130 px (387) are all at y3054-3057 x1797-2057, the right-end continuation of the printed top rule (leans down-right; rgb median 114,111,106 warm black), interior y3058-3149 lum<130 = 0; the wider lum<150 residue is the boundary-rule column itself (x2060-2064 uniformly dark 88/88 rows in rows 13, 14 and 15 alike; the diffuse patch hugging it has no stroke structure and lum median 148 = scan shadow) plus the left-end onset y3146-3149 of the leaning printed bottom rule (coverage ramps 33/72/188/304 px into the full rule y3150-3157; B-R median -10, rgb median 151,148,141 = print, not ink). The agent-signature column x2066-2259 past the printed boundary rule x2059-2064 carries 0 loose-blue px; max (B-R) over the whole band x1016-2057 y3050-3146 is -6, i.e. no blue-ink pixel anywhere in the row. The row is real: printed S/N '15' read stroke by stroke (1 = vertical stem + top-left flag; 5 = top bar + left stem + lower bowl) from the 8x crop x395-575 y3060-3142, and printed party 'ZLP' read letter by letter on its strokes (Z = top bar + top-right-to-bottom-left diagonal + bottom bar; L = full-height left vertical + foot; P = vertical + upper closed bowl, no lower loop) from the 8x crop x720-850 y3060-3142, both also read from the 3x party crop and re-read from the QC overlay; ZLP follows YPP (row 14, T748) as the last party row before the summary block. A blank cell where the form expects an entry is UNREAD (schema 3.1), value null, no box since no part of a figure is visible (schema 3.3); not a written zero \u2014 a written zero would score >0 on the colour masks as on sheet_07 row 3. Same encoding as rows 2, 3, 5, 7, 8, 9, 10, 11, 12, 13 and 14 of this sheet.",
+   "party": "ZLP",
+   "position": 15,
+   "state": "UNREAD",
+   "votes": null
+  }
+ ],
+ "ward": "OLOBU 'A'"
+}

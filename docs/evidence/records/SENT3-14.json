@@ -1,5 +1,22 @@
 {
- "annotations": [],
+ "annotations": [
+  {
+   "annotator_id": "rivest",
+   "finished_at": "2026-12-12T02:57:55Z",
+   "minutes": 258.8,
+   "pass": 1,
+   "started_at": "2026-12-11T22:39:05Z",
+   "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+  },
+  {
+   "annotator_id": "rivest",
+   "finished_at": "2026-12-12T07:15:51Z",
+   "minutes": 92.8,
+   "pass": 1,
+   "started_at": "2026-12-12T05:43:00Z",
+   "tool_version": "t637-measure-boxes/blue-minus-red-ink-extent"
+  }
+ ],
  "checks": {
   "cast_within_accredited": null,
   "rows_sum_matches_total_valid": null,

@@ -2,85 +2,37 @@
  "annotations": [
   {
    "annotator_id": "pierce",
-   "finished_at": "2026-12-12T00:31:13Z",
-   "minutes": 210.5,
+   "finished_at": "2026-12-12T03:20:25Z",
+   "minutes": 7.2,
    "pass": 1,
-   "started_at": "2026-12-11T21:00:42Z",
-   "tool_version": "handlabel-sentinel3/0.7.0"
+   "started_at": "2026-12-12T03:13:15Z",
+   "tool_version": "t755_measure/blue-minus-red-ink-extent"
   }
  ],
- "checks": {
-  "cast_within_accredited": null,
-  "rows_sum_matches_total_valid": null,
-  "valid_plus_rejected_matches_cast": null
- },
- "context": {
-  "election": "governorship_osun_2026",
-  "form_code": "EC8A",
-  "form_era": "E1_2022_governorship",
-  "lga": "ILA",
-  "party_count_observed": 15,
-  "pu_code": "29/17/01/001",
-  "state": "Osun",
-  "ward": "EJIGBO I"
- },
- "created_at": "2026-12-11T21:16:00Z",
- "fields": {
-  "accredited_voters": {
-   "note": "not transcribed; the party rows were read to position 12 by T718, the four summary fields have not been read",
-   "state": "UNREAD",
-   "value": null
-  },
-  "rejected": {
-   "note": "not transcribed; the party rows were read to position 12 by T718, the four summary fields have not been read",
-   "state": "UNREAD",
-   "value": null
-  },
-  "total_cast": {
-   "note": "not transcribed; the party rows were read to position 12 by T718, the four summary fields have not been read",
-   "state": "UNREAD",
-   "value": null
-  },
-  "total_valid": {
-   "note": "not transcribed; the party rows were read to position 12 by T718, the four summary fields have not been read",
-   "state": "UNREAD",
-   "value": null
-  }
- },
  "filename": "sheet_17.jpg",
  "form_read": {
   "form_code": "EC8A",
   "header_identified": true,
-  "read_at": "2026-12-11T21:05:00Z",
+  "read_at": "2026-12-08T23:15:14Z",
   "rows_filled_observed": true
  },
- "image": {
-  "bytes": 3972053,
-  "height": 4096,
-  "mime": "image/jpeg",
-  "retrieved_at": "2026-12-08T22:32:00Z",
-  "sha256": "d7785f9f472a47486f55f1738ec21d18402c7d4e11db8e7bb2fb2a929765731e",
-  "source_id": "S3",
-  "source_ref": "labels/sentinel3/img/sheet_17.jpg (EC8A-Sentinel set, local JPEG)",
-  "width": 3072
- },
- "label_version": "1.0.0",
- "notes": "T703 scope: rows 1-2 only (A, AA), read from the local 3072x4096 JPEG; positions 3-15 were not annotated and the four summary fields were not transcribed, so the row list is partial by design and status INCOMPLETE records that scope, not a judgement on the paper. Method: whole page at 768 px to locate the table, the party/S-N column and both vote cells cropped at 3x to 6x, each digit read one at a time; boxes are blue-minus-red ink extents measured on the JPEG with B-max(R,G) > 25 and B > 50, rounded to the component's pixel bounds and verified by drawing them back on the crop. Printed header read from the image: 'INDEPENDENT NATIONAL ELECTORAL COMMISSION', '2026 OSUN STATE GOVERNORSHIP ELECTION', 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT', code box 'FORM EC 8A' (normalised to EC8A), S/N 0001885; State OSUN code 29, LGA ILA code 17, Registration Area EJIGBO I code 01, Polling Unit BAPTIST PRY. SCHOOL, OKE EJIGBO I code 001; 15 printed party rows. context.form_era is E1_2022_governorship because the schema's enum has no 2026-era value and E1 is the governorship era, matching the convention already used for this set. The 2026 row values agree with the manifest's groundTruthVotes for A and AA, which was read only after the image had been transcribed and is not the source of any value here. T706 extends the row list to positions 3 (AAC) and 4 (ADC) from the same JPEG and by the same method: printed party read from a 2x autocontrast crop of the party cell, each figure read glyph by glyph off the blue mask (component bounds, enclosed counters, IoU against the two zeroes position 2 supplies as this hand's own template), each words cell read letter by letter from its component list, and the box the union of the digit strokes with the flanking dashes outside it. Positions 5-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 4 of 15 party rows read. T708 extends the row list to positions 5 (ADP) and 6 (APC) from the same JPEG and by the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Two method deltas, both forced by the page rather than chosen: the row rules were refitted for this part of the sheet because the printed grid twists as it descends (the rule slope drifts from -0.0153 at the top of the table to -0.0199 below row 6, i.e. about 0.88 deg to 1.14 deg), and each rule was measured as a line rather than a y value with a 150 grey threshold over 75% of a 100-px window, giving residuals of 0.47-1.09 px across all seven windows; and each box was measured on the unclipped mask instead of inside the band, because both entries of row 6 overrun the printed rule below them and a band-clipped box would have stopped at y2302, 8 px above the 9's foot and 24 px above the 4's. Nine or four has not been read elsewhere on this sheet, so for those two glyphs there is no in-sheet template and the reading rests on stroke topology with the words cell as an independent check. Positions 7-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 6 of 15 party rows read. T709 extends the row list to positions 7 (APGA) and 8 (APM) from the same JPEG and the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity). Three method deltas, each forced by the page. First, the printed rules were refitted per band for all three rules that bound these rows (6/7, 7/8, 8/9), because the grid's twist increases as it descends: the slopes run -0.01835, -0.01990 and -0.02146 (1.05, 1.14 and 1.23 deg) with residuals of 0.76-0.90 px over 6-7 windows, against T708's single -0.0199 for the same region, and a window whose centre fell more than 12 px off the provisional line was rejected rather than fitted (the x1460-1560 window, polluted by handwriting, returned nine candidates). Second, row 7's trailing dash is fused to the second figure, so the box boundary there was taken from column structure -- a 6-px full-height wall at x1242-1247 against a flat 5-10 px bar -- and not from a gap; a gap test returned 0 px of separation and would have put 225 blue px of dash inside the box. Third, every box was measured on the unclipped mask and then re-measured below the band, which caught row 8's first figure running to y2539, three rows past where the band suggested the entry stopped; a band-clipped box would have cut them. Positions 9-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 8 of 15 party rows read. tool_version moves to 0.5.0 for the three-rule refit and the column-structure split.\n\nT714 extends the row list to positions 9 (APP) and 10 (BP) from the same JPEG and by the same method, with three deltas. First, the rules were refit per band for all four bands that bound these rows (8/9, 9/10, 10/11, 11/12): the slopes run -0.02170, -0.02285, -0.02447 and -0.02539 (1.24, 1.31, 1.40 and 1.45 deg, against T709's -0.02146 for the 8/9 rule) with residuals of 1.53-2.11 px over 7 of 7 windows each and no window rejected, because the grid's twist keeps steepening as it descends. Second, the first scan window was too generous: a +-26 px overlap caught the feet of the row above (three clipped fragments of row 8's entry at y2515-2539, three of row 9's at y2633-2652), so each row was re-scanned inside a window that begins below the previous row's lowest ink and ends above the next rule (y2545-2665 and y2665-2790), which leaves exactly four components per figures cell -- two glyphs and two dashes -- and proves nothing was clipped or imported. Third, both entries are zero-padded '00' with the word ZERO, as in rows 7 and 8, and both were settled on counters, run profiles and IoU against this sheet's own eight zeros before the words cell was read. Positions 11-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 10 of 15 party rows read. tool_version moves to 0.6.0 for the four-band refit and the tight-window rescan.\n\nT718 extends the row list to positions 11 (NNPP) and 12 (PRP) from the same JPEG and by the same mask (B-max(R,G) > 25 and B > 50, 8-connectivity), with four method deltas forced by this part of the page. First, the rules were refit per band for all four bands that bound these rows (10/11, 11/12, 12/13, 13/14): the slopes run -0.02447, -0.02539, -0.02637 and -0.02646 (1.40, 1.45, 1.51 and 1.52 deg, against T714's -0.02539 for the 11/12 rule) with residuals of 2.10-3.19 px over 7 of 7 windows each and no window rejected, because the grid's twist keeps steepening as it descends. Second, for the first time on this sheet the two figures of a cell touch: both figures cells return three components at 1 px rather than four -- the two dashes and one fused blob (148 x 65 at position 11, 163 x 66 at position 12) -- so each pair was divided at the thinnest column between its two counters (x1128 at position 11, where two background pockets stand between the facing walls and only a 3-px and a 6-px bridge join them; x1112 at position 12, 8 px of ink against 30-40 px in either wall), and the box stays the union of the two glyphs, which is the blob's own bounds and so does not depend on where the division falls. Third, position 12's first figure doubles its crown: the pen ran the crown twice, trapping two thin background slivers at the corners (18 x 18 at [1086,2951] holding 131 px and 13 x 15 at [1038,2952] holding 81 px) either side of a 42-px interior return, and they sit side by side at one height rather than stacked, so they are the grain of a doubled stroke and not the two counters of an 8. Fourth, the words cells were read in unclipped windows: a first pass that began 4 px above the figures' own crown cut the top off the letters of 'ZERO' at position 11, so each words window here runs from the rule above the row to the rule below it and every letter was checked for touching the window edge (none does). Both entries are zero-padded '00' with the word ZERO, as in rows 7-10, and both were settled on counters, run profiles and IoU against this sheet's own eleven zeros before the words cell was read. Positions 13-15 remain unread and the four summary fields remain UNREAD with value null, so status stays INCOMPLETE: 12 of 15 party rows read. tool_version moves to 0.7.0 for the four-band refit, the split of the fused pairs and the unclipped words sweep.",
- "quality": {
-  "band": "sharp"
- },
+ "id": 17,
+ "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/615/7033/97388/fdd0bd24-8800-448f-a55c-374acbc6a8d6.jpg",
+ "lga": "ILA",
+ "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001885. The printed polling unit reads ILA / EJIGBO I / BAPTIST PRY. SCHOOL, OKE EJIGBO I. 15 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 17 and were NOT transcribed here.",
+ "puCode": "29/17/01/001",
+ "puName": "BAPTIST PRY. SCHOOL, OKE EJIGBO I",
  "rows": [
   {
    "bbox": [
-    985,
-    1645,
-    188,
-    89
+    983,
+    1644,
+    190,
+    93
    ],
    "ink": "hand",
-   "note": "IN FIGURES '117' bracketed by two dashes: leading dash [883,1680,83,17], trailing dash [1174,1681,133,14], both outside the box. The digits: first 1 at x986-992, y1646-1712 (7 x 66), a bare near-vertical stroke with no top flag and no base bar; second 1 at x1053-1060, y1654-1724 (8 x 70), the same bare stroke; the 7 at x1109-1172, y1650-1734, a horizontal top bar with a left hook joined to a diagonal descending left, and no base bar, which is a 7 and not a 1 because a 1 carries no horizontal top bar. The box is the union of the three digit strokes. IN WORDS 'ONE HUNDRED' over 'AND SEVENTEEN', block capitals, two lines in the same cell, which read 117 too.",
+   "note": "IN FIGURES '117': three strokes: 1 at x983-994 y1644-1726, 1 at x1051-1061 y1652-1731, 7 at x1107-1172 y1648-1736. Box [983,1644,190,93] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x983-1172 y1640-1740 (ink 3060 px, fill 0.173); leading dash [882,1679,85,19] and trailing dash [1173,1680,136,16] lie outside the box; the dash touches the 7 at its bar end, so the 1-px right strip carries 11 px of dash at y1689-1694, not a figure stroke; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
    "party": "A",
-   "party_printed": "A",
    "position": 1,
    "state": "PRESENT",
    "votes": 117
@@ -88,104 +40,97 @@
   {
    "bbox": [
     982,
-    1779,
+    1778,
     206,
-    56
+    57
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes: leading dash [889,1806,77,11], trailing dash [1188,1797,127,16]. First 0 at x982-1079, y1779-1834, one closed oval with no stem leaving the loop; second 0 at x1095-1186, y1782-1833, one closed oval whose right side runs into the trailing dash; the mask carries no ink at x1080-1094, which is the gap between the two ovals. With no stem on either loop, neither glyph is a 6 or a 9. The box is the union of the two ovals; both dashes are outside it. IN WORDS 'ZERO', one line, which reads 0. A written zero is PRESENT with a box, not blank.",
+   "note": "IN FIGURES '00': two ovals: x982-1079 y1778-1834 and x1094-1187 y1781-1833. Box [982,1778,206,57] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x982-1187 y1774-1838 (ink 4877 px, fill 0.415); leading dash [888,1805,79,13] outside the box; the trailing dash [1094..1315] is fused to the second oval at mid-height, so the window stops at the oval wall x1187 and the 1-px right strip carries 12 px of that dash at y1798-1811; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
    "party": "AA",
-   "party_printed": "AA",
    "position": 2,
    "state": "PRESENT",
    "votes": 0
   },
   {
    "bbox": [
-    998,
-    1887,
-    199,
-    58
+    997,
+    1886,
+    201,
+    60
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00' bracketed by two dashes: leading dash [890,1910,86,24] and trailing dash [1222,1907,97,14], both outside the box, with 22 px and 25 px of clear paper between dash and box and 0 blue px in either gap. Two glyphs, one per oval. First at x998-1087, y1887-1944 (90 x 58, 2,209 ink px): a closed loop whose right-hand stroke the pen doubled, which leaves two enclosed pockets, 54 x 36 at [1013,1902] and 29 x 29 at [1051,1896]; the outer contour is closed and no stem leaves it above or below. Second at x1113-1196, y1890-1942 (84 x 53, 2,040 px): one closed loop with a single counter 51 x 37 at [1125,1899]. Both match the two zeroes of position 2 -- the hand's own zero, IoU 0.606/0.605 and 0.560/0.661 against them, where the two templates score 0.605 with each other -- so the entry is '00', the zero-padded zero, and not two sixes or nines. IN WORDS 'ZERO', one line of four letters at x1424-1859, y1863-1958: Z 108 x 88 (top bar, diagonal, bottom bar), E 102 x 77 (three bars on a left stem), R 85 x 93 (bowl plus a leg leaving it), O 72 x 63 (one closed oval). Figures and words agree, so the row is PRESENT with 0; a written zero carries a box and is not a blank cell.",
+   "note": "IN FIGURES '00': two ovals: x997-1087 y1886-1945 and x1112-1197 y1890-1942. Box [997,1886,201,60] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x997-1197 y1882-1949 (ink 4764 px, fill 0.395); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "AAC",
-   "party_printed": "AAC",
    "position": 3,
    "state": "PRESENT",
    "votes": 0
   },
   {
    "bbox": [
-    1069,
-    2007,
-    167,
-    58
+    1068,
+    2006,
+    169,
+    60
    ],
    "ink": "hand",
-   "note": "IN FIGURES '02' bracketed by two dashes: leading dash [912,2026,136,23] and trailing dash [1243,2025,89,20], both outside the box, with 21 px and 7 px of clear paper between dash and box and 0 blue px in either gap. First glyph at x1069-1149, y2007-2058 (81 x 52, 1,912 ink px): a closed loop with one counter 61 x 30 at [1080,2022] sitting mid-glyph, no stem leaving the loop, IoU 0.604 and 0.704 against position 2's two zeroes, so 0. Second glyph at x1155-1235, y2009-2064 (81 x 56, 1,525 px): no enclosed counter at all, a rounded top, a right side running down to y2048 and a base bar sweeping left from [1234,2051] to [1155,2064]; that is a 2, and its IoU against the zero templates, 0.251 and 0.308, is the lowest of the four glyphs read in this ticket. IN WORDS 'TWO', one line of three letters at x1418-1721, y1997-2072: T 85 x 76 (top bar on a centre stem), W 114 x 67 (four diagonals with a centre peak), O 74 x 65 (one closed oval). Figures and words agree, so the row is PRESENT with 2.",
+   "note": "IN FIGURES '02': 0 at x1068-1150 y2006-2059, 2 at x1154-1236 y2008-2065. Box [1068,2006,169,60] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1068-1236 y2002-2069 (ink 3840 px, fill 0.379); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "ADC",
-   "party_printed": "ADC",
    "position": 4,
    "state": "PRESENT",
    "votes": 2
   },
   {
    "bbox": [
-    1060,
-    2115,
-    114,
-    76
+    1059,
+    2114,
+    115,
+    78
    ],
    "ink": "hand",
-   "note": "IN FIGURES '01', a zero-padded two-digit entry, bracketed by two dashes: leading dash [910,2156,110,18] and trailing dash [1204,2143,84,20], both outside the box, with 40 px and 30 px of clear paper between dash and box and 0 blue px in either gap. First glyph at x1060-1134, y2115-2185 (75 x 71, 2,386 ink px, density 0.448): a closed oval carrying one counter 52 x 43 at [1068,2136] that holds 1,801 px; the row profile is a single run at the top (11 px, x1094-1104), two runs through the middle (left wall 8-9 px, right wall 14-16 px) and one run at the base (22 px), with no stroke leaving the loop above or below, so the glyph is 0 and not 6, 9 or 8; IoU 0.527 and 0.709 against position 2's two ovals, which score 0.615 with each other. Second glyph at x1158-1173, y2117-2190 (16 x 74, 798 px, density 0.674): one continuous stroke, a single run at every height sampled, 4 px wide at the top, 13 px at mid, 4 px at the foot, drifting right from x1158 to x1172, with no top flag and no base bar, which is a 1: IoU 0.640 and 0.712 against the two bare 1s of position 1 and 0.175 against that row's 7, whose horizontal top bar this glyph does not have. The box is the union of the two strokes and is 76 px tall rather than 74 because the 1 tapers down to y2190; the printed rule between rows 5 and 6 carries its ink at y2191-2194 just left of the stroke, its fitted centre at 2192.1 at x1156, so the foot stops 1 px above the rule's top edge and never merges with it. IN WORDS 'ONE', one line of three letters at x1444-1749, y2102-2182, read from a 3x autocontrast crop and consistent with the component inventory of that band: O 101 x 72 with one counter 84 x 52, N 83 x 81 (two uprights joined by a falling diagonal), E 97 x 59 (three bars on a left stem). Figures and words agree, so the row is PRESENT with 1; a written 1 with a leading 0 is not a blank cell, and the zero padding is recorded here rather than dropped.",
+   "note": "IN FIGURES '01': 0 at x1059-1135 y2114-2186, 1 at x1157-1173 y2115-2191. Box [1059,2114,115,78] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1059-1173 y2110-2195 (ink 3401 px, fill 0.379); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "ADP",
-   "party_printed": "ADP",
    "position": 5,
    "state": "PRESENT",
    "votes": 1
   },
   {
    "bbox": [
-    1050,
-    2220,
-    172,
-    107
+    1049,
+    2219,
+    174,
+    109
    ],
    "ink": "hand",
-   "note": "IN FIGURES '94', bracketed by two dashes: leading dash [912,2261,103,19] and trailing dash [1228,2258,81,17], both outside the box; 35 px of clear paper between the leading dash and the box with 0 blue px in it, and 6 px (x1222-1227) between the box and the trailing dash with 0 blue px in it, the entry having been written wide. First glyph at x1050-1119, y2220-2310 (70 x 91, 2,142 px, density 0.336): a loop across the top closing at y2262 with one counter 35 x 15 at [1064,2237], and one stem leaving it on the right at x1100-1108 and running to y2310; the row profile is a single run at the top (x1089-1098), two runs at 25% (left wall x1050-1063, right wall x1098-1116) and a single 6-7 px run from mid-height to the foot, i.e. a closed loop above with the descending stroke on its right, which is a 9; a 6 would carry its stem above the loop on the left. IoU 0.316 and 0.333 against position 2's ovals, which are two ovals of this same hand, so the low score is shape distance and not a different pen. Second glyph at x1134-1221, y2228-2326 (88 x 99, 2,105 px, density 0.242): two uprights above (x1134-1146 and x1176-1185), a crossbar across the full 88 px at y2272-2280, and one upright leaving that bar at x1172-1180 down to y2326, with no enclosed counter anywhere; that is a 4, not a 1 (no second upright, no bar) and not a 7 (no top bar, and this bar sits at half the height). No 4 or 9 has been read earlier on this sheet, so no in-sheet template exists for either and the reading rests on the stroke topology, corroborated by the words cell. The box is the union of the two strokes and is 107 px tall: both glyphs run into the band of the printed rule below the row, whose ink spans y2306-2309 at x1125 (fitted centre 2307.5): the 9's stem reaches y2310, 1 px past the rule's lower edge, and the 4's reaches y2326, 17 px past it, so the box necessarily crosses that rule; nothing was clipped and the nearest ink below the box is the printed row 7 entry, which starts at y2348. IN WORDS 'NINETY FOUR', one line at x1394-2045, read from a 3x autocontrast crop and consistent with the component inventory: six connected groups, N I N at 81, 14 and 66 px, then 131, 103 and 199 px, each wider than any single letter in either words cell (the widest, row 5's O, is 101 px) so each holds more than one letter; the run carries exactly two letter-sized counters, 31 x 36 and 21 x 24, which the O and the R bowl of FOUR supply. Figures and words agree, so the row is PRESENT with 94.",
+   "note": "IN FIGURES '94': 9 at x1049-1120 y2219-2313, 4 at x1133-1222 y2227-2327. Box [1049,2219,174,109] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1049-1222 y2215-2331 (ink 4839 px, fill 0.255); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "APC",
-   "party_printed": "APC",
    "position": 6,
    "state": "PRESENT",
    "votes": 94
   },
   {
    "bbox": [
-    1075,
-    2348,
-    175,
-    62
+    1074,
+    2347,
+    177,
+    63
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes that sit outside the box in opposite ways: the leading dash [910,2373,114,32] stands 51 px clear of the box (x1024-1074) with 0 blue px in that gap, while the trailing dash [1250,2366,66,10] is fused to the second figure -- ink physically joins them at y2367-2373 -- so the split is taken from column structure, not from a gap: the second figure's right wall is a 6-px-wide full-height stroke at x1242-1247 (vertical runs 36, 34, 33, 30, 27 and 25 px) and the dash beside it is a flat 5-10 px band over 66 px, so the box ends where the wall ends, at x1249. First figure at x1075-1159, y2348-2409 (85 x 62, 1,920 ink px, density 0.364): one closed oval with a single counter 62 x 38 at [1086,2365] holding 1,779 px; the row profile is a single 4-px run at the crown (y2348), one 60-px run at 25%, two runs through the middle (left wall 20 px, right wall 14 px) and a single 51-px run at the base (y2403), with no stroke leaving the loop above or below. Second figure at x1166-1249, y2349-2409 (84 x 61, 1,746 px, density 0.341): one closed oval with a single counter 66 x 47 at [1176,2356] holding 2,211 px, a single 55-px run at the crown (y2355), two runs through the middle (17 px and 8 px) and a 46-px run at the base (y2403). So neither glyph is a 6 or a 9 (no stem leaves either loop above or below) and neither is an 8 (one counter apiece, not two); both match the two zeroes position 2 supplies as this hand's own template: IoU 0.470/0.607 and 0.638/0.574, where the two templates score 0.615 with each other, against 0.218/0.300 for position 6's 9, 0.119/0.149 for its 4 and 0.126 for position 1's 7. The one thing to re-check is the second figure's last row: at y2409 it is two runs (x1199-1205 and x1207-1212) rather than one, i.e. the loop closes 1 px above the box's bottom edge and the pen overshot; the walls are closed from y2394 up, so the reading does not turn on it. The box is the union of the two ovals: left strip 0 blue px, right strip 225 blue px = the fused dash exactly (lead 0, trail 225, other 0), below strip 0, above strip 51 = row 6's 4, whose stem reaches y2326 and which is not part of this entry. IN WORDS 'ZERO', one line at x1410-1875, y2334-2417, three connected groups for four letters because the Z and the E are joined at the baseline (at y2396 one 189-px run spans x1465-1653): Z+E 246 x 82 (x1410-1655, 7,289 px, no counter: an 84-px bar at y2348, a diagonal descending left to x1411, and a stem at x1571-1585 carrying top, middle and bottom bars 46, 70 and 24 px wide), R 101 x 76 (x1674-1774, 2,605 px, two counters 22 x 30 and 9 x 15, the stem continuing below the bowl), O 100 x 61 (x1776-1875, 3,033 px, one 63 x 33 counter plus two 13-px slivers where the pen doubled the right wall). 0 blue px to the right of x1875. Figures and words agree, so the row is PRESENT with 0; a written zero carries a box and is not a blank cell. PRINTED PARTY 'APGA': the printed party cell x562-739 holds four letter groups 4 px apart, each 42-46 px wide and 55-59 px tall -- two with a small triangular counter (11 x 15 and 13 x 18, the two As), one 35 x 59 with an 18 x 19 bowl (P), and one 42 x 59 with no counter but a crossbar reading as three rightward runs at mid-height (G).",
+   "note": "IN FIGURES '00': two ovals: x1074-1160 y2347-2409 and x1165-1250 y2349-2409. Box [1074,2347,177,63] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1074-1250 y2343-2413 (ink 4138 px, fill 0.371); leading dash [909,2372,115,34] outside the box; the trailing dash x1251-1317 is fused to the second oval at mid-height, so the window stops at the oval wall x1250 and the 1-px right strip carries 10 px of that dash at y2365-2375; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
    "party": "APGA",
-   "party_printed": "APGA",
    "position": 7,
    "state": "PRESENT",
    "votes": 0
   },
   {
    "bbox": [
-    1034,
+    1033,
     2463,
-    171,
-    77
+    174,
+    78
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [925,2507,92,19] with 17 px of gap (x1017-1033) and trailing dash [1216,2487,88,18] with 11 px (x1205-1215), 0 blue px in either gap, both outside the box. First figure at x1034-1117, y2463-2539 (84 x 77, 2,657 ink px, density 0.411): one closed oval with a single counter 62 x 46 at [1048,2483] holding 2,196 px; single runs at the crown (3 px at y2463, 43 px at y2471, 64 px at y2482), three runs at mid-height (7, 11 and 9 px across the left wall, a spur and the right wall) and single runs at the base (54 px at y2531 tapering to 18 px at y2539), so no stem leaves the loop and there is one counter, not two: a 0, not a 6, a 9 or an 8. Second figure at x1130-1204, y2473-2534 (75 x 62, 2,031 px, density 0.437): one closed oval whose right side the pen doubled -- at mid-height three runs, x1131-1137 (left wall), x1188-1193 and x1200-1204 (the two strokes of the right wall) -- which leaves, besides the main counter 52 x 34 at [1138,2492] holding 1,430 px, two slivers 11 x 20 at [1189,2491] and 25 x 4 at [1160,2481] between the doubled strokes; still one counter and no stem outside the loop, so a 0. IoU against position 2's two ovals 0.649/0.664 and 0.528/0.730, the two templates scoring 0.615 with each other, against 0.289/0.336 for position 6's 9, 0.136/0.125 for its 4 and 0.126 for position 1's 7 -- the lower score on the second figure is the doubled wall, which is why the slivers were measured rather than read as a second counter. The box is 77 px tall because the first figure's foot tapers to y2539, three rows below where the band first suggested the entry ended; the printed rule below the row (fitted centre 2540.1 at x1200) carries its grey ink at y2538-2541 but does not trip the blue mask in this cell, so the foot is the glyph's own ink and the strip below the box is 0 blue px. Left strip 78 blue px = the leading dash exactly, right strip 144 = the trailing dash exactly, above strip 0. IN WORDS 'ZERO', one line at x1433-1882, y2450-2545, four separate letter groups, which is the check the two-digit reading needs because the letters are not joined here: Z 126 x 78 (x1433-1558, 3,068 px, no counter, a top bar, a diagonal descending left and a 78-px bottom bar at y2515), E 102 x 78 (x1565-1666, 3,045 px, no counter, a stem at x1575-1592 with three rightward bars), R 93 x 96 (x1689-1781, 2,767 px, two small counters 5 x 15 and 6 x 13, the bowl narrow and the leg running to y2545, below the baseline of the other letters), O 93 x 65 (x1790-1882, 2,887 px, one 60 x 35 counter holding 1,728 px). 0 blue px to the right of x1882. The R's bowls are the smallest counters in either words cell (5 x 15 and 6 x 13) and its leg crosses the printed rule of the row below, so the word reading rests on the four separate groups and not on the R alone; the figures do not depend on it. Figures and words agree, so the row is PRESENT with 0. PRINTED PARTY 'APM': the printed party cell holds three letter groups at x583-627, x633-666 and x672-716, each 56-58 px tall -- a 45-px letter with a 12 x 20 triangular counter (A), a 34 x 58 letter with a 16 x 16 bowl (P), and a 45-px letter with no counter whose middle rows carry four to five runs, i.e. two outer stems and two inner diagonals meeting low (M).",
+   "note": "IN FIGURES '00': two ovals: x1033-1118 y2463-2540 and x1130-1206 y2472-2535. Box [1033,2463,174,78] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1033-1206 y2459-2544 (ink 5236 px, fill 0.386); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "APM",
-   "party_printed": "APM",
    "position": 8,
    "state": "PRESENT",
    "votes": 0
@@ -193,44 +138,41 @@
   {
    "bbox": [
     1020,
-    2584,
-    178,
-    69
+    2583,
+    179,
+    71
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [908,2622,86,17] with 26 px of gap (x994-1019) and trailing dash [1237,2592,76,18] with 39 px (x1198-1236), 0 blue px in either gap, both outside the box. First figure at x1020-1091, y2584-2652 (72 x 69, 1,719 ink px, density 0.346): one closed oval with a single full counter 57 x 49 at [1032,2595] holding 2,025 px, plus one enclosed sliver 20 x 20 at [1028,2596] holding 114 px where the pen doubled the upper-left wall as the loop starts; the run profile is a single 6-px run at the crown (x1055), four runs at 25% (7, 12, 1 and 8 px at x1027, x1041, x1067, x1078 -- the doubled wall and its sliver), two runs at 50% (15 px at x1020, 3 px at x1087) and at 75% (10 px at x1024, 3 px at x1087), and a single 3-px run at the base (x1050). No stroke leaves the loop above or below, so the glyph is a 0: not a 9 (a 9's stem would still stand on the right at the base, and this base run sits at x1050, left of the glyph's centre), not a 6 (the counter is at the top of the glyph, not the bottom) and not an 8 (one full counter plus a sliver, not two counters). Second figure at x1126-1197, y2584-2639 (72 x 56, 1,424 px, density 0.353): one closed oval with a single counter 58 x 41 at [1132,2592] holding 1,747 px, a single 13-px run at the crown (x1160), two runs at 25% (9 and 9 px), two at 50% (8 and 8) and at 75% (6 px at x1126, 19 px at x1172 -- the left wall and the base turning up), and a single 15-px run at the base (x1141); no stem outside the loop, so a 0. IoU against the eight zeros already committed on this sheet (positions 2, 3, 7, 8): 0.597/0.483, 0.564/0.481, 0.493/0.520 and 0.666/0.522 for the first figure, 0.490/0.495, 0.523/0.618, 0.428/0.578 and 0.436/0.552 for the second, where the two position-2 templates score 0.529 with each other; against the negative templates position 6's 9 scores 0.266 and 0.289, its 4 0.133 and 0.107, position 1's 7 0.171 and 0.220, and the three bare 1s 0.344/0.383/0.276 and 0.356/0.359/0.231. The two figures are separated by 34 px of clear paper (0 blue px). The box is the union of the two glyphs, 3,143 ink px over 178 x 69 (density 0.256). IN WORDS 'ZERO', four separate letter groups, no letter joined to another: Z 118 x 81 at x1464-1581, y2568-2648 (an 8-px top mark at y2568 running into the diagonal, a 100-px bottom bar at y2628, no counter); E 90 x 74 at x1606-1695, y2569-2642 (a 12-13 px left stem, a 71-px middle bar at y2605, a 25-px lower bar at y2624, no counter); R 81 x 98 at x1712-1792, y2551-2648 (10-14 px stem, counters 28 x 47 at [1722,2558] and 7 x 13 at [1726,2564], a leg reaching y2648); O 73 x 67 at x1796-1868, y2561-2627 (one 45 x 41 counter at [1813,2573] holding 1,334 px and a 14 x 11 sliver at [1806,2611], the right wall doubled). The gaps between the groups are 24, 16 and 3 px, 0 blue px in each; a 51-px stray mark at [1689,2545,7,8] sits above the letters and was excluded from the count. Figures and words agree, so the row is PRESENT with 0; a written zero carries a box and is not a blank cell, and the zero padding is recorded here rather than dropped.",
+   "note": "IN FIGURES '00': two ovals: x1020-1093 y2583-2653 and x1125-1198 y2583-2640. Box [1020,2583,179,71] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1020-1198 y2579-2657 (ink 3794 px, fill 0.299); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "APP",
-   "party_printed": "APP",
    "position": 9,
    "state": "PRESENT",
    "votes": 0
   },
   {
    "bbox": [
-    1060,
-    2702,
-    177,
-    59
+    1058,
+    2701,
+    180,
+    61
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [929,2732,95,19] with 36 px of gap (x1024-1059) and trailing dash [1253,2718,86,20] with 16 px (x1237-1252), 0 blue px in either gap, both outside the box. First figure at x1060-1147, y2702-2760 (88 x 59, 1,980 ink px, density 0.381): one closed oval with a single counter 67 x 42 at [1071,2711] holding 2,180 px; the run profile is a single 22-px run at the crown (x1098), two runs at 25% (23 px at x1066, 14 px at x1129), at 50% (11 px at x1060, 10 px at x1138) and at 75% (13 px at x1062, 14 px at x1126), and a single 14-px run at the base (x1086); no stem outside the loop and one counter, so a 0 and not a 6, a 9 or an 8. Second figure at x1156-1236, y2703-2755 (81 x 53, 1,704 px, density 0.397): one closed oval with a single counter 56 x 35 at [1174,2711] holding 1,563 px plus a 6 x 13 sliver at [1163,2723] holding 53 px where the pen doubled the left wall; a single 5-px run at the crown (x1177), three runs at 25% (13 px at x1162, 3 px at x1189, 14 px at x1220 -- the doubled wall showing between the two sides) and at 50% (8 px at x1156, 7 px at x1168, 7 px at x1230), two at 75% (19 px at x1162, 11 px at x1217) and a single 11-px run at the base (x1193); one counter, no stem outside the loop, so a 0. IoU against the eight committed zeros: 0.686/0.570, 0.660/0.702, 0.518/0.653 and 0.606/0.638 for the first figure, 0.686/0.537, 0.547/0.559, 0.391/0.536 and 0.560/0.542 for the second, the two position-2 templates scoring 0.529 with each other; against the negatives position 6's 9 scores 0.323 and 0.303, its 4 0.116 and 0.128, position 1's 7 0.232 and 0.225, and the three bare 1s 0.379/0.406/0.251 and 0.418/0.434/0.333. The two figures are separated by 8 px of clear paper (0 blue px). The box is the union of the two glyphs, 3,684 ink px over 177 x 59 (density 0.353). IN WORDS 'ZERO', four separate letter groups: Z 126 x 90 at x1434-1559, y2665-2754 (top bar, diagonal, 34-px bottom bar at y2732, no counter); E 80 x 83 at x1584-1663, y2682-2764 (11-12 px left stem, a 47-px middle bar at y2723, no counter); R 83 x 90 at x1693-1775, y2666-2755 (counters 16 x 42 at [1714,2677] and 12 x 32 at [1704,2679], leg to y2755); O 93 x 68 at x1780-1872, y2679-2746 (one 72 x 45 counter at [1792,2691] holding 2,170 px). The gaps between the groups are 24, 29 and 4 px; the 29-px gap between E and R carries 116 blue px in two small components at [1667,2689,12,15] (92 px) and [1680,2687,12,3] (24 px), a stray pen mark between the letters that is not a letter and was excluded from the count. Figures and words agree, so the row is PRESENT with 0; a written zero carries a box, and the zero padding is recorded rather than dropped.",
+   "note": "IN FIGURES '00': two ovals: x1058-1148 y2701-2761 and x1155-1237 y2701-2755. Box [1058,2701,180,61] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1058-1237 y2697-2765 (ink 4276 px, fill 0.389); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "BP",
-   "party_printed": "BP",
    "position": 10,
    "state": "PRESENT",
    "votes": 0
   },
   {
    "bbox": [
-    1041,
+    1040,
     2816,
-    148,
-    65
+    150,
+    66
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [920,2849,95,19] with 26 px of gap (x1015-1040) and trailing dash [1227,2836,68,14] with 38 px (x1189-1226), 0 blue px in either gap, both outside the box. The two figures touch, so this cell holds three components at 1 px rather than the usual four: the two dashes and one fused 148 x 65 blob at [1041,2816] (3,739 ink px, density 0.389). The pair divides at x1128, the thinnest column between the two counters (15 px of ink against 34-40 px in either wall), and that column runs through the two background pockets that stand between the facing walls (x1118-1128 on y2836-2840 and a 12 x 21 pocket at [1121,2844] holding 167 px); the glyphs are joined only by a 3-px bridge at y2841-2843 and a 6-px bridge at y2865-2870, where the pen's return crosses the neighbouring wall, so the split follows real paper and not an arbitrary cut. First figure at x1041-1127, y2816-2880 (87 x 65, 2,272 ink px, density 0.402): one closed oval with a single counter 62 x 44 at [1049,2826] holding 2,062 px, so 91 percent of the glyph's ink sits on the ring; a single 14-px run at the crown (x1071), two runs at 25 percent (17 px at x1044, 15 px at x1100), at 50 percent (9 px at x1041, 15 px at x1111) and at 75 percent (13 px at x1041, 30 px at x1098), and a single 19-px run at the base (x1056); no stem outside the loop and one counter, so a 0 and not a 6, a 9 or an 8. Second figure at x1128-1188, y2822-2874 (61 x 53, 1,467 ink px, density 0.454): one closed oval with a single counter 42 x 33 at [1138,2831] holding 1,053 px; a single 6-px run at the crown (x1148), three runs at 25 percent (14 px at x1130, 2 px at x1148, 9 px at x1175), two at 50 percent (6 px at x1132, 9 px at x1180), two at 75 percent (7 px at x1133, 25 px at x1158) and a single 6-px run at the base (x1148); one counter and no stem outside the loop, so a 0. IoU against this sheet's own eleven committed zeros (positions 2, 3, 4, 5, 7 and 8): 0.421/0.579/0.460/0.677/0.493/0.339/0.521/0.477/0.477/0.454/0.512 (mean 0.492) for the first figure and 0.585/0.612/0.599/0.673/0.564/0.351/0.505/0.471/0.589/0.533/0.556 (mean 0.549) for the second, against the two position-2 templates scoring 0.560 with each other, which sets the scale for 'same shape'; the negatives are position 6's 9 at 0.306 and 0.319, its 4 at 0.137 and 0.146, position 1's 7 at 0.216 and 0.226, and the three bare 1s at 0.396/0.429/0.263 and 0.459/0.483/0.345. A bare stroke cannot outscore a closed ring, and neither figure leaves its oval at crown or base. Neither figure touches a printed rule: the crown y2816 is 35 px below the 10/11 rule (y2780.9 at x1041) and the foot y2880 is 16 px clear of the 11/12 rule at its nearest point (y2896.0 at x1188). The box is the union of the two glyphs, 3,739 ink px over 148 x 65 (density 0.389). IN WORDS 'ZERO', four separate letter groups with 1, 9 and 17 px between them and no blue px in the window outside the letters (10,346 px, all of it inside them): Z 129 x 91 at x1415-1543, y2797-2887 (a crown bar tilted down to the left, one diagonal, a base bar, no counter); E 111 x 75 at x1545-1655, y2802-2876 (24-px crown at x1545, 33-px middle bar at x1577 on y2839, 30-px base at x1626 on y2858, one 48 x 9 sliver at [1567,2831] holding 163 px between crown and middle bar, and no counter); R 78 x 88 at x1665-1742, y2797-2884 (counters 18 x 42 at [1679,2804] holding 492 px and 5 x 17 at [1701,2811] holding 44 px, leg out to x1710-1741 on y2862); O 86 x 60 at x1760-1845, y2811-2870 (one 66 x 36 counter at [1768,2827] holding 1,890 px, its crown split into a 9-px and a 5-px run at y2811). Figures and words agree, so the row is PRESENT with 0; the zero padding is recorded rather than dropped. IN PARTY the printed cell reads NNPP from print alone (grey < 150, components >= 100 px, 0 blue px anywhere in the cell): four letters at x566-602, x611-647, x656-690 and x697-731, each 35-37 x 58-62. The first two enclose no counter and carry an interior stroke that moves right with y, which is an N's diagonal and not an H's fixed bar (x580-588 on y2848 to x588-596 on y2867 for the first letter, x623-631 on y2844 to x635-646 on y2872 for the second); the last two close a bowl at y2848 and y2847, then carry only the left stem to the base, with counters 17 x 15 at [665,2831] holding 191 px and 18 x 16 at [705,2829] holding 207 px, which is a P and not an R because the only ink to the right of the bowl below it is the bowl's own bottom stroke on one probe row (x661-682 on y2854 for the third letter, x716-723 on y2852 for the fourth) and nothing continues under it. NN PP, four letters, two counters: NNPP. That agrees with the set manifest's order for position 11, read only after the cell had been transcribed.",
+   "note": "IN FIGURES '00': two ovals joined in one stroke: x1040-1189 y2816-2881. Box [1040,2816,150,66] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1040-1189 y2812-2885 (ink 4222 px, fill 0.426); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "NNPP",
-   "party_printed": "NNPP",
    "position": 11,
    "state": "PRESENT",
    "votes": 0
@@ -238,14 +180,13 @@
   {
    "bbox": [
     1030,
-    2939,
-    163,
-    66
+    2938,
+    164,
+    68
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bracketed by two dashes with clear paper on both sides: leading dash [926,2967,84,20] with 20 px of gap (x1010-1029) and trailing dash [1204,2958,73,17] with 11 px (x1193-1203), 0 blue px in either gap, both outside the box. The two figures touch, so this cell holds three components at 1 px rather than four: the two dashes and one fused 163 x 66 blob at [1030,2939] (4,095 ink px, density 0.381). The pair divides at x1112, the thinnest column between its two counters (8 px of ink against 30-40 px in either wall); here the facing walls touch over most of their height and leave no pocket, so the split is the minimum of a real saddle rather than a gap, and the box does not depend on it because it is the blob's own bounds. First figure at x1030-1111, y2940-3004 (82 x 65, 2,346 ink px, density 0.440): one closed oval with a single counter 56 x 37 at [1042,2957] holding 1,600 px, plus two thin slivers under the crown -- 18 x 18 at [1086,2951] holding 131 px and 13 x 15 at [1038,2952] holding 81 px -- which flank a 42-px interior return of the crown (x1049-1090 on y2956). The pen ran the crown twice and trapped background at the two corners; the slivers sit side by side at one height (y2951 and y2952), not stacked, so they are the grain of a doubled stroke and not the two counters of an 8. Run profile: a single 23-px run at the crown (x1063), three runs at 25 percent (7 px at x1035, 42 px at x1049, 4 px at x1102), two at 50 percent (15 px at x1030, 16 px at x1096), two at 75 percent (10 px at x1036, 10 px at x1092) and a single 18-px run at the base (x1054); one counter, no stem outside the loop, closed at crown and base, so a 0. Second figure at x1112-1192, y2939-2993 (81 x 55, 1,749 ink px, density 0.393): one closed oval with a single counter 59 x 43 at [1123,2945] holding 1,713 px; a single 11-px run at the crown (x1156), three runs at 25 percent (18 px at x1118, 7 px at x1146, 18 px at x1172), two at 50 percent (13 px at x1112, 10 px at x1182), two at 75 percent (9 px at x1116, 7 px at x1176) and an 18-px run at the base (x1133); one counter and no stem outside the loop, so a 0. IoU against the same eleven zeros: 0.569/0.735/0.599/0.655/0.668/0.290/0.623/0.559/0.593/0.611/0.700 (mean 0.600) for the first figure and 0.562/0.640/0.616/0.660/0.675/0.236/0.598/0.575/0.662/0.584/0.635 (mean 0.586) for the second, against 0.560 for the position-2 pair; the negatives are the 9 at 0.301 and 0.332, the 4 at 0.161 and 0.142, the 7 at 0.216 and 0.213, and the bare 1s at 0.458/0.479/0.319 and 0.418/0.416/0.245. Neither figure touches a printed rule: the crown y2939 is 39 px below the 11/12 rule (y2900.0 at x1030) and the foot y3004 is 13 px clear of the 12/13 rule at its nearest point (y3016.8 at x1192). The box is the union of the two glyphs, 4,095 ink px over 163 x 66 (density 0.381). IN WORDS 'ZERO', four separate letter groups with 19, 10 and 8 px between them and no blue px in the window outside the letters (10,805 px, all of it inside them): Z 133 x 83 at x1419-1551, y2932-3014 (a crown bar tilted down to the left, one diagonal, a 74-px base bar at y2994, no counter); E 93 x 77 at x1571-1663, y2929-3005 (13-px crown at x1579, 22-px middle bar at x1575 on y2967, 11-px base at x1653 on y2986, no counter); R 94 x 86 at x1674-1767, y2919-3004 (counter 8 x 17 at [1696,2936] holding 100 px, leg running out to x1735-1761 on y2983 and on to the baseline at y2994); O 92 x 70 at x1776-1867, y2927-2996 (one 64 x 38 counter at [1784,2948] holding 1,807 px plus a 16 x 20 sliver at [1841,2944] holding 74 px where the pen doubled the right wall). Figures and words agree, so the row is PRESENT with 0; the zero padding is recorded rather than dropped. IN PARTY the printed cell reads PRP from print alone (grey < 150, components >= 100 px, 0 blue px anywhere in the cell): three letters at x587-622, x629-669 and x674-708, 36-41 x 58-60, each with one counter in its upper half -- 17 x 18 at [597,2950] holding 218 px, 18 x 15 at [639,2950] holding 206 px and 16 x 16 at [683,2950] holding 192 px. The first and third carry no ink to the right of the bowl below it beyond the bowl's own bottom stroke on one probe row (x599-612 on y2975, x685-699 on y2974) and then only the left stem to the base (x588-596 at y2981, x675-683 at y2980), so P P; the second keeps a right-hand stroke that persists on every probe row under the bowl and drifts right (x647-657 on y2975, x651-662 on y2981, x654-665 on y2986, x656-664 on y2992), which is a leg and not a tail, so R. P R P, three letters, three counters: PRP. That agrees with the set manifest's order for position 12, read only after the cell had been transcribed.",
+   "note": "IN FIGURES '00': two ovals joined in one stroke: x1030-1193 y2938-3005. Box [1030,2938,164,68] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1030-1193 y2934-3009 (ink 4900 px, fill 0.439); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "PRP",
-   "party_printed": "PRP",
    "position": 12,
    "state": "PRESENT",
    "votes": 0
@@ -258,9 +199,8 @@
     61
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry, bounded by two pen dashes, the leading one fused to the first figure. Measured with the T637 method and mask ((B-R) > 12, (B-G) > 8, luminance < 185) the figures cell x892-1359 y3035-3146 holds three components: the fused dash-and-figure at x894-1026 y3079-3133 (133 x 55, 2,446 ink px), the second figure at x1051-1130 y3073-3127 (80 x 55, 2,129) and the trailing dash at x1180-1308 y3067-3099 (129 x 33, 2,170). The box [937,3073,194,61] is the union of the two figures at their ink extent. Its left edge x937 is read on y3079-3115, above the leading dash, which enters the cell at y3116 and merges with the first figure's lower-left wall over y3116-3125; 247 ink px of that fused component therefore lie outside the box as the dash tail and 1,732 inside it as the figure, so the box carries 3,501 ink px under the record's own rule (B-max(R,G) > 25, B > 50) at density 0.296, and the looser T637 mask returns the same box one pixel wider on three sides with 4,220 px (its tight extent inside the box is x937-1129 y3074-3132). The trailing dash is 49 px clear: x1131-1179 holds no blue ink. First figure x937-1026 y3079-3133 (90 x 55, 1,732 ink px, density 0.350): one closed oval with a single counter 68 x 37 at [952,3086] holding 1,837 px, no second pocket and no stem outside the loop. Run profile: a single 24-px run at the crown (x980-1003 on y3080), three at 25 percent (13 px at x949-961, 1 px at x986, 12 px at x1012-1023 on y3093), two at 50 percent (14 px at x939-952 and 6 px at x1020-1025 on y3106), two at 75 percent (19 px at x938-956 and 16 px at x999-1014 on y3119) and a single 22-px run at the base (x959-980 on y3132) - closed at crown and base, one counter, so a 0. Second figure x1051-1130 y3073-3127 (80 x 55, 1,769 ink px, density 0.402): one closed oval with a single counter 61 x 31 at [1061,3086] holding 1,397 px. Run profile: a single 16-px run at the crown (x1084-1099 on y3074), three at 25 percent (12 px at x1058-1069, 16 px at x1072-1087, 13 px at x1109-1121 on y3087), two at 50 percent (9 px at x1052-1060 and 8 px at x1122-1129 on y3100), two at 75 percent (9 px at x1054-1062 and 26 px at x1096-1121 on y3113) and a single 15-px run at the base (x1067-1081 on y3126); one counter and no stem outside the loop, so a 0. IoU against the ten zero glyphs already committed on this sheet: 0.544/0.545/0.537/0.430/0.499/0.527/0.479/0.584/0.596/0.599 (mean 0.534) for the first figure and 0.474/0.572/0.628/0.562/0.579/0.584/0.510/0.572/0.577/0.494 (mean 0.555) for the second; the measure does not separate a 0 from the 1 or the 2 written beside it on this sheet (those templates score 0.28-0.58 against the same four figures), so the reading rests on the counter and run evidence above. Neither figure touches a printed rule: the crown y3073 is 54.7 px below the 12/13 rule (y3018.3 at x1130) and the foot y3133 is 12.3 px clear of the 13/14 rule at its nearest point (y3145.3 at x937). IN WORDS 'ZERO', read on the blue mask because the letters are handwritten blue - 12,253 blue px in the window x1363-2086 y3028-3146 - while lum < 150 also catches the paper shading and joins all four letters into one 713-px span: four separate letter groups at x1420-1570, x1576-1670, x1695-1788 and x1792-1887, with 5, 24 and 3 px between them. Z 151 x 90 at y3045-3134 with no counter; E 95 x 79 at y3049-3127 with no counter; R 94 x 86 at y3037-3122 with one counter 34 x 50 at [1708,3043] holding 1,038 px; O 96 x 75 at y3036-3110 with one 56 x 38 counter at [1814,3064] holding 1,710 px plus a 61 x 34 sliver at [1804,3050] holding 476 px where the pen doubled the left wall. Figures and words agree, so the row is PRESENT with 0; the zero padding is recorded rather than dropped. IN PARTY the printed cell reads SDP from print alone (grey < 150, components >= 100 px, 0 blue px anywhere in the cell x560-800 y3054-3128): three letters at x585-621, x628-666 and x673-707, 35-39 x 59-60, at 1,247, 1,347 and 1,077 ink px. The first has no counter and traces an S - 3 px at the top (x599-601 on y3060), two strokes at 22 percent (x587-598, x607-618), one 25-px run at 45 percent (x589-613), two at 68 percent (x585-592, x610-621), one 32-px run at 88 percent (x587-618) and a 20-px base run. The second and third each carry one counter but they are not the same letter: the second's counter is 19 x 36 at [638,3072], spanning 19-78 percent of the letter's height, with a right-hand wall on every probe row from the top bar to the bottom close (x652-663 at 22 percent, x657-666 at 45, x654-664 at 68) and a 31-px run closing the bowl at 88 percent before only the 10-px stem continues to the baseline, so D; the third's counter is 15 x 16 at [682,3070], 18-43 percent of the height only, closed by a 32-px run at 45 percent with nothing but the 8-px left stem below it on 68, 88 and 98 percent and at the base, so P. S, D, P: three letters, two counters. That agrees with the set manifest's order for position 13, read only after the cell had been transcribed.",
+   "note": "IN FIGURES '00': 0 at x937-1026 y3079-3133, 1 at x1051-1130 y3073-3127. Box [937,3073,194,61] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x937-1130 y3064-3137 (ink 4192 px, fill 0.354); trailing dash [1180,3067,129,33] outside the box; the leading dash x894-936 is fused to the first oval at mid-height, so the window starts at the oval wall x937 and the 1-px left strip carries 7 px of that dash at y3116-3122; 0 ink in the 1-px and 3-px strips on right and top and bottom.",
    "party": "SDP",
-   "party_printed": "SDP",
    "position": 13,
    "state": "PRESENT",
    "votes": 0
@@ -273,9 +213,8 @@
     73
    ],
    "ink": "hand",
-   "note": "IN FIGURES '00', a zero-padded two-digit entry bracketed by two dashes, both clear of the box. The T637 method and mask give three components in the cell x892-1359 y3150-3262: leading dash x892-975 y3217-3241 (84 x 25, 814 ink px), the two figures fused into one component x992-1179 y3181-3253 (188 x 73, 5,912) and trailing dash x1215-1316 y3195-3222 (102 x 28, 981). The pair divides at x1099/1100, the narrowest paper column between the facing walls; the walls touch over y3201-3209, which is why both masks return a single component, so the split is a saddle rather than a gap and the box does not depend on it because it is the component's own bounds. Both dashes stand clear: 16 px of paper at x976-991 and 35 px at x1180-1214, 0 blue px in either gap. The box [992,3181,188,73] carries 5,067 ink px under the record's own rule at density 0.369, and 5,067 = 3,292 + 1,775, the two figures' ink with no overlap; the looser T637 mask returns the same box with 5,912 px. First figure x992-1099 y3181-3253 (108 x 73, 3,292 ink px): one closed oval with a single counter 73 x 45 at [1006,3195] holding 2,234 px, closed on its right by its own wall at x1075-1097 and not by the neighbouring figure. Run profile: a 2-px crown at y3182 (x1054-1055), three runs at 25 percent (28 px at x1004-1031, 5 px at x1040-1044, 22 px at x1075-1096 on y3200), two at 50 percent (17 px at x993-1009 and 22 px at x1076-1097 on y3217), two at 75 percent (17 px at x995-1011 and 23 px at x1055-1077 on y3234) and a single 8-px base run (x1008-1015 on y3252); the crown is drawn as a shallow arc that reaches the vertical walls only by 25 percent, which is why the crown probe is short and the 25-percent probe carries three runs. Second figure x1100-1179 y3184-3240 (80 x 57, 1,775 ink px): one closed oval with a single counter 64 x 37 at [1108,3195] holding 1,779 px. Run profile: three short runs at the crown (3 px at x1130-1132, 10 px at x1137-1146, 5 px at x1148-1152 on y3184), three at 25 percent (5 px at x1090-1094, 27 px at x1104-1130, 11 px at x1164-1174 on y3198), two at 50 percent (20 px at x1090-1109 and 8 px at x1172-1179 on y3212), two at 75 percent (13 px at x1098-1110 and 12 px at x1159-1170 on y3226) and a vacant base row at y3240, the lowest ink of that figure under the strict mask being y3239, so the base paint sits inside the box rather than on its edge. IoU against the ten zero glyphs already committed: mean 0.473 for the first figure and mean 0.604 for the second, with the ranges overlapping the sheet's 1 and 2 templates exactly as on row 13, so the reading again rests on the counters. Neither figure touches a printed rule: the crown y3181 is 42.2 px below the 13/14 rule (y3138.8 at x1179) and the foot y3253 is 13.5 px clear of the 14/15 rule at its nearest point (y3266.5 at x992). IN WORDS 'ZERO', four separate blue letter groups in the window x1364-2091 y3146-3268 (9,791 blue px): x1442-1565, x1591-1676, x1710-1794 and x1810-1899, with 25, 33 and 15 px between them. Z 124 x 98 at y3154-3251 with no counter; E 86 x 79 at y3163-3241 with no counter; R 85 x 92 at y3163-3254 with one counter 23 x 49 at [1725,3169] holding 856 px; O 90 x 68 at y3173-3240 with one 72 x 52 counter at [1820,3182] holding 2,790 px. Figures and words agree, so the row is PRESENT with 0. IN PARTY the printed cell reads YPP from print alone (grey < 150, components >= 100 px, 0 blue px in the cell x560-800 y3172-3248): three letters at x583-624, x629-663 and x671-705, 35-42 x 60-61. The first has no counter and traces a Y - two arms at the top (2 px at x585-586 and 2 px at x619-620 on y3182), two diagonals at 22 percent (x589-599, x608-619), a single 17-px run where they meet at 45 percent (x595-611) and then one 8-px stem at 68, 88 and 98 percent (x599-606) down to the base; the second and third each carry one counter in the upper half - 17 x 18 at [637,3191] (15-43 percent of the height) and 16 x 15 at [680,3192] (20-43 percent) - each closed by a 33- and a 30-px run at 45 percent with nothing but the 8-9 px left stem below, so P P. Y, P, P: three letters, two counters. That agrees with the set manifest's order for position 14, read only after the cell had been transcribed.",
+   "note": "IN FIGURES '00': two ovals joined in one stroke: x992-1179 y3181-3253. Box [992,3181,188,73] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x992-1179 y3177-3257 (ink 5895 px, fill 0.430); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "YPP",
-   "party_printed": "YPP",
    "position": 14,
    "state": "PRESENT",
    "votes": 0
@@ -288,14 +227,12 @@
     77
    ],
    "ink": "hand",
-   "note": "IN FIGURES '01', a zero-padded two-digit entry bracketed by two dashes, both clear of the box. The T637 method and mask ((B-R) > 12, (B-G) > 8, luminance < 185) give four components in the cell x892-1359 y3260-3395, and unlike rows 13 and 14 the two figures never touch: leading dash x892-1010 y3324-3346 (119 x 23, 1,077 ink px), first figure x1046-1138 y3302-3362 (93 x 61, 2,977), second figure x1150-1171 y3299-3375 (22 x 77, 882) and trailing dash x1206-1328 y3316-3349 (123 x 34, 1,450). The box [1046,3299,126,77] is the union of the two figures at their own ink extent, so no saddle or split is needed. Both dashes stand clear: 35 px of paper at x1011-1045 and 34 px at x1172-1205, 0 blue px in either gap under either mask, and the 3-px strips outside all four box edges hold 0 px. The box carries 3,237 ink px under the record's own rule (B-max(R,G) > 25, B > 50) at density 0.334, and 3,237 = 2,496 + 741, the two figures' ink with no overlap; the looser T637 mask returns the same box with 3,859 px, and 3,859 = 2,977 + 882. First figure x1046-1138 y3302-3362 (93 x 61, 2,977 ink px, density 0.525): one closed oval with a single counter 61 x 29 at [1063,3320] holding 1,241 px, and no stem or pocket outside the loop. Run profile: a single 16-px run at the crown (x1077-1092 on y3303), a single 68-px run at 25 percent (x1055-1122 on y3317, the thick top stroke), three at 50 percent (17 px at x1047-1063, 6 px at x1068-1073, 16 px at x1123-1138 on y3332), two at 75 percent (26 px at x1047-1072 and 31 px at x1101-1131 on y3347) and a single 25-px run at the base (x1057-1081 on y3361): closed at crown and base around one counter, so a 0. Second figure x1150-1171 y3299-3375 (22 x 77, 882 ink px, density 0.521): no closed counter at all, and one run on every probe row - 7 px at the crown (x1151-1157 on y3300), 13 px at 25 percent (x1152-1164 on y3318), 13 px at 50 percent (x1154-1166 on y3337), 12 px at 75 percent (x1158-1169 on y3356) and 7 px at the base (x1164-1170 on y3374). The stroke is a single bare pen line that drifts 19 px to the right as it descends, with no serif, no base bar and nothing enclosed, so a 1; its 22 px width is the width of this pen (the 0's walls run 16-17 px), not an extra stroke. IoU against glyphs already committed on this sheet, bbox-normalised to 64 x 64: the 0 scores 0.578/0.730/0.606/0.614 (mean 0.632) against the four zeros of rows 13-14 and 0.523/0.544/0.418/0.607 (mean 0.523) against the four ones of rows 1 and 5; the 1 scores 0.178/0.264/0.203/0.211 against those zeros and 0.550/0.553/0.704/0.253 against those ones. The measure separates the 1 from the zeros but leaves only a 0.109 margin between the 0 and the ones, as on rows 13 and 14, so the reading rests on the counters and run profiles, not on the overlap. Neither figure touches a printed rule: the crown y3299 sits 33.9 px below the 14/15 rule (y3265.1 at x1046) and the foot y3375 is 8.6 px clear of the 15/16 rule at its nearest point (y3383.6 at x1171). That 15/16 rule was fitted here for the first time - y = -0.02578 x + 3413.83, 7 of 7 windows accepted, max residual 2.69 px - and it is the party table's bottom border: position 15 is the last printed party row on the sheet, and the summary block begins below it. IN WORDS 'ONE', read on the blue mask: three separate letter groups in the window x1363-2100 y3262-3372 (11,440 blue px) at x1446-1547, x1564-1661 and x1663-1768, with 16 and 0 px between them. O 102 x 77 at y3280-3356, 3,497 ink px, one counter 54 x 50 at [1464,3296] holding 2,068 px plus a 10 x 28 sliver at [1524,3304] holding 178 px where the closing stroke doubles back inside the right wall - the 50-percent probe carries three runs (17 px at x1449-1465, 9 px at x1517-1525, 13 px at x1534-1546 on y3318) - so the letter is an O, not a D. N 98 x 85 at y3282-3366, 3,415 ink px, no counter: two stems with a diagonal between them, 8 px at x1568-1575 and 16 px at x1630-1645 on y3294, three runs at 50 percent (17 px at x1565-1581, 23 px at x1587-1609, 29 px at x1620-1648 on y3324) and two at 85 percent (17 px at x1564-1580, 13 px at x1638-1650 on y3353). Its lower limit is y3366 because from y3370 the summary line's first tall strokes climb above the 15/16 rule at x1565-1590 and join the letter's right stem, so the window stops where the two are still separate. E 106 x 86 at y3271-3356, 4,329 ink px, no counter: a left stem with three bars, a single 9-px stem run at 30 percent (x1674-1682 on y3296), a 64-px bar at 50 percent (x1665-1728 on y3313), a 90-px base bar at 85 percent (x1666-1755 on y3343) and a 12-px stem at 98 percent (x1670-1681). O, N, E: one word of three letters, one counter among them. Figures and words agree, so the row is PRESENT with 1, the printed two-digit slot recorded as '01' rather than the value padded away. IN PARTY the printed cell reads ZLP from print alone (grey < 150, components >= 100 px, 0 blue px in the cell x560-800 y3292-3392): three letters at x586-623 y3304-3363 (38 x 60, 1,259 px), x629-661 (33 x 60, 797) and x667-701 y3304-3362 (35 x 59, 1,129). The first has no counter and traces a Z - a top bar broken into fragments spanning x591-622 on y3306, two strokes at 22 percent (x591-596, x599-621), a single 12-px run on the diagonal at 45 percent (x601-612), a 10-px run already on the left at 68 percent (x593-602), a full-width 38-px bar at 88 percent (x586-623) and a 21-px base run at 98 percent. The second has no counter and a stem on every single row - 8 px at x631-638 on y3306 and at 22, 45 and 68 percent, then a 31-px bar at 88 percent (x630-660) - so L. The third carries one counter 15 x 15 at [676,3315], confined to the upper half and closed by a 34-px run at 45 percent (x667-700), with nothing but the 8-10 px left stem below it at 68 and 88 percent, so P. Z, L, P: three letters, one counter. That agrees with the set manifest's order for position 15, read only after the cell had been transcribed.",
+   "note": "IN FIGURES '01': 0 at x1046-1138 y3302-3362, 1 at x1150-1171 y3299-3375. Box [1046,3299,126,77] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1046-1171 y3295-3379 (ink 3858 px, fill 0.398); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
    "party": "ZLP",
-   "party_printed": "ZLP",
    "position": 15,
    "state": "PRESENT",
    "votes": 1
   }
  ],
- "sheet_id": "SENT3-17",
- "status": "INCOMPLETE"
+ "ward": "EJIGBO  I"
 }

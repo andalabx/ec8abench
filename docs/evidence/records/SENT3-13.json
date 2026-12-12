@@ -9,6 +9,72 @@
    "tool_version": "handlabel-sentinel3/0.3.0"
   }
  ],
+ "checks": {
+  "cast_within_accredited": true,
+  "rows_sum_matches_total_valid": true,
+  "valid_plus_rejected_matches_cast": true
+ },
+ "context": {
+  "election": "governorship_osun_2026",
+  "form_code": "EC8A",
+  "form_era": "E1_2022_governorship",
+  "lga": "IFE EAST",
+  "party_count_observed": 15,
+  "pu_code": "29/13/01/001",
+  "state": "Osun",
+  "ward": "MOORE"
+ },
+ "created_at": "2026-12-11T20:41:11Z",
+ "fields": {
+  "accredited_voters": {
+   "bbox": [
+    2655,
+    704,
+    149,
+    64
+   ],
+   "ink": "hand",
+   "note": "summary line 2, Number of Accredited Voters; figures only, no words line",
+   "state": "PRESENT",
+   "value": 374
+  },
+  "rejected": {
+   "bbox": [
+    2656,
+    1065,
+    74,
+    63
+   ],
+   "ink": "hand",
+   "note": "summary line 6, Number of Rejected Ballots",
+   "state": "PRESENT",
+   "value": 2
+  },
+  "total_cast": {
+   "bbox": [
+    2613,
+    1247,
+    199,
+    83
+   ],
+   "ink": "hand",
+   "note": "summary line 8, Total Number of Used Ballot Papers, printed as total of lines 5+6+7",
+   "state": "PRESENT",
+   "value": 374
+  },
+  "total_valid": {
+   "bbox": [
+    2630,
+    1153,
+    176,
+    66
+   ],
+   "ink": "hand",
+   "note": "summary line 7, Number of Total Valid Votes; equals the sum of the fifteen party rows",
+   "state": "PRESENT",
+   "value": 372
+  }
+ },
  "filename": "sheet_13.jpg",
  "form_read": {
   "form_code": "EC8A",
@@ -16,29 +82,24 @@
   "read_at": "2026-12-08T23:04:29Z",
   "rows_filled_observed": true
  },
- "groundTruthVotes": {
-  "A": 261,
-  "AA": 2,
-  "AAC": 2,
-  "ADC": 9,
-  "ADP": 0,
-  "APC": 92,
-  "APGA": 1,
-  "APM": 0,
-  "APP": 1,
-  "BP": 0,
-  "NNPP": 0,
-  "PRP": 0,
-  "SDP": 0,
-  "YPP": 0,
-  "ZLP": 4
+ "image": {
+  "bytes": 3945116,
+  "height": 4096,
+  "mime": "image/jpeg",
+  "retrieved_at": "2026-12-08T21:32:44+00:00",
+  "sha256": "d9c44285c2e80f5ae55240cc36676e2e4f4ec31d6e7e54305d7ed822fdf1489c",
+  "source_id": "S3",
+  "source_ref": "EC8A-Sentinel dataset/sheet_13.jpg, GitHub Owadd/EC8A-Sentinel main, IReV upload 3cf1906a-511e-4eb1-b7f5-537ab2be470d",
+  "width": 3072
  },
- "id": 13,
- "imageUrl": "https://inc-s3-cache.incportals.com/cached/express/results/2998/30/612/6990/96980/3cf1906a-511e-4eb1-b7f5-537ab2be470d.jpg",
- "lga": "IFE EAST",
+ "label_version": "1.0.0",
  "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001298. The printed polling unit reads IFE EAST / MOORE / IFE CITY COLLEGE I ILESHA ROAD. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 372. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 13 and were NOT transcribed here.",
- "puCode": "29/13/01/001",
- "puName": "IFE CITY COLLEGE I ILESHA ROAD",
+ "quality": {
+  "band": "sharp",
+  "laplacian_variance": 100.9,
+  "mean_luminance": 154.5,
+  "rotation_deg": 0.03
+ },
  "rows": [
   {
    "bbox": [
@@ -251,5 +312,6 @@
    "votes": 4
   }
  ],
- "ward": "MOORE"
+ "sheet_id": "SENT3-13",
+ "status": "COMPLETE"
 }
