@@ -1,0 +1,284 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-12T03:20:25Z",
+      "minutes": 7.2,
+      "pass": 1,
+      "started_at": "2026-12-12T03:13:15Z",
+      "tool_version": "t755_measure/blue-minus-red-ink-extent"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "ILA",
+    "party_count_observed": 15,
+    "pu_code": "29/17/01/001",
+    "state": "Osun",
+    "ward": "EJIGBO  I"
+  },
+  "created_at": "2026-12-12T03:20:25Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_17.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:15:14Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3972053,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "d7785f9f472a47486f55f1738ec21d18402c7d4e11db8e7bb2fb2a929765731e",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T418 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0001885. The printed polling unit reads ILA / EJIGBO I / BAPTIST PRY. SCHOOL, OKE EJIGBO I. 15 of 15 party rows carried ink in the VOTES IN FIGURES column. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 17 and were NOT transcribed here.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        983,
+        1644,
+        190,
+        93
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '117': three strokes: 1 at x983-994 y1644-1726, 1 at x1051-1061 y1652-1731, 7 at x1107-1172 y1648-1736. Box [983,1644,190,93] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x983-1172 y1640-1740 (ink 3060 px, fill 0.173); leading dash [882,1679,85,19] and trailing dash [1173,1680,136,16] lie outside the box; the dash touches the 7 at its bar end, so the 1-px right strip carries 11 px of dash at y1689-1694, not a figure stroke; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 117
+    },
+    {
+      "bbox": [
+        982,
+        1778,
+        206,
+        57
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x982-1079 y1778-1834 and x1094-1187 y1781-1833. Box [982,1778,206,57] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x982-1187 y1774-1838 (ink 4877 px, fill 0.415); leading dash [888,1805,79,13] outside the box; the trailing dash [1094..1315] is fused to the second oval at mid-height, so the window stops at the oval wall x1187 and the 1-px right strip carries 12 px of that dash at y1798-1811; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        997,
+        1886,
+        201,
+        60
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x997-1087 y1886-1945 and x1112-1197 y1890-1942. Box [997,1886,201,60] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x997-1197 y1882-1949 (ink 4764 px, fill 0.395); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1068,
+        2006,
+        169,
+        60
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '02': 0 at x1068-1150 y2006-2059, 2 at x1154-1236 y2008-2065. Box [1068,2006,169,60] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1068-1236 y2002-2069 (ink 3840 px, fill 0.379); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 2
+    },
+    {
+      "bbox": [
+        1059,
+        2114,
+        115,
+        78
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '01': 0 at x1059-1135 y2114-2186, 1 at x1157-1173 y2115-2191. Box [1059,2114,115,78] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1059-1173 y2110-2195 (ink 3401 px, fill 0.379); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        1049,
+        2219,
+        174,
+        109
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '94': 9 at x1049-1120 y2219-2313, 4 at x1133-1222 y2227-2327. Box [1049,2219,174,109] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1049-1222 y2215-2331 (ink 4839 px, fill 0.255); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 94
+    },
+    {
+      "bbox": [
+        1074,
+        2347,
+        177,
+        63
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x1074-1160 y2347-2409 and x1165-1250 y2349-2409. Box [1074,2347,177,63] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1074-1250 y2343-2413 (ink 4138 px, fill 0.371); leading dash [909,2372,115,34] outside the box; the trailing dash x1251-1317 is fused to the second oval at mid-height, so the window stops at the oval wall x1250 and the 1-px right strip carries 10 px of that dash at y2365-2375; 0 ink in the 1-px and 3-px strips on left and top and bottom.",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1033,
+        2463,
+        174,
+        78
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x1033-1118 y2463-2540 and x1130-1206 y2472-2535. Box [1033,2463,174,78] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1033-1206 y2459-2544 (ink 5236 px, fill 0.386); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1020,
+        2583,
+        179,
+        71
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x1020-1093 y2583-2653 and x1125-1198 y2583-2640. Box [1020,2583,179,71] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1020-1198 y2579-2657 (ink 3794 px, fill 0.299); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1058,
+        2701,
+        180,
+        61
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals: x1058-1148 y2701-2761 and x1155-1237 y2701-2755. Box [1058,2701,180,61] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1058-1237 y2697-2765 (ink 4276 px, fill 0.389); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1040,
+        2816,
+        150,
+        66
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals joined in one stroke: x1040-1189 y2816-2881. Box [1040,2816,150,66] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1040-1189 y2812-2885 (ink 4222 px, fill 0.426); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1030,
+        2938,
+        164,
+        68
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals joined in one stroke: x1030-1193 y2938-3005. Box [1030,2938,164,68] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1030-1193 y2934-3009 (ink 4900 px, fill 0.439); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        937,
+        3073,
+        194,
+        61
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': 0 at x937-1026 y3079-3133, 1 at x1051-1130 y3073-3127. Box [937,3073,194,61] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x937-1130 y3064-3137 (ink 4192 px, fill 0.354); trailing dash [1180,3067,129,33] outside the box; the leading dash x894-936 is fused to the first oval at mid-height, so the window starts at the oval wall x937 and the 1-px left strip carries 7 px of that dash at y3116-3122; 0 ink in the 1-px and 3-px strips on right and top and bottom.",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        992,
+        3181,
+        188,
+        73
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '00': two ovals joined in one stroke: x992-1179 y3181-3253. Box [992,3181,188,73] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x992-1179 y3177-3257 (ink 5895 px, fill 0.430); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        1046,
+        3299,
+        126,
+        77
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES '01': 0 at x1046-1138 y3302-3362, 1 at x1150-1171 y3299-3375. Box [1046,3299,126,77] measured on the T637 blue-minus-red mask ((B-R)>12, (B-G)>8, luminance<185) inside window x1046-1171 y3295-3379 (ink 3858 px, fill 0.398); leading and trailing dashes are separate components outside the box (heights 13-34 px, dropped by the height >= 40 px rule); 0 ink in the 1-px and 3-px strips on left and right and top and bottom.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 1
+    }
+  ],
+  "sheet_id": "SENT3-17",
+  "status": "INCOMPLETE"
+}

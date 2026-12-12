@@ -1,0 +1,284 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-09T18:50:21Z",
+      "minutes": 19.5,
+      "pass": 1,
+      "started_at": "2026-12-09T18:30:50Z",
+      "tool_version": "handlabel-sentinel3/0.3.0"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "EDE SOUTH",
+    "party_count_observed": 15,
+    "pu_code": "29/08/01/001",
+    "state": "Osun",
+    "ward": "BABANLA/AGATE"
+  },
+  "created_at": "2026-12-09T18:50:21Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_08.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T23:04:29Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 3718473,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "58e2d6d6da95c1015ea17b5291e5c264f6cabb95451e764f3d70dbf22f519da8",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T414 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000696. The printed polling unit reads EDE SOUTH / BABANLA/AGATE / L.A. SCHOOL, OBADA, EDE. 15 of 15 party rows carried ink in the VOTES IN FIGURES column and the figures read sum to 480. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 8 and were NOT transcribed here. T603 read positions 1-4 (A, AA, AAC, ADC) from labels/sentinel3/img/sheet_08.jpg and added them as rows with a measured bbox on each. The four boxes are blue-minus-red ink extents measured from the JPEG (docs/evidence/t603_measure_boxes.py), not drawn by eye, and each window holds the figure only: the flanking dashes, the printed rules and the pen speck below the ADC bowl are excluded. AAC is a written 0, not a blank. Positions 5-15 are not annotated by this ticket, and no annotation pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the four rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T627 appended positions 5-6 (ADP 1, APC 42) from the same JPEG with the same field set and the same measured-box method, leaving the T603 rows 1-4 byte-equal. Both figures are on the page and both word cells are filled ('One', 'Fourty Two'). Positions 7-15 are still unannotated and no pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the six rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T628 appended positions 7-8 (APGA 1, APM a written 0) from the same JPEG with the same field set and the same measured-box method, leaving the T603 rows 1-4 and the T627 rows 5-6 byte-equal. Both figures are on the page and both word cells are filled ('ONE', 'Zero'). The APM cell carries a written zero, not a blank, so it is PRESENT with votes 0; an empty cell would be UNREAD. Positions 9-15 are still unannotated and no pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the eight rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T635 appended positions 9-10 (APP a written 0, BP a written 0) from the same JPEG with the same field set and the same measured-box method, leaving the T603 rows 1-4, the T627 rows 5-6 and the T628 rows 7-8 byte-equal. Both figures are on the page and both word cells are filled ('Zero', 'ZERO'). Positions 11-15 are still unannotated and no pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the ten rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T637 appended positions 11-12 (NNPP a written 0, PRP a written 0) from the same JPEG with the same field set and the same measured-box method, leaving the T603 rows 1-4, the T627 rows 5-6, the T628 rows 7-8 and the T635 rows 9-10 byte-equal. Both figures are on the page and both word cells are filled ('Zero', 'Zero'). The party cells read NNPP and PRP on the printed column. Positions 13-15 are still unannotated and no pass block was written because the ticket withheld it, so C2 stays FAIL on this record: the twelve rows are transcribed and boxed, and the pass block is what is missing. groundTruthVotes was not touched and was compared only after the write. T641 appended positions 13-15 (SDP a written 0, YPP a written 0, ZLP a written 0) from the same JPEG with the same field set and the same measured-box method, leaving the T603 rows 1-4, the T627 rows 5-6, the T628 rows 7-8, the T635 rows 9-10 and the T637 rows 11-12 byte-equal. The party cells read SDP, YPP and ZLP on the printed column and all three word cells read 'ZERO'. With position 15 written the record carries all fifteen party rows of the sheet, none UNREAD, and their votes sum to the printed total of 480. T641 also wrote the C2 pass block, which covers all fifteen rows: one complete pass, every row PRESENT with a measured bbox. groundTruthVotes was not touched and was compared only after the write.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        838,
+        1624,
+        183,
+        93
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 426, a dash at the left, no leading zero; IN WORDS 'FOUR HUNDRED AND' above 'TWENTY-SIX', two lines in the same cell. The 4 is open-topped and its long descender crosses the printed rule, so this bbox is the tallest of the four; the trailing dash at x 1033-1116 is outside it.",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 426
+    },
+    {
+      "bbox": [
+        878,
+        1757,
+        61,
+        72
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 5 with a dash at each side, no leading zero: a long top bar sloping up to the right, a left stem and a closed bowl. IN WORDS 'FIVE' on the same baseline. Written figure, not a blank.",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 5
+    },
+    {
+      "bbox": [
+        920,
+        1861,
+        57,
+        70
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: an oval 57 px wide and 70 px tall, closed at top, left and bottom, with a dash at each side and the left dash touching the loop's left edge. Its right edge carries a 6 px break at y 1895-1899, so the pixel hole count is 0 at this threshold even though the loop reads as closed at 5x. IN WORDS 'ZERO'. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        921,
+        1968,
+        60,
+        60
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 5 with a dash at each side, no leading zero: a long top bar sloping up to the right, a left stem and an open bowl. IN WORDS 'FIVE' on the same baseline. A detached pen speck sits below the bowl at y 2030-2032 and is outside the bbox. Written figure, not a blank.",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 5
+    },
+    {
+      "bbox": [
+        899,
+        2093,
+        12,
+        60
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 1 with a long dash at each side, no leading zero: one near-vertical stem 12 px wide and 60 px tall, no top bar and no base serif, so it reads 1 and not 7. IN WORDS 'One' in cursive. The leading dash runs x 730-890 and the trailing dash x 936-1179, both outside the bbox. Written figure, not a blank.",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        925,
+        2187,
+        137,
+        84
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 42, two digits, a dash at each side, no leading zero: an open-topped 4 whose right stem runs above and below the crossbar, then a 2 with a rounded upper bowl and a long base stroke that ends in a small upward flick at x 1060-1061. IN WORDS 'Fourty Two', the writer's spelling, on one line. Two detached specks sit outside the bbox: 2x1 px at x 1063-1064 y 2238, in the 6-column gap between the base and the trailing dash, and 3x2 px at x 1174-1176 y 2212-2213 just right of that dash (x 1068-1170). The dash rises into the same band as the base stroke, so it can read as a continuation of the 2; the pixel gap says it is not.",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 42
+    },
+    {
+      "bbox": [
+        943,
+        2312,
+        14,
+        73
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a single 1 with a dash at each side, no leading zero: one stem leaning right over 14 px, from x 944 at the head (y 2312) to x 954 at the foot (y 2384), 73 px tall, 2 px thick at the head, 6 to 7 px at mid-height, 2 px at the foot, with no top bar and no base serif, so it reads 1 and not 7. IN WORDS 'ONE' in block capitals, with a pen dash before and after it. The leading dash runs x 767-938 and the trailing dash x 963-1156, both outside the bbox; the leading dash rises into the row band at y 2348-2352 and stops 4 empty columns (x 939-942) short of the stem, so the box starts at x 943 and not at the window edge. Written figure, not a blank.",
+      "party": "APGA",
+      "position": 7,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        938,
+        2421,
+        75,
+        77
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: one wide loop, 75 px by 77 px at its measured extent (x 938-1012, y 2421-2497), drawn from a thick top bar (x 966-990, y 2421-2425) down a left arc and round a base arc (y 2494-2497). The right edge is written light and survives the colour threshold only in fragments: x 989-991 (y 2425), x 1000-1001 (y 2433-2435), a continuous run x 1005-1009 (y 2444-2477), then x 996-1001 (y 2485-2493) into the base. At this threshold the loop does not close, so the enclosed background count is 1 rather than a true hole: it breaks at the top right (7 rows, y 2426-2432, between x 991 and x 1000), at the right (7 rows, y 2478-2484) and at the top left (3 empty columns, x 963-965, between the bar at x 966 and the arc at x 962). At 8x it reads as a closed oval, which is why it is a 0 and not a 6 or a broken mark. IN WORDS 'Zero' in cursive, with a pen dash before and after. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The leading dash ends at x 931 and the trailing dash starts at x 1020, both outside the bbox.",
+      "party": "APM",
+      "position": 8,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        944,
+        2522,
+        57,
+        85
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop drawn from a thin top bar (x 968-995, y 2522-2527) down a left arc (x 944-961, y 2531-2601) and round a base arc (x 962-999, y 2597-2606). Its right edge is written light and survives the colour threshold only as fragments at x 1007-1017 (y 2537-2578), so at this threshold the loop is open at the lower right and closes only by the pen overlap seen at 10x. IN WORDS 'Zero' in cursive, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The bbox is the solid loop body only: the trailing dash starts at x 1005, in the same columns as those light fragments, so a rectangle wide enough to hold them would also enclose dash ink. The leading dash runs x 790-943, rising from y 2580 at x 880 to y 2572 at x 943, and merges into the left arc; the trailing dash runs x 1005-1116 at y 2584-2595.",
+      "party": "APP",
+      "position": 9,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        941,
+        2645,
+        74,
+        80
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: one loop, x 941-1014, drawn from a thin top bar (x 971-1001, y 2645-2655) down a left arc (x 941-946) and round a base arc (y 2718-2724), with a small pen-start hook inside the upper left. The right edge is written light and survives the threshold only in fragments at x 1010-1014 (y 2668-2675, y 2709-2711) and x 1005-1007 (y 2715-2716); they lie on the loop's path and the trailing dash does not start until x 1027, so they are inside the bbox, as the light right edge was for the APM loop in row 8. At this threshold the loop does not close. IN WORDS 'ZERO' in block capitals, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD. The leading dash runs x 812-940 at y 2698-2706 and merges into the left arc; the trailing dash runs x 1027-1148 at y 2683-2702.",
+      "party": "BP",
+      "position": 10,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        958,
+        2765,
+        82,
+        87
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop, x 958-1039, y 2765-2851. Top bar y 2765-2768 across x 990-1011, widening into shoulders that reach x 973 on the left and x 1017 on the right at y 2773-2774. Left arc down the x 958-971 columns from y 2780 to y 2825 (x 958 at y 2790-2805); right arc, the x 1028-1039 columns from y 2788 to y 2846 (x 1039 at y 2816-2817); base arc x 973-1026 at y 2841-2851, closing the loop at y 2846-2851. The leading dash climbs from x 804, y 2862 to x 966, y 2826 and touches the left arc at y 2828-2829 in columns the arc already occupies; its tip also reaches x 958 at y 2826-2830, where the arc has pulled away to x 963-971, so that one column of dash ink sits inside the rectangle. It cannot be cut without clipping the arc. The trailing dash runs x 1048-1177 at y 2801-2825, clear of the right arc's x 1039. IN WORDS 'Zero' in cursive, capital Z then ero, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "NNPP",
+      "position": 11,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        962,
+        2891,
+        85,
+        80
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a closed loop, x 962-1046, y 2891-2970. Top of the loop y 2891-2895 across x 998-1026; left arc down to x 962 at y 2934-2935; right arc, the x 1028-1046 columns from y 2896 to y 2945 (x 1046 at y 2937-2945); base arc x 979-1024 at y 2966, closing at y 2967 (x 981-1020). The leading dash runs up from x 814, y 2979 to x 940, y 2950 and stops clear of the left arc's x 962. The trailing dash descends leftward from x 1183, y 2923 to x 1038, y 2951 and crosses the right arc at y 2937-2943: dash pixels at x 1040-1046, y 2937-2951 therefore fall inside the rectangle, because the window has to reach x 1046 to hold the arc. That is the one merge this box cannot avoid. IN WORDS 'Zero' in cursive, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "PRP",
+      "position": 12,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        971,
+        3008,
+        69,
+        64
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a loop, x 971-1039, y 3008-3071. Top bar x 1004-1013 at y 3008, widening to x 986-1016 by y 3011 and running into the left arc, which descends the x 971-992 columns to y 3049. The right side is a separate stroke: x 1025-1028 at y 3016, x 1033-1036 by y 3026, x 1035-1039 at y 3030; it is written light and falls out of the colour threshold in the twelve rows y 3031-3042, visible only at a looser threshold (B-R>4, B-G>2, lum<215), then re-enters solidly at x 1037-1039, y 3043 and runs down x 1029-1037 to y 3060. Base arc x 987-1027 at y 3066-3071, closing on the lower right at x 1028, y 3065. The leading dash climbs from x 781, y 3098 to x 988, y 3048 and crosses the left arc at y 3050-3065, so dash ink shares the box's left edge at x 971; it extends 20 px further left and cannot be cut without clipping the arc. The trailing dash runs from x 1075, y 3040 down-left to x 1035, y 3051 and crosses the right side at y 3043-3051, so the box's right edge x 1039 carries dash ink; the window cuts the dash at the loop's edge. IN WORDS 'ZERO' in block capitals, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "SDP",
+      "position": 13,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        976,
+        3122,
+        89,
+        92
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a loop, x 976-1064, y 3122-3213. Top bar x 1014-1023 at y 3122, widening to x 989-1044 by y 3133, with a small pen-start hook inside the upper left at x 997-1011, y 3128. Left arc down the x 976-985 columns from y 3147 to y 3184. Right side the x 1054-1064 columns, y 3146-3185 (x 1060-1064 at y 3170-3177). Base arc x 993-1043 at y 3206-3213, closing at x 1043. The leading dash climbs from x 940, y 3197 to x 999, y 3176 and crosses the left arc at y 3185-3195, so the box's left edge x 976 is the arc's own column above the crossing and the dash lies outside it. The trailing dash runs from x 1199, y 3161 down-left to x 1059, y 3185 and crosses the right side at y 3178-3185, so the box's right edge x 1064 is shared with the dash where the two merge; the window cuts the dash at the loop's edge. A detached 1 px speck at x 976, y 3147 sits inside the box 19 rows above the arc and is not part of the figure. IN WORDS 'ZERO' in block capitals, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "YPP",
+      "position": 14,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        971,
+        3264,
+        93,
+        87
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES a written 0: a loop, x 971-1063, y 3264-3350. Top bar x 1024-1036 at y 3264, widening to x 996-1043 by y 3268, with a light gap at x 1036-1042 on y 3269. Left arc down the x 971-982 columns from y 3275 to y 3336. Right side the x 1054-1062 columns, y 3278-3317 (x 1058-1063 at y 3305-3308). Base arc x 992-1032 at y 3343-3350, with a 3 px speck at x 988-990, y 3344-3346 just left of it, and two 1 px specks at x 1013 and x 1015 on y 3351 just below it. The leading dash runs from x 1014, y 3317 down-left to x 940, y 3324 and stops 9 px clear of the left arc's x 971. The trailing dash runs from x 1075, y 3305 down-left to x 1060, y 3312 and merges with the right side at y 3305-3312, so the box's right edge x 1063 carries dash ink and the window cuts the dash at the loop's edge. Both specks on y 3351 are outside the box, which ends at y 3350. IN WORDS 'ZERO' in block capitals, between pen dashes. A transcribed written zero, so PRESENT with votes 0; an empty cell would be UNREAD.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "PRESENT",
+      "votes": 0
+    }
+  ],
+  "sheet_id": "SENT3-08",
+  "status": "INCOMPLETE"
+}

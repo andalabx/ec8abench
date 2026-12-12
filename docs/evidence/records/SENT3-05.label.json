@@ -1,0 +1,221 @@
+{
+  "annotations": [
+    {
+      "annotator_id": "pierce",
+      "finished_at": "2026-12-09T12:30:09Z",
+      "minutes": 141.2,
+      "pass": 1,
+      "started_at": "2026-12-09T10:09:00Z",
+      "tool_version": "handlabel-sentinel3/0.3.0"
+    }
+  ],
+  "checks": {
+    "cast_within_accredited": null,
+    "rows_sum_matches_total_valid": null,
+    "valid_plus_rejected_matches_cast": null
+  },
+  "context": {
+    "election": "governorship_osun_2026",
+    "form_code": "EC8A",
+    "form_era": "E1_2022_governorship",
+    "lga": "BOLUWADURO",
+    "party_count_observed": 15,
+    "pu_code": "29/05/01/001",
+    "state": "Osun",
+    "ward": "OKE-OMI OTAN"
+  },
+  "created_at": "2026-12-09T12:30:09Z",
+  "fields": {
+    "accredited_voters": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "rejected": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_cast": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    },
+    "total_valid": {
+      "note": "not transcribed in the source record",
+      "state": "UNREAD",
+      "value": null
+    }
+  },
+  "filename": "sheet_05.jpg",
+  "form_read": {
+    "form_code": "EC8A",
+    "header_identified": true,
+    "read_at": "2026-12-08T22:21:40Z",
+    "rows_filled_observed": true
+  },
+  "image": {
+    "bytes": 4591574,
+    "height": 4096,
+    "mime": "image/jpeg",
+    "sha256": "4d41db4453827fcd8031180b354e77f4537fd6f0857b5478585968072251a89b",
+    "source_id": "S3",
+    "width": 3072
+  },
+  "label_version": "1.0.0",
+  "notes": "T410 page read. Printed header reads 'INDEPENDENT NATIONAL ELECTORAL COMMISSION' / '2026 OSUN STATE GOVERNORSHIP ELECTION' / 'STATEMENT OF RESULT OF POLL FROM POLLING UNIT'; the boxed code reads 'FORM EC 8A' (stored as the compact contract spelling EC8A). Printed S/N 0000371. The form_read block records only that the header was identified and that filled party rows were seen; it is not a vote transcription. All other keys, including groundTruthVotes, are copied verbatim from labels/sentinel3/manifest.json row 5 and were NOT transcribed here. T548 read positions 1-4 (A, AA, AAC, ADC) from labels/sentinel3/img/sheet_05.jpg and added them as rows with a measured bbox on each; positions 5-15 were not annotated by this ticket. The annotation block is therefore a partial pass over rows 1-4, not a complete transcription of the sheet. AA is a handwritten dash in both vote cells and is recorded as 0, matching the written-dash rule; a blank would be UNREAD. The four bboxes are blue-minus-red ink extents measured from the JPEG, not drawn by eye. form_read is the T410 block, retained unchanged. T553 read positions 5-8 (ADP, APC, APGA, APM) from the same JPEG on 2026-12-09: ADP and APC are PRESENT with measured bboxes; APGA and APM carry no figure and no word, only the diagonal cancellation stroke, and are recorded UNREAD with votes null and no bbox because nothing was transcribed. Positions 9-15 remain unannotated. The annotation block is still one pass (pierce pass 1), continued from T548; its finished_at and minutes now cover both reading sessions. T556 re-read positions 5 and 6 (ADP, APC) from the same JPEG on 2026-12-09 and measured both boxes with the blue-minus-red mask; the read values and the measured boxes reproduce the blocks already in this record exactly (ADP 01 / ONE = 1; APC 90 / NINETY = 90; boxes [964,2116,86,60] and [964,2208,144,78]). Those blocks were already present when T556 started, written at 10:54Z under T553, so the ticket premise that T553 wrote no record block for rows 5-8 does not hold for this file. Positions 7-8 were not read by T556 and stand as T553 recorded them (UNREAD, cancellation stroke only). Positions 9-15 remain unannotated. The annotation block is still one pass (pierce pass 1); finished_at and minutes now cover the T548, T553 and T556 reading sessions. T564 read positions 9-12 (APP, BP, NNPP, PRP) from the same JPEG on 2026-12-09. Each of the four rows has a blank IN FIGURES cell and a blank IN WORDS cell; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. They are recorded UNREAD with votes null and no bbox, the same treatment as positions 7-8, because a blank cell is not a zero (rule 3.1). Row bands were fixed from the printed row numbers and acronyms in the left columns and checked with an overlay, not assumed from a row pitch. Positions 13-15 remain unannotated. The annotation block is still one pass (pierce pass 1) and its finished_at was not moved, so the block does not timestamp this read. T565 read positions 13-15 (SDP, YPP, ZLP) from the same JPEG on 2026-12-09: each figures cell holds no digit and each words cell no word, only the diagonal cancellation stroke crossing the unused rows, so all three are recorded UNREAD with votes null and no bbox (rule 3.1, C2 item 6). With fifteen of fifteen rows read, the single pass (pierce pass 1) was closed: finished_at moved from 2026-12-09T11:09:23Z to 2026-12-09T12:30:09Z and minutes from 60.4 to 141.2, covering the T548, T553, T556, T564 and T565 reading sessions. annotator_id, pass, started_at and tool_version are unchanged and no second pass was added. T802 re-measured positions 9-10 (APP, BP) on the same JPEG on 2026-12-12 and found the same blank rows, now proved on all four sides. Each figures cell (x 935-1381) holds 0 strict-mask pixels with 0 ink in the four 6 px strips around it, on the printed cell band (row 9 y 2541-2653, row 10 y 2654-2769) and equally on the 101 px band taken from the row 6 bbox, so the result does not depend on which band definition is used; each words cell holds only the diagonal cancellation stroke, two components running past both ends of the band, not a word. Row 7-8 were not used as anchors: row 8 is blank and row 7 carries the stroke. votes stay null and state UNREAD, and no bbox is recorded on an untranscribed value (C2 item 6); the notes now carry the four-sides proof. The annotation block is untouched (still one pass, pierce pass 1, finished_at 2026-12-09T12:30:09Z) and no other position was written. Numbers in docs/evidence/t802_measure.txt, t802_row_probe.txt, t802_proof_row9_four_sides.txt and t802_proof_row10_four_sides.txt; staging row file ec8abench-contrib/SENT3-05_rows_9_10.json.",
+  "quality": {
+    "band": "sharp"
+  },
+  "rows": [
+    {
+      "bbox": [
+        960,
+        1665,
+        157,
+        75
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 109 flanked by dashes; IN WORDS ONE HUNDRED AND NINE",
+      "party": "A",
+      "position": 1,
+      "state": "PRESENT",
+      "votes": 109
+    },
+    {
+      "bbox": [
+        950,
+        1796,
+        317,
+        22
+      ],
+      "ink": "hand",
+      "note": "single handwritten dash in IN FIGURES, dash in IN WORDS; transcribed as 0 per the written-dash rule, not a blank",
+      "party": "AA",
+      "position": 2,
+      "state": "PRESENT",
+      "votes": 0
+    },
+    {
+      "bbox": [
+        990,
+        1882,
+        86,
+        72
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 01 with leading zero, flanked by dashes; IN WORDS ONE",
+      "party": "AAC",
+      "position": 3,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        944,
+        2001,
+        146,
+        69
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 05 with leading zero, double dash to the right; IN WORDS FIVE",
+      "party": "ADC",
+      "position": 4,
+      "state": "PRESENT",
+      "votes": 5
+    },
+    {
+      "bbox": [
+        964,
+        2116,
+        86,
+        60
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 01 with leading zero, dash at each side; IN WORDS ONE",
+      "party": "ADP",
+      "position": 5,
+      "state": "PRESENT",
+      "votes": 1
+    },
+    {
+      "bbox": [
+        964,
+        2208,
+        144,
+        78
+      ],
+      "ink": "hand",
+      "note": "IN FIGURES 90, dash at each side, no leading zero; IN WORDS NINETY",
+      "party": "APC",
+      "position": 6,
+      "state": "PRESENT",
+      "votes": 90
+    },
+    {
+      "note": "cell holds no figure and no word; only the diagonal cancellation stroke crosses it. Blank, not zero (rule 3.1)",
+      "party": "APGA",
+      "position": 7,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "cell holds no figure and no word; only the diagonal cancellation stroke crosses it. Blank, not zero (rule 3.1)",
+      "party": "APM",
+      "position": 8,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke, and it lies to the right of the figures cell. Blank, not zero (rule 3.1). Bands were anchored on the row 6 bbox [964,2208,144,78] (centre 2247, pitch 101 from [964,2116,86,60]) and checked against the printed row grid read independently off the page: horizontal rules at y 2094, 2204, 2316, 2428, 2541, 2654, 2770 in the blank strip x 560-600 (~111.5 px pitch); row 5 digits (y 2116-2175) fall in cell 2094-2204 and row 6 digits (y 2208-2285) in 2204-2316, so position 9 is the cell y 2541-2653 and position 10 the cell y 2654-2769; the printed acronym in 2541-2653 has three letters (x 631, 677, 717) and the one in 2654-2769 two (x 656, 699), matching APP and BP. Mask B-R>12, B-G>8, lum<185. IN FIGURES cell x 935-1381, y 2541-2653: 0 ink px, no component at or above 25 px, and the four 6 px strips just outside it hold 0 ink on every side -- left x 929-934 0, right x 1382-1387 0, top y 2535-2540 0, bottom y 2654-2659 0 (4 of 4 sides clean). The same cell on the ticket's 101 px band y 2500-2599 also holds 0 ink, with 0 in all four of its strips (L 0, R 0, T 0, B 0), so the blank does not depend on which band definition is used. IN WORDS cell x 1385-1899, y 2541-2653: 1817 ink px in two components, [1555,2541,90,113] 893 px and [1609,2541,64,113] 924 px -- the two halves of one diagonal stroke running past both ends of the band (top strip 153 px, bottom strip 91 px, left 0, right 0), i.e. a cancellation stroke crossing unused rows, not a word; it is the global strict-mask component of 16962 px whose extent is x 1078-1791, y 2374-3416. Nothing can be enclosed with 0 ink on all four sides, so there is no figure window and bbox is null; 'hand' names the stroke that is on the page, not a transcribed value. bbox and ink are carried here because the seven canonical keys ask for them, but the record for this row keeps the five blank-row keys: admissibility's ROW_KEYS_BLANK (in force from 2026-12-12 07:30Z) makes bbox and ink optional on an unread row, and the published bbox schema is an array of four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t802_measure.txt, docs/evidence/t802_row_probe.txt and docs/evidence/t802_proof_row9_four_sides.txt.",
+      "party": "APP",
+      "position": 9,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke, and it lies to the right of the figures cell. Blank, not zero (rule 3.1). Bands were anchored on the row 6 bbox [964,2208,144,78] (centre 2247, pitch 101 from [964,2116,86,60]) and checked against the printed row grid read independently off the page: horizontal rules at y 2094, 2204, 2316, 2428, 2541, 2654, 2770 in the blank strip x 560-600 (~111.5 px pitch); row 5 digits (y 2116-2175) fall in cell 2094-2204 and row 6 digits (y 2208-2285) in 2204-2316, so position 10 is the cell y 2654-2769 (position 9 the cell y 2541-2653); the printed acronym in 2654-2769 has two letters (x 656, 699) and the one above it three (x 631, 677, 717), matching BP and APP. Mask B-R>12, B-G>8, lum<185. IN FIGURES cell x 935-1381, y 2654-2769: 0 ink px, no component at or above 25 px, and the four 6 px strips just outside it hold 0 ink on every side -- left x 929-934 0, right x 1382-1387 0, top y 2648-2653 0, bottom y 2770-2775 0 (4 of 4 sides clean). The same cell on the ticket's 101 px band y 2601-2700 also holds 0 ink, with 0 in all four of its strips (L 0, R 0, T 0, B 0). IN WORDS cell x 1385-1899, y 2654-2769: 1620 ink px in two components, [1454,2654,108,116] 763 px and [1541,2654,76,116] 857 px -- the two halves of one diagonal stroke running past both ends of the band (top strip 87 px, bottom strip 62 px, left 0, right 0), not a word; it is the same global strict-mask component of 16962 px, extent x 1078-1791, y 2374-3416. Nothing can be enclosed with 0 ink on all four sides, so there is no figure window and bbox is null; 'hand' names the stroke that is on the page, not a transcribed value. bbox and ink are carried here because the seven canonical keys ask for them, but the record for this row keeps the five blank-row keys: admissibility's ROW_KEYS_BLANK (in force from 2026-12-12 07:30Z) makes bbox and ink optional on an unread row, and the published bbox schema is an array of four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t802_measure.txt, docs/evidence/t802_row_probe.txt and docs/evidence/t802_proof_row10_four_sides.txt.",
+      "party": "BP",
+      "position": 10,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. Blank, not zero (rule 3.1), and no figure was guessed. T804 re-measured on 2026-12-12 with the T637 mask (B-R)>12, (B-G)>8, lum<185. Row band: the printed row grid was read independently off the page (horizontal rules in the blank strip x 560-600 at y 2095, 2206, 2318, 2430, 2544, 2657, 2772, 2886, 3001, 3116, 3233, 3348, ~114 px pitch); row 6 digits (y 2208-2285) fall in the cell 2206-2318, so position 11 is the cell y 2772-2885, and the printed acronym in it reads four letters at x 616, 660, 703, 743 (NNPP). The 101 px pitch anchored on the row 6 bbox is printed in the evidence as well, but it drifts off the printed grid (70 px by row 11, 290 px by row 15), so these numbers are the printed cell. Figures cell x 935-1381, y 2772-2885: 161 ink px, 161 of them in 1 component at or above the 25 px floor -- [1350,2851] 32 x 35, 161 px, 3.4 px wide over its diagonal -- each a thin diagonal segment with no closed loop and no horizontal bar, all of them short pieces of the cancellation stroke, not a glyph. The digit-class window x 940-1190 holds 0 ink px and no component at all, so the ink that is in the cell lies right of the digit column, where the stroke crosses the cell. Four 6 px strips outside the cell on this band: L 0 R 21 T 0 B 22. No bbox recorded because no value was transcribed (C2 item 6). The staging row file carries bbox null and ink \"hand\" because a hand-drawn stroke does lie on the page; the record keeps the five blank-row keys (ROW_KEYS_BLANK), and the published bbox schema is four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t804_measure.txt and docs/evidence/t804_proof.txt.",
+      "party": "NNPP",
+      "position": 11,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. Blank, not zero (rule 3.1), and no figure was guessed. T804 re-measured on 2026-12-12 with the T637 mask (B-R)>12, (B-G)>8, lum<185. Row band: the printed row grid was read independently off the page (horizontal rules in the blank strip x 560-600 at y 2095, 2206, 2318, 2430, 2544, 2657, 2772, 2886, 3001, 3116, 3233, 3348, ~114 px pitch); row 6 digits (y 2208-2285) fall in the cell 2206-2318, so position 12 is the cell y 2886-3000, and the printed acronym in it reads two letters at x 642, 680 (PRP). The 101 px pitch anchored on the row 6 bbox is printed in the evidence as well, but it drifts off the printed grid (70 px by row 11, 290 px by row 15), so these numbers are the printed cell. Figures cell x 935-1381, y 2886-3000: 425 ink px, 425 of them in 3 components at or above the 25 px floor -- [1263,2906] 65 x 56, 242 px, 2.8 px wide over its diagonal; [1235,2968] 23 x 33, 128 px, 3.2 px wide over its diagonal; [1334,2886] 19 x 16, 55 px, 2.2 px wide over its diagonal -- each a thin diagonal segment with no closed loop and no horizontal bar, all of them short pieces of the cancellation stroke, not a glyph. The digit-class window x 940-1190 holds 0 ink px and no component at all, so the ink that is in the cell lies right of the digit column, where the stroke crosses the cell. Four 6 px strips outside the cell on this band: L 0 R 0 T 29 B 10. No bbox recorded because no value was transcribed (C2 item 6). The staging row file carries bbox null and ink \"hand\" because a hand-drawn stroke does lie on the page; the record keeps the five blank-row keys (ROW_KEYS_BLANK), and the published bbox schema is four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t804_measure.txt and docs/evidence/t804_proof.txt.",
+      "party": "PRP",
+      "position": 12,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. Blank, not zero (rule 3.1), and no figure was guessed. T804 re-measured on 2026-12-12 with the T637 mask (B-R)>12, (B-G)>8, lum<185. Row band: the printed row grid was read independently off the page (horizontal rules in the blank strip x 560-600 at y 2095, 2206, 2318, 2430, 2544, 2657, 2772, 2886, 3001, 3116, 3233, 3348, ~114 px pitch); row 6 digits (y 2208-2285) fall in the cell 2206-2318, so position 13 is the cell y 3001-3115, and the printed acronym in it reads three letters at x 642, 681, 726 (SDP). The 101 px pitch anchored on the row 6 bbox is printed in the evidence as well, but it drifts off the printed grid (70 px by row 11, 290 px by row 15), so these numbers are the printed cell. Figures cell x 935-1381, y 3001-3115: 1006 ink px, 979 of them in 4 components at or above the 25 px floor -- [1305,3024] 77 x 92, 649 px, 5.4 px wide over its diagonal; [1171,3043] 38 x 43, 170 px, 3.0 px wide over its diagonal; [1147,3087] 23 x 29, 117 px, 3.2 px wide over its diagonal; [1222,3009] 10 x 15, 43 px, 2.4 px wide over its diagonal -- each a thin diagonal segment with no closed loop and no horizontal bar, all of them short pieces of the cancellation stroke, not a glyph. (27 px of the cell's ink sit in fragments under that floor) The largest of them is the 16962 px diagonal cancellation stroke that T802 named on rows 9-10 -- one global component with extent x 1078-1791, y 2374-3416, so it runs past this cell's right edge and past both edges of the band. The digit-class window x 940-1190 holds 200 ink px, in 2 thin segments of the same pen line: [1147,3087] 23 x 29, 117 px, 3.2 px wide over its diagonal; [1171,3062] 19 x 24, 83 px, 2.7 px wide over its diagonal. Four 6 px strips outside the cell on this band: L 0 R 65 T 15 B 70. No bbox recorded because no value was transcribed (C2 item 6). The staging row file carries bbox null and ink \"hand\" because a hand-drawn stroke does lie on the page; the record keeps the five blank-row keys (ROW_KEYS_BLANK), and the published bbox schema is four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t804_measure.txt and docs/evidence/t804_proof.txt.",
+      "party": "SDP",
+      "position": 13,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. Blank, not zero (rule 3.1), and no figure was guessed. T804 re-measured on 2026-12-12 with the T637 mask (B-R)>12, (B-G)>8, lum<185. Row band: the printed row grid was read independently off the page (horizontal rules in the blank strip x 560-600 at y 2095, 2206, 2318, 2430, 2544, 2657, 2772, 2886, 3001, 3116, 3233, 3348, ~114 px pitch); row 6 digits (y 2208-2285) fall in the cell 2206-2318, so position 14 is the cell y 3116-3232, and the printed acronym in it reads read from a 2x crop of the row: YPP. The 101 px pitch anchored on the row 6 bbox is printed in the evidence as well, but it drifts off the printed grid (70 px by row 11, 290 px by row 15), so these numbers are the printed cell. Figures cell x 935-1381, y 3116-3232: 1951 ink px, 1951 of them in 3 components at or above the 25 px floor -- [1197,3116] 185 x 117, 1506 px, 6.9 px wide over its diagonal; [1095,3116] 56 x 84, 332 px, 3.3 px wide over its diagonal; [1070,3204] 23 x 29, 113 px, 3.1 px wide over its diagonal -- each a thin diagonal segment with no closed loop and no horizontal bar, all of them short pieces of the cancellation stroke, not a glyph. The largest of them is the 16962 px diagonal cancellation stroke that T802 named on rows 9-10 -- one global component with extent x 1078-1791, y 2374-3416, so it runs past this cell's right edge and past both edges of the band. The digit-class window x 940-1190 holds 445 ink px, in 2 thin segments of the same pen line: [1095,3116] 56 x 84, 332 px, 3.3 px wide over its diagonal; [1070,3204] 23 x 29, 113 px, 3.1 px wide over its diagonal. Four 6 px strips outside the cell on this band: L 0 R 26 T 75 B 302. No bbox recorded because no value was transcribed (C2 item 6). The staging row file carries bbox null and ink \"hand\" because a hand-drawn stroke does lie on the page; the record keeps the five blank-row keys (ROW_KEYS_BLANK), and the published bbox schema is four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t804_measure.txt and docs/evidence/t804_proof.txt.",
+      "party": "YPP",
+      "position": 14,
+      "state": "UNREAD",
+      "votes": null
+    },
+    {
+      "note": "IN FIGURES cell holds no figure and IN WORDS cell holds no word; the only ink in the row is the diagonal cancellation stroke that crosses the unused rows. Blank, not zero (rule 3.1), and no figure was guessed. T804 re-measured on 2026-12-12 with the T637 mask (B-R)>12, (B-G)>8, lum<185. Row band: the printed row grid was read independently off the page (horizontal rules in the blank strip x 560-600 at y 2095, 2206, 2318, 2430, 2544, 2657, 2772, 2886, 3001, 3116, 3233, 3348, ~114 px pitch); row 6 digits (y 2208-2285) fall in the cell 2206-2318, so position 15 is the cell y 3233-3347, and the printed acronym in it reads read from a 2x crop of the row: ZLP. The 101 px pitch anchored on the row 6 bbox is printed in the evidence as well, but it drifts off the printed grid (70 px by row 11, 290 px by row 15), so these numbers are the printed cell. Figures cell x 935-1381, y 3233-3347: 1901 ink px, 1886 of them in 3 components at or above the 25 px floor -- [1078,3233] 195 x 115, 1525 px, 6.7 px wide over its diagonal; [1037,3257] 39 x 27, 318 px, 6.7 px wide over its diagonal; [1051,3242] 11 x 13, 43 px, 2.5 px wide over its diagonal -- each a thin diagonal segment with no closed loop and no horizontal bar, all of them short pieces of the cancellation stroke, not a glyph. (15 px of the cell's ink sit in fragments under that floor) The largest of them is the 16962 px diagonal cancellation stroke that T802 named on rows 9-10 -- one global component with extent x 1078-1791, y 2374-3416, so it runs past this cell's right edge and past both edges of the band. The digit-class window x 940-1190 holds 1571 ink px, in 3 thin segments of the same pen line: [1078,3236] 112 x 112, 1205 px, 7.6 px wide over its diagonal; [1037,3257] 39 x 27, 318 px, 6.7 px wide over its diagonal; [1051,3242] 11 x 13, 43 px, 2.5 px wide over its diagonal. Four 6 px strips outside the cell on this band: L 0 R 0 T 458 B 52. No bbox recorded because no value was transcribed (C2 item 6). The staging row file carries bbox null and ink \"hand\" because a hand-drawn stroke does lie on the page; the record keeps the five blank-row keys (ROW_KEYS_BLANK), and the published bbox schema is four integers with no null branch, so a null box may not be written into the label. Numbers in docs/evidence/t804_measure.txt and docs/evidence/t804_proof.txt.",
+      "party": "ZLP",
+      "position": 15,
+      "state": "UNREAD",
+      "votes": null
+    }
+  ],
+  "sheet_id": "SENT3-05",
+  "status": "INCOMPLETE"
+}
