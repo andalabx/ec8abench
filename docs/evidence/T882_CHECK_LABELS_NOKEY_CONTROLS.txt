@@ -1,0 +1,24 @@
+=== GREEN: committed tree (make check-labelkeys) ===
+python3 tools/check_labels_nokey.py --records-full-dir docs/evidence/records-full 
+docs/evidence/records-full/SENT3-05.label.json keys=65 OK
+docs/evidence/records-full/SENT3-07.label.json keys=65 OK
+docs/evidence/records-full/SENT3-08.label.json keys=65 OK
+docs/evidence/records-full/SENT3-09.label.json keys=65 OK
+docs/evidence/records-full/SENT3-10.label.json keys=65 OK
+docs/evidence/records-full/SENT3-11.label.json keys=65 OK
+docs/evidence/records-full/SENT3-15.label.json keys=65 OK
+docs/evidence/records-full/SENT3-16.label.json keys=65 OK
+docs/evidence/records-full/SENT3-17.label.json keys=65 OK
+docs/evidence/records-full/SENT3-19.label.json keys=65 OK
+docs/evidence/records-full/SENT3-20.label.json keys=65 OK
+SKIP /home/rivest/work/ec8abench-T882/labels/sentinel3/records (no such directory)
+SUMMARY files=11 hits=0
+exit=0
+=== RED: temp copy with groundTruthVotes at top level and gt_votes in a row ===
+poisoned: /home/rivest/.hermes/cache/scratch/tmp.ftHbanTZAS/SENT3-05.label.json top-level groundTruthVotes
+poisoned: /home/rivest/.hermes/cache/scratch/tmp.ftHbanTZAS/SENT3-07.label.json rows[0].gt_votes
+/home/rivest/.hermes/cache/scratch/tmp.ftHbanTZAS/SENT3-05.label.json keys=68 HIT groundTruthVotes; groundTruthVotes.APC; groundTruthVotes.PDP
+/home/rivest/.hermes/cache/scratch/tmp.ftHbanTZAS/SENT3-07.label.json keys=67 HIT rows.gt_votes; rows.gt_votes.APC; rows[0]: keys gt_votes outside the seven allowed keys
+SKIP /home/rivest/.hermes/cache/scratch/tmp.ftHbanTZAS/no-such-tree (no such directory)
+SUMMARY files=2 hits=6
+exit=1
