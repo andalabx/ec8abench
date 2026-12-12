@@ -2,8 +2,8 @@
  "annotations": [
   {
    "annotator_id": "pierce",
-   "finished_at": "2026-12-11T23:16:15Z",
-   "minutes": 135.6,
+   "finished_at": "2026-12-12T00:31:13Z",
+   "minutes": 210.5,
    "pass": 1,
    "started_at": "2026-12-11T21:00:42Z",
    "tool_version": "handlabel-sentinel3/0.7.0"
@@ -279,6 +279,21 @@
    "position": 14,
    "state": "PRESENT",
    "votes": 0
+  },
+  {
+   "bbox": [
+    1046,
+    3299,
+    126,
+    77
+   ],
+   "ink": "hand",
+   "note": "IN FIGURES '01', a zero-padded two-digit entry bracketed by two dashes, both clear of the box. The T637 method and mask ((B-R) > 12, (B-G) > 8, luminance < 185) give four components in the cell x892-1359 y3260-3395, and unlike rows 13 and 14 the two figures never touch: leading dash x892-1010 y3324-3346 (119 x 23, 1,077 ink px), first figure x1046-1138 y3302-3362 (93 x 61, 2,977), second figure x1150-1171 y3299-3375 (22 x 77, 882) and trailing dash x1206-1328 y3316-3349 (123 x 34, 1,450). The box [1046,3299,126,77] is the union of the two figures at their own ink extent, so no saddle or split is needed. Both dashes stand clear: 35 px of paper at x1011-1045 and 34 px at x1172-1205, 0 blue px in either gap under either mask, and the 3-px strips outside all four box edges hold 0 px. The box carries 3,237 ink px under the record's own rule (B-max(R,G) > 25, B > 50) at density 0.334, and 3,237 = 2,496 + 741, the two figures' ink with no overlap; the looser T637 mask returns the same box with 3,859 px, and 3,859 = 2,977 + 882. First figure x1046-1138 y3302-3362 (93 x 61, 2,977 ink px, density 0.525): one closed oval with a single counter 61 x 29 at [1063,3320] holding 1,241 px, and no stem or pocket outside the loop. Run profile: a single 16-px run at the crown (x1077-1092 on y3303), a single 68-px run at 25 percent (x1055-1122 on y3317, the thick top stroke), three at 50 percent (17 px at x1047-1063, 6 px at x1068-1073, 16 px at x1123-1138 on y3332), two at 75 percent (26 px at x1047-1072 and 31 px at x1101-1131 on y3347) and a single 25-px run at the base (x1057-1081 on y3361): closed at crown and base around one counter, so a 0. Second figure x1150-1171 y3299-3375 (22 x 77, 882 ink px, density 0.521): no closed counter at all, and one run on every probe row - 7 px at the crown (x1151-1157 on y3300), 13 px at 25 percent (x1152-1164 on y3318), 13 px at 50 percent (x1154-1166 on y3337), 12 px at 75 percent (x1158-1169 on y3356) and 7 px at the base (x1164-1170 on y3374). The stroke is a single bare pen line that drifts 19 px to the right as it descends, with no serif, no base bar and nothing enclosed, so a 1; its 22 px width is the width of this pen (the 0's walls run 16-17 px), not an extra stroke. IoU against glyphs already committed on this sheet, bbox-normalised to 64 x 64: the 0 scores 0.578/0.730/0.606/0.614 (mean 0.632) against the four zeros of rows 13-14 and 0.523/0.544/0.418/0.607 (mean 0.523) against the four ones of rows 1 and 5; the 1 scores 0.178/0.264/0.203/0.211 against those zeros and 0.550/0.553/0.704/0.253 against those ones. The measure separates the 1 from the zeros but leaves only a 0.109 margin between the 0 and the ones, as on rows 13 and 14, so the reading rests on the counters and run profiles, not on the overlap. Neither figure touches a printed rule: the crown y3299 sits 33.9 px below the 14/15 rule (y3265.1 at x1046) and the foot y3375 is 8.6 px clear of the 15/16 rule at its nearest point (y3383.6 at x1171). That 15/16 rule was fitted here for the first time - y = -0.02578 x + 3413.83, 7 of 7 windows accepted, max residual 2.69 px - and it is the party table's bottom border: position 15 is the last printed party row on the sheet, and the summary block begins below it. IN WORDS 'ONE', read on the blue mask: three separate letter groups in the window x1363-2100 y3262-3372 (11,440 blue px) at x1446-1547, x1564-1661 and x1663-1768, with 16 and 0 px between them. O 102 x 77 at y3280-3356, 3,497 ink px, one counter 54 x 50 at [1464,3296] holding 2,068 px plus a 10 x 28 sliver at [1524,3304] holding 178 px where the closing stroke doubles back inside the right wall - the 50-percent probe carries three runs (17 px at x1449-1465, 9 px at x1517-1525, 13 px at x1534-1546 on y3318) - so the letter is an O, not a D. N 98 x 85 at y3282-3366, 3,415 ink px, no counter: two stems with a diagonal between them, 8 px at x1568-1575 and 16 px at x1630-1645 on y3294, three runs at 50 percent (17 px at x1565-1581, 23 px at x1587-1609, 29 px at x1620-1648 on y3324) and two at 85 percent (17 px at x1564-1580, 13 px at x1638-1650 on y3353). Its lower limit is y3366 because from y3370 the summary line's first tall strokes climb above the 15/16 rule at x1565-1590 and join the letter's right stem, so the window stops where the two are still separate. E 106 x 86 at y3271-3356, 4,329 ink px, no counter: a left stem with three bars, a single 9-px stem run at 30 percent (x1674-1682 on y3296), a 64-px bar at 50 percent (x1665-1728 on y3313), a 90-px base bar at 85 percent (x1666-1755 on y3343) and a 12-px stem at 98 percent (x1670-1681). O, N, E: one word of three letters, one counter among them. Figures and words agree, so the row is PRESENT with 1, the printed two-digit slot recorded as '01' rather than the value padded away. IN PARTY the printed cell reads ZLP from print alone (grey < 150, components >= 100 px, 0 blue px in the cell x560-800 y3292-3392): three letters at x586-623 y3304-3363 (38 x 60, 1,259 px), x629-661 (33 x 60, 797) and x667-701 y3304-3362 (35 x 59, 1,129). The first has no counter and traces a Z - a top bar broken into fragments spanning x591-622 on y3306, two strokes at 22 percent (x591-596, x599-621), a single 12-px run on the diagonal at 45 percent (x601-612), a 10-px run already on the left at 68 percent (x593-602), a full-width 38-px bar at 88 percent (x586-623) and a 21-px base run at 98 percent. The second has no counter and a stem on every single row - 8 px at x631-638 on y3306 and at 22, 45 and 68 percent, then a 31-px bar at 88 percent (x630-660) - so L. The third carries one counter 15 x 15 at [676,3315], confined to the upper half and closed by a 34-px run at 45 percent (x667-700), with nothing but the 8-10 px left stem below it at 68 and 88 percent, so P. Z, L, P: three letters, one counter. That agrees with the set manifest's order for position 15, read only after the cell had been transcribed.",
+   "party": "ZLP",
+   "party_printed": "ZLP",
+   "position": 15,
+   "state": "PRESENT",
+   "votes": 1
   }
  ],
  "sheet_id": "SENT3-17",
