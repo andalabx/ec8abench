@@ -161,6 +161,29 @@ The full definitions are in `docs/SCORING_SPEC.md`. In short:
 - Calibration: one item per confident field and row, ECE over equal-width
   bins, Brier score against the uninformative reference.
 
+## Run the evidence checks from an installed wheel
+
+The eight `make test` checks ship in the wheel as `ec8abench.checks`
+modules, reachable with `python3 -m`. They need the `test` extra for
+`check-c3` (`jsonschema`) only.
+
+    pip install "ec8abench[test]"
+    python3 -m ec8abench.checks.check_c3 --records-dir DIR
+    python3 -m ec8abench.checks.check_c3 --records-dir DIR_FULL
+    python3 -m ec8abench.checks.check_c4 --records-dir DIR
+    python3 -m ec8abench.checks.check_trees --records-dir A --records-full-dir B
+    python3 -m ec8abench.checks.check_labels DIR
+    python3 -m ec8abench.checks.check_sync --manifest FILE --records-dir DIR
+    python3 -m ec8abench.checks.gen_scores --check
+
+`check-c3` and `check-c3-full` are the same module pointed at two
+trees. In a checkout every module defaults to the committed evidence
+trees. An installed wheel ships no committed trees, so pass the tree
+explicitly. `check_sync` needs the T862 manifest file. `gen_scores
+--check` in an install runs the aggregate-hash gate on the bundled
+fixtures; the full table and sentinel-gold gates need a checkout, or
+`--template`, `--target` and `--sentinel-gold` paths.
+
 ## Test
 
     make test

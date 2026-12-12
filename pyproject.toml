@@ -39,7 +39,7 @@ Issues = "https://github.com/andalabx/ec8abench/issues"
 ec8abench = "ec8abench.cli:main"
 
 [tool.setuptools]
-packages = ["ec8abench"]
+packages = ["ec8abench", "ec8abench.checks"]
 include-package-data = true
 
 [tool.setuptools.package-data]

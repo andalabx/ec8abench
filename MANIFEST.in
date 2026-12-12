@@ -1,1 +1,9 @@
 global-include ec8abench schema/*.json
+# T912: the check implementations ship in the wheel as ec8abench.checks
+# (declared in pyproject [tool.setuptools] packages). The sdist also
+# carries the repo wrappers and the evidence inputs their defaults name,
+# so a checkout built from the sdist runs every check unchanged.
+include tools/*.py tools/*.sh
+include docs/evidence/T862_SHA_MANIFEST.md docs/SCORES.md docs/SCORES.template.md
+recursive-include docs/evidence *.json *.md
+recursive-include docs/evidence/gold *.jsonl *.json

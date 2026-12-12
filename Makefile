@@ -2,6 +2,14 @@ PYTHON ?= python3
 
 .PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync check-labelkeys
 
+# T912: every check below also runs from an installed wheel as
+# python3 -m ec8abench.checks.<module> (check_c3, check_c4,
+# check_trees, check_labels, check_sync, gen_scores). The tools/
+# recipes stay as the repo form; an installed user passes the records
+# tree explicitly, for example:
+#   python3 -m ec8abench.checks.check_c3 --records-dir DIR
+#   python3 -m ec8abench.checks.check_labels DIR
+
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(MAKE) check-c3
