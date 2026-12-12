@@ -57,6 +57,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
@@ -94,6 +95,37 @@ LABEL_KEYS = (
     "checks", "status", "annotations",
 )
 ANNOTATION_REQUIRED = ("annotator_id", "pass", "started_at", "finished_at", "tool_version")
+
+# The canonical row shape, fixed by T777. One row is one party line transcribed
+# from the page: where it sits (position), what it names (party), the count
+# (votes), whether the cell was read (state), where on the page it was read
+# (bbox), what made the mark (ink) and how it was read (note). A row that lacks
+# one of these, or carries a key outside them, came from another file rather
+# than from a reading of this page -- ``ink_hand`` folded out of a source sheet,
+# a ``ground_truth_position_*`` copied along with it -- and C2 must not pass it.
+ROW_KEYS = ("position", "party", "votes", "state", "bbox", "ink", "note")
+
+# ``party_printed`` is the party name as printed on the form: a key the
+# published schema declares (schema/sheet_label.schema.json, rows.items) and the
+# canonical example uses (docs/examples/example_label.json, all five rows). It is
+# tolerated but not required, so the seven above are the shape and this key is
+# not an extra one.
+ROW_KEYS_TOLERATED = ("party_printed",)
+
+# A row the annotator did not read -- state UNREAD, ABSENT or CONFLICT -- has no
+# mark on the page, so it has no box and no ink medium to name. Demanding
+# ``bbox``/``ink`` of it forces a blank cell to carry coordinates it does not
+# have, which is the same error as reading a blank as zero, and the published
+# schema already makes ``bbox`` required only for PRESENT. The two keys are
+# therefore required of a transcribed row and optional otherwise; ``note`` stays
+# required everywhere, because the reason a cell went unread is evidence too.
+ROW_KEYS_BLANK = tuple(key for key in ROW_KEYS if key not in ("bbox", "ink"))
+
+# Any key named for the ground truth, at row or record level. Matched on the key
+# name, case-insensitively, anywhere in the name: ``groundTruthVotes``,
+# ``ground_truth_position_1`` and ``ground truth`` all count, because all three
+# are the answer key arriving in the record.
+GROUND_TRUTH_KEY_RE = re.compile(r"ground[_ ]?truth", re.IGNORECASE)
 
 
 class CheckResult(NamedTuple):
@@ -174,9 +206,6 @@ def check_c1p(row: Dict[str, Any], img_dir: Any = ".") -> CheckResult:
         if _nonempty_str(row.get("imageUrl")):
             url_note = "; the imageUrl is a URL, not image bytes in hand"
         return _fail("C1p", "no image bytes: %s is not present under %s%s" % (filename, Path(img_dir), url_note))
-
-    if Image is None:
-        return _fail("C1p", "Pillow is not installed, so image bytes cannot be checked; install ec8abench[image]")
 
     try:
         with Image.open(path) as image:
@@ -314,12 +343,128 @@ def _unboxed_values(label: Dict[str, Any]) -> Tuple[int, int, List[str]]:
     return total, boxed, unboxed
 
 
+def _render_positions(entries: List[Tuple[int, Any]]) -> str:
+    """Name rows the way the sheet numbers them, runs of positions collapsed.
+
+    ``[(0, 1), (1, 2), (2, 3)]`` reads as ``position 1-3``. A row with no usable
+    ``position`` is named by its index, so nothing is silently skipped.
+    """
+    numbers: List[int] = []
+    unnamed: List[str] = []
+    for index, position in entries:
+        if isinstance(position, int) and not isinstance(position, bool):
+            numbers.append(position)
+        else:
+            unnamed.append("rows[%d] (no position)" % index)
+
+    runs: List[str] = []
+    ordered = sorted(set(numbers))
+    start = previous = None
+    for number in ordered:
+        if start is None:
+            start = previous = number
+            continue
+        if number == previous + 1:
+            previous = number
+            continue
+        runs.append(str(start) if start == previous else "%d-%d" % (start, previous))
+        start = previous = number
+    if start is not None:
+        runs.append(str(start) if start == previous else "%d-%d" % (start, previous))
+
+    shown = runs[:8]
+    if len(runs) > 8:
+        shown.append("...")
+    shown.extend(unnamed[:8])
+    if len(unnamed) > 8:
+        shown.append("...")
+    count = len(numbers) + len(unnamed)
+    head = "position " if count == 1 else "positions "
+    return head + ", ".join(shown)
+
+
+def _row_shape_problems(label: Dict[str, Any]) -> List[str]:
+    """Return one reason per distinct way the rows depart from the canonical shape."""
+    rows = label.get("rows")
+    if rows is None:
+        return []
+    if not isinstance(rows, list):
+        return ["rows is %s, not a list of row objects" % type(rows).__name__]
+
+    allowed = ROW_KEYS + ROW_KEYS_TOLERATED
+    problems: List[str] = []
+    groups: Dict[Tuple[Tuple[str, ...], Tuple[str, ...]], List[Tuple[int, Any]]] = {}
+    for index, entry in enumerate(rows):
+        if not isinstance(entry, dict):
+            problems.append("rows[%d] is not an object" % index)
+            continue
+        required = ROW_KEYS if entry.get("state") == "PRESENT" else ROW_KEYS_BLANK
+        missing = tuple(key for key in required if key not in entry)
+        extra = tuple(key for key in entry if key not in allowed)
+        if missing or extra:
+            groups.setdefault((missing, extra), []).append((index, entry.get("position")))
+
+    for (missing, extra), entries in groups.items():
+        detail: List[str] = []
+        if missing:
+            detail.append("missing " + ", ".join(missing))
+        if extra:
+            detail.append("carries %s, not a canonical key" % ", ".join(extra))
+        problems.append("%s: %s" % (_render_positions(entries), "; ".join(detail)))
+    return problems
+
+
+def _ground_truth_key_problems(record: Dict[str, Any], label: Dict[str, Any]) -> List[str]:
+    """Return every key whose name says it came from the answer key, not the page."""
+    problems: List[str] = []
+    seen = set()
+    containers = [("record", record)]
+    if label is not record:
+        containers.append(("label", label))
+    for where, container in containers:
+        if not isinstance(container, dict):
+            continue
+        for key in container:
+            if not GROUND_TRUTH_KEY_RE.search(str(key)):
+                continue
+            text = "%s-level key %r names ground truth" % (where, key)
+            if text not in seen:
+                seen.add(text)
+                problems.append(text)
+
+    rows = label.get("rows")
+    if isinstance(rows, list):
+        for index, entry in enumerate(rows):
+            if not isinstance(entry, dict):
+                continue
+            hits = [key for key in entry if GROUND_TRUTH_KEY_RE.search(str(key))]
+            if hits:
+                problems.append(
+                    "%s: key %s names ground truth"
+                    % (_render_positions([(index, entry.get("position"))]),
+                       ", ".join(repr(key) for key in hits))
+                )
+    return problems
+
+
 def check_c2(row: Dict[str, Any]) -> CheckResult:
-    """Pass only with a complete human pass and a bbox on every transcribed value."""
+    """Pass only on canonical transcription rows, a complete human pass, and a bbox everywhere.
+
+    Three gates, in this order: no key may name the ground truth at row or record
+    level; every row must carry exactly the canonical shape (``ROW_KEYS``, plus
+    the tolerated ``party_printed``); every annotation pass must be complete and
+    every transcribed value boxed. The first two are provenance gates -- they ask
+    where the values came from, not only whether they are boxed -- because a row
+    folded out of a source file can carry a plausible bbox and still not be a
+    transcription of this page.
+    """
     label = label_view(row)
     annotations = label.get("annotations")
 
     problems: List[str] = []
+    problems.extend(_ground_truth_key_problems(row, label))
+    problems.extend(_row_shape_problems(label))
+
     passes = 0
     if not isinstance(annotations, list) or not annotations:
         problems.append(

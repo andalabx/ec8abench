@@ -77,8 +77,8 @@ def complete_record():
             "total_cast": {"value": 404, "state": "PRESENT", "bbox": [100, 500, 80, 30]},
         },
         "rows": [
-            {"position": 1, "party": "APC", "votes": 201, "state": "PRESENT", "bbox": [300, 600, 90, 28]},
-            {"position": 2, "party": "PDP", "votes": 197, "state": "PRESENT", "bbox": [300, 640, 90, 28]},
+            {"position": 1, "party": "APC", "votes": 201, "state": "PRESENT", "bbox": [300, 600, 90, 28], "ink": "hand", "note": "synthetic fixture: figure read from the page"},
+            {"position": 2, "party": "PDP", "votes": 197, "state": "PRESENT", "bbox": [300, 640, 90, 28], "ink": "hand", "note": "synthetic fixture: figure read from the page"},
         ],
         "checks": {
             "rows_sum_matches_total_valid": True,
