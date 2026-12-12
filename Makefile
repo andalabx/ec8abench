@@ -1,10 +1,11 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores check-c3 check-c4 check-trees check-sync
+.PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(MAKE) check-c3
+	$(MAKE) check-c3-full
 	$(MAKE) check-c4
 	$(MAKE) check-trees
 	$(MAKE) check-scores
@@ -19,6 +20,17 @@ test:
 RECORDS_DIR ?=
 check-c3:
 	$(PYTHON) tools/check_c3.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR))
+
+# T877: prove C3 over the second record tree on its own. check-c3 defaults
+# to docs/evidence/records-full, so that target alone cannot show both
+# trees pass independently. check-c3-full names the records-full tree
+# explicitly (its own RECORDS_FULL_DIR override defaults to that tree).
+# It is wired into `make test` beside check-c3. The red control in
+# docs/evidence/T877_CHECK_C3_FULL_CONTROLS.txt points this target at a
+# temp copy with one broken label and shows the non-zero exit naming it.
+RECORDS_FULL_DIR ?= docs/evidence/records-full
+check-c3-full:
+	$(PYTHON) tools/check_c3.py --records-dir $(RECORDS_FULL_DIR)
 
 # T871: one C4 verdict line per sheet over every base record and every
 # .label.json sibling. Exits non-zero when a sheet repeats a party code

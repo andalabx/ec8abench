@@ -1,0 +1,171 @@
+T877 check-c3-full controls 2026-12-12T13:46:35Z base=4b82165ecd2b4f1133c82693557a129599db672e
+Note: tools/check_c3.py in this repo already defaults to docs/evidence/records-full. check-c3-full names that tree explicitly so the records-full proof does not depend on the default.
+
+--- GREEN make check-c3-full (committed records-full tree) ---
+$ make check-c3-full  (cwd=/home/liskov/work/t877-work)
+python3 tools/check_c3.py --records-dir docs/evidence/records-full
+SENT3-01.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-02.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-03.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-04.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-05.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-05.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-06.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-07.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-07.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-08.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-08.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-09.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-09.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-10.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-10.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-11.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-11.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-12.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-13.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-14.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-15.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-15.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-16.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-16.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-17.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-17.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-18.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-19.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-19.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+PASS 20/20 canonical artifacts pass C3
+EXIT=0
+
+--- GREEN direct checker (ticket command) ---
+$ python3 tools/check_c3.py --records-dir docs/evidence/records-full  (cwd=/home/liskov/work/t877-work)
+SENT3-01.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-02.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-03.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-04.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-05.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-05.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-06.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-07.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-07.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-08.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-08.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-09.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-09.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-10.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-10.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-11.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-11.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-12.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-13.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-14.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-15.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-15.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-16.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-16.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-17.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-17.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-18.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-19.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-19.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+PASS 20/20 canonical artifacts pass C3
+EXIT=0
+
+--- RED temp copy with one broken label ---
+TEMP COPY /home/liskov/.hermes/cache/scratch/t877-red-mmwowvb0/records-full broken=SENT3-05.label.json mutation=removed required 'status' block
+$ make check-c3-full RECORDS_FULL_DIR=/home/liskov/.hermes/cache/scratch/t877-red-mmwowvb0/records-full  (cwd=/home/liskov/work/t877-work)
+python3 tools/check_c3.py --records-dir /home/liskov/.hermes/cache/scratch/t877-red-mmwowvb0/records-full
+SENT3-01.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-02.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-03.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-04.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-05.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-05.label.json C3 FAIL canonical schema-invalid: 1 error(s); 1 of 11 required blocks absent (status)
+SENT3-06.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-07.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-07.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-08.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-08.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-09.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-09.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-10.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-10.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-11.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-11.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-12.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-13.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-14.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-15.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-15.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-16.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-16.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-17.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-17.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-18.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-19.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-19.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=1
+FAIL canonical artifacts failed: SENT3-05.label.json
+make: *** [Makefile:32: check-c3-full] Error 1
+EXIT=2
+
+TEMP COPY removed /home/liskov/.hermes/cache/scratch/t877-red-mmwowvb0 exists=False
+
+--- GREEN again after removing temp copy ---
+$ make check-c3-full  (cwd=/home/liskov/work/t877-work)
+python3 tools/check_c3.py --records-dir docs/evidence/records-full
+SENT3-01.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-02.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-03.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-04.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-05.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-05.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-06.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-07.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-07.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-08.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-08.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-09.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-09.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-10.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-10.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-11.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-11.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-12.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-13.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-14.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-15.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-15.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-16.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-16.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-17.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-17.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-18.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-19.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-19.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/liskov/work/t877-work/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+PASS 20/20 canonical artifacts pass C3
+EXIT=0
+
+--- unit test ---
+$ python3 -m unittest tests.test_check_c3_full -v  (cwd=/home/liskov/work/t877-work)
+
+test_green_committed_records_full_tree (tests.test_check_c3_full.CheckC3FullTest.test_green_committed_records_full_tree) ... ok
+test_makefile_target_explicit_and_wired_into_test (tests.test_check_c3_full.CheckC3FullTest.test_makefile_target_explicit_and_wired_into_test) ... ok
+test_red_broken_label_in_temp_copy_names_file (tests.test_check_c3_full.CheckC3FullTest.test_red_broken_label_in_temp_copy_names_file) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.590s
+
+OK
+EXIT=0
+
