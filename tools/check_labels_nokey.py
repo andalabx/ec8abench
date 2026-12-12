@@ -186,12 +186,15 @@ ALLOWED_PATHS = frozenset(
 
 # Answer-shaped string values (rule 3, T901 finding 2): an explicit
 # ANSWER KEY marker, a ground-truth/gt/gold/verdict votes assignment,
-# or a JSON-style payload key. Plain prose that merely mentions
-# groundTruthVotes (the committed notes do) matches none of these.
+# or a JSON-style payload key. Separator form (votes:) and prose
+# form (votes 41) both refuse when a number follows the marker phrase
+# (T915). Plain prose that merely mentions groundTruthVotes (the
+# committed notes do) or a marker phrase without a number matches
+# none of these.
 _ANSWER_VALUE_RE = re.compile(
     r"answer\s*[-_ ]?key"
-    r"|ground\s*[-_]?\s*truth\s*(?:votes?)?\s*[:=]"
-    r"|(?:gt|gold|verdict|expected|reference)\s*[-_]?\s*votes?\s*[:=]"
+    r"|ground\s*[-_ ]?\s*truth\s*(?:votes?)?\s*(?:[:=]|(?=\s+\d))"
+    r"|(?:gt|gold|verdict|expected|reference)\s*[-_ ]?\s*votes?\s*(?:[:=]|(?=\s+\d))"
     r"|\"\s*(?:groundTruthVotes|ground_truth_votes|gt_?votes|goldVotes|verdictVotes|expectedVotes|referenceVotes)\s\"\s*:",
     re.IGNORECASE,
 )
