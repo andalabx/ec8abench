@@ -32,9 +32,10 @@ it from a clean venv, then run either target:
 
 The first command installs `build==1.6.1`, the version recorded for the
 T876 proof, plus the `jsonschema` and `Pillow` pins that `make test`
-needs. `make test` runs the unittest suite and then `check-c3`,
-`check-c4`, `check-trees`, `check-scores`, `check-c3-full` and
-`check-sync`; `check-c3` fails without
+needs. `make test` runs eight steps: the unittest suite and then
+`check-c3`, `check-c3-full`, `check-c4`, `check-trees`,
+`check-labelkeys`, `check-scores` and `check-sync` in that order;
+`check-c3` fails without
 `jsonschema`, so a file with only `build` in it cannot run `make test`
 on a clean host. The `make wheel` command writes both distributions to
 `dist/`. The build backend in `pyproject.toml` (`setuptools>=77`) is
@@ -164,11 +165,16 @@ The full definitions are in `docs/SCORING_SPEC.md`. In short:
 
     make test
 
-`make test` runs seven steps in the order the Makefile defines them. The
+`make test` runs eight steps in the order the Makefile defines them. The
 first step runs `python3 -m unittest discover -s tests -v`. The second step
 runs `make check-c3`. The third step runs `make check-c3-full`. The fourth
 step runs `make check-c4`. The fifth step runs `make check-trees`. The sixth
-step runs `make check-scores`. The seventh step runs `make check-sync`. The
+step runs `make check-labelkeys`. The seventh step runs `make check-scores`.
+The eighth step runs `make check-sync`. `make check-labelkeys` refuses a
+published label sibling that carries an answer key, meaning a groundtruth,
+gt or gold key path, or a row keyed outside the seven allowed keys
+(position, party, votes, state, bbox, ink, note), and it exits 1 naming
+the first offending path. The
 `make check-sync` step runs `tools/check_sync_hashes.sh` from the repository
 root and re-checks the 31 evidence files pinned in
 `docs/evidence/T862_SHA_MANIFEST.md` in both records trees, so a stale pin
