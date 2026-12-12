@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores check-c3 check-c4 check-trees
+.PHONY: test score verify wheel clean scores check-scores check-c3 check-c4 check-trees check-sync
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -8,6 +8,7 @@ test:
 	$(MAKE) check-c4
 	$(MAKE) check-trees
 	$(MAKE) check-scores
+	$(MAKE) check-sync
 
 # T844: one C3 verdict per sentinel3 file. Iterates the 20 base records
 # and every .label.json sibling, prints one line per file, and exits
@@ -37,6 +38,13 @@ check-c4:
 RECORDS_FULL_DIR ?=
 check-trees:
 	$(PYTHON) tools/check_trees.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR)) $(if $(RECORDS_FULL_DIR),--records-full-dir $(RECORDS_FULL_DIR))
+
+# T878: the T862 pin check. Hashes the 31 synced evidence files pinned in
+# docs/evidence/T862_SHA_MANIFEST.md in both records trees and exits
+# non-zero on any stale pin. Runs from the repo root, so a stale pin
+# fails make test instead of shipping silently.
+check-sync:
+	tools/check_sync_hashes.sh
 
 score:
 	$(PYTHON) -m ec8abench.cli score

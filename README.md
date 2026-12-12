@@ -157,6 +157,14 @@ The full definitions are in `docs/SCORING_SPEC.md`. In short:
 
 ## Test
 
+    make test
+
+`make test` runs the unit tests and then `make check-c3`, `make check-c4`,
+`make check-scores` and `make check-sync`. The `make check-sync` step runs
+`tools/check_sync_hashes.sh` from the repository root and re-checks the 31
+evidence files pinned in `docs/evidence/T862_SHA_MANIFEST.md` in both records
+trees, so a stale pin fails the test run instead of shipping silently.
+
     python -m unittest discover -s tests
 
 45 tests, standard library only. Ten image-byte checks skip unless the
