@@ -1,11 +1,12 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores check-c3 check-c4
+.PHONY: test score verify wheel clean scores check-scores check-c3 check-c4 check-trees
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(MAKE) check-c3
 	$(MAKE) check-c4
+	$(MAKE) check-trees
 
 # T844: one C3 verdict per sentinel3 file. Iterates the 20 base records
 # and every .label.json sibling, prints one line per file, and exits
@@ -25,6 +26,16 @@ check-c3:
 # committed tree and is wired into make test beside check-c3.
 check-c4:
 	$(PYTHON) tools/check_c4.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR))
+
+# T874: byte-for-byte guard on the two record trees. Compares every
+# shared filename in docs/evidence/records and docs/evidence/records-full,
+# prints one line per file plus a SUMMARY line, treats LABELS.md as the
+# single named records-only file, and exits non-zero when a shared file
+# differs or a file appears in only one tree without being whitelisted.
+# RECORDS_DIR and RECORDS_FULL_DIR override the defaults.
+RECORDS_FULL_DIR ?=
+check-trees:
+	$(PYTHON) tools/check_trees.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR)) $(if $(RECORDS_FULL_DIR),--records-full-dir $(RECORDS_FULL_DIR))
 
 score:
 	$(PYTHON) -m ec8abench.cli score
