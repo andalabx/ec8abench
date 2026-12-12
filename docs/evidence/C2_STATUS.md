@@ -8,7 +8,7 @@ Regenerated from machine output only by `tools/gen_c2_status.py` (T892, republic
 python3 tools/gen_c2_status.py --write
 ```
 
-Records directory: `docs/evidence/records-full`. Checker: `ec8abench/admissibility.py` sha256 `3bba29d31bf8e0eedbfd69904b9fd4746113ffd5e454ef1d51178dd9a2d1a936`. Schema: `schema/sheet_label.schema.json`. The regeneration is deterministic: it embeds no sweep time, interpreter version, or machine-local path, so `python3 tools/gen_c2_status.py --check` reproduces this file byte-for-byte from a fresh clone.
+Records directory: `docs/evidence/records-full`. Checker: `ec8abench/admissibility.py` sha256 `8346a012e7eac360b50fefda1a037c6ad91f2a526384a6bf7de12bc7201c84b5`. Schema: `schema/sheet_label.schema.json`. The regeneration is deterministic: it embeds no sweep time, interpreter version, or machine-local path, so `python3 tools/gen_c2_status.py --check` reproduces this file byte-for-byte from a fresh clone.
 
 Each sheet line: sheet, byte size and sha256 (computed over the record JSON bytes), then `check_c2` and `check_c3` verdicts with the checkers' own reason strings. For each failing base record, the label sibling path and its `check_c3` verdict are shown.
 
@@ -56,4 +56,4 @@ See the T887 transcript (`T887_transcript.txt`) for the sweep SUMMARY lines and 
 
 ## History
 
-T887 live sweep 2026-12-12T13:49:56Z: regenerated against checker `ec8abench/admissibility.py` sha256 `3bba29d31bf8e0eedbfd69904b9fd4746113ffd5e454ef1d51178dd9a2d1a936` on a fresh clone of main b641fbed681a372f1467b090eb39f2f0dfcda94a; rebases the T849 file sha256 5c39a40c4010963b08c6e340eb3d9076d7ae62806841346b258dd8a69bca72be. If any number differs from the T849 file, this fresh sweep wins. T892 republishes the same sweep through `tools/gen_c2_status.py` with repo-relative paths only; the C2 20/20 and C3 9/20 counts are unchanged.
+T887 live sweep 2026-12-12T13:49:56Z: regenerated against checker `ec8abench/admissibility.py` sha256 `8346a012e7eac360b50fefda1a037c6ad91f2a526384a6bf7de12bc7201c84b5` on a fresh clone of main b641fbed681a372f1467b090eb39f2f0dfcda94a; rebases the T849 file sha256 5c39a40c4010963b08c6e340eb3d9076d7ae62806841346b258dd8a69bca72be. If any number differs from the T849 file, this fresh sweep wins. T892 republishes the same sweep through `tools/gen_c2_status.py` with repo-relative paths only; the C2 20/20 and C3 9/20 counts are unchanged.

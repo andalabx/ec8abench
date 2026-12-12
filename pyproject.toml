@@ -43,4 +43,4 @@ packages = ["ec8abench"]
 include-package-data = true
 
 [tool.setuptools.package-data]
-ec8abench = ["data/*.jsonl", "data/*.json"]
+ec8abench = ["data/*.jsonl", "data/*.json", "schema/*.json"]

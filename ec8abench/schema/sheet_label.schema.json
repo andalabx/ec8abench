@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://naijaocr.ng/schema/sheet_label.schema.json",
+  "title": "NaijaOCR-Bench sheet label",
+  "description": "One labelled result sheet. Values, states and boxes are the annotation; checks and status are derived from them. Published under CC-BY-4.0.",
+  "type": "object",
+  "required": [
+    "label_version", "sheet_id", "created_at", "image", "context", "quality",
+    "fields", "rows", "checks", "status", "annotations"
+  ],
+  "properties": {
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Basename of the local image file under the manifest's image directory. C1p and C4 resolve bytes through it; the record's image.sha256 must equal the file's hash."
+    },
+    "form_read": {
+      "type": "object",
+      "description": "Evidence that the page itself was read: the form code in the printed box, whether the header was identified, whether filled rows were observed, and when the reading happened. T360 record contract, admitted to the published schema by T390.",
+      "required": [
+        "form_code",
+        "header_identified",
+        "rows_filled_observed",
+        "read_at"
+      ],
+      "properties": {
+        "form_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "header_identified": {
+          "type": "boolean"
+        },
+        "rows_filled_observed": {
+          "type": "boolean"
+        },
+        "read_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "label_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "sheet_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "image": {
+      "type": "object",
+      "required": ["sha256", "width", "height", "source_id"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "phash": {"type": "string", "pattern": "^[0-9a-f]{8,32}$"},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "mime": {"enum": ["image/jpeg", "image/png", "image/tiff", "image/webp"]},
+        "source_id": {"enum": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]},
+        "source_ref": {"type": "string"},
+        "retrieved_at": {"type": "string", "format": "date-time"},
+        "redactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["region", "reason"],
+            "properties": {
+              "region": {"$ref": "#/$defs/bbox"},
+              "reason": {"enum": ["presiding_officer_name", "signature", "telephone", "other_personal_data"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "required": ["election", "state", "pu_code", "form_code", "form_era", "party_count_observed"],
+      "properties": {
+        "election": {
+          "description": "Election id. It must name a member of the governed list in $defs/elections, which carries the state, date and form type behind the name. This enum is that list's id set and tests/test_election_enum.py fails if the two drift.",
+          "enum": [
+            "presidential_2023",
+            "governorship_ekiti_2022",
+            "governorship_osun_2022",
+            "mock_2023_02_04",
+            "synthetic",
+            "governorship_osun_2026"
+          ]
+        },
+        "state": {"type": "string"},
+        "lga": {"type": "string"},
+        "ward": {"type": "string"},
+        "pu_code": {"type": "string"},
+        "form_code": {"type": "string"},
+        "form_era": {"enum": ["E1_2022_governorship", "E2_2023_general", "E3_mock_training"]},
+        "party_count_observed": {"type": "integer", "minimum": 1, "maximum": 40},
+        "revision_marker": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "required": ["band"],
+      "properties": {
+        "band": {"enum": ["sharp", "blurry", "rotated", "low_light", "cropped"]},
+        "rotation_deg": {"type": "number"},
+        "laplacian_variance": {"type": "number", "minimum": 0},
+        "mean_luminance": {"type": "number", "minimum": 0, "maximum": 255},
+        "clipped_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "crop_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "occlusions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "fields": {
+      "type": "object",
+      "required": ["accredited_voters", "total_valid", "rejected", "total_cast"],
+      "additionalProperties": false,
+      "properties": {
+        "accredited_voters": {"$ref": "#/$defs/field"},
+        "total_valid": {"$ref": "#/$defs/field"},
+        "rejected": {"$ref": "#/$defs/field"},
+        "total_cast": {"$ref": "#/$defs/field"}
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["position", "party", "votes", "state"],
+        "description": "One party row. A transcribed row (state PRESENT) must carry its box, because C2 admits no value without a location on the page.",
+        "properties": {
+          "position": {"type": "integer", "minimum": 1},
+          "party": {"type": "string", "pattern": "^[A-Z0-9+&.#-]{1,12}$"},
+          "party_printed": {"type": "string"},
+          "votes": {"type": ["integer", "null"], "minimum": 0},
+          "state": {"enum": ["PRESENT", "UNREAD", "ABSENT", "CONFLICT"]},
+          "bbox": {"$ref": "#/$defs/bbox"},
+          "ink": {"enum": ["print", "hand", "mixed"]},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {"required": ["state"], "properties": {"state": {"const": "PRESENT"}}},
+            "then": {"required": ["votes", "bbox"]}
+          }
+        ]
+      }
+    },
+    "checks": {
+      "type": "object",
+      "required": ["rows_sum_matches_total_valid", "valid_plus_rejected_matches_cast", "cast_within_accredited"],
+      "properties": {
+        "rows_sum_matches_total_valid": {"type": ["boolean", "null"]},
+        "valid_plus_rejected_matches_cast": {"type": ["boolean", "null"]},
+        "cast_within_accredited": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "status": {"enum": ["COMPLETE", "INCOMPLETE", "ARITHMETIC_FAIL"]},
+    "annotations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["annotator_id", "pass", "started_at", "finished_at", "minutes", "tool_version"],
+        "properties": {
+          "annotator_id": {"type": "string"},
+          "pass": {"enum": [1, 2]},
+          "started_at": {"type": "string", "format": "date-time"},
+          "finished_at": {"type": "string", "format": "date-time"},
+          "minutes": {"type": "number", "minimum": 0},
+          "tool_version": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "double_annotated": {"type": "boolean"},
+    "adjudication": {
+      "type": "object",
+      "properties": {
+        "required": {"type": "boolean"},
+        "adjudicator_id": {"type": ["string", "null"]},
+        "decided_at": {"type": ["string", "null"], "format": "date-time"},
+        "final_source": {"enum": ["pass1", "pass2", "adjudicated", null]},
+        "disagreements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "pass1", "pass2", "resolution"],
+            "properties": {
+              "item": {"type": "string"},
+              "pass1": {"type": ["integer", "string", "null"]},
+              "pass2": {"type": ["integer", "string", "null"]},
+              "resolution": {"type": ["integer", "string", "null"]},
+              "reason": {"enum": ["digit_confusion", "illegible", "field_boundary", "party_mapping", "arithmetic", "rule_ambiguity", "annotator_error"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {"enum": ["recompress", "rephotograph", "crop", "splice", "rotate", "shadow"]},
+          "params": {"type": "object"},
+          "donor_sheet_id": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "description": "x, y, width, height in original image pixels, top-left origin.",
+      "items": {"type": "integer", "minimum": 0},
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "election": {
+      "title": "Governed election member",
+      "description": "One entry in the governed election list at $defs/elections. Every member carries the election id, the state whose ballot it is, the poll date and the form type printed on the sheet. state is null only where the ballot is not confined to one state; date is null only for synthetic material, which was never polled.",
+      "type": "object",
+      "required": ["id", "state", "date", "form_type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,39}$"},
+        "state": {"type": ["string", "null"], "minLength": 2},
+        "date": {"type": ["string", "null"], "format": "date"},
+        "form_type": {"type": "string", "pattern": "^EC8A(\\([0-9]+\\))?$"}
+      }
+    },
+    "elections": {
+      "title": "Governed election list",
+      "description": "The authoritative list of elections a label may name. context.election carries one of these ids and nothing else, so the value is a reference into a governed list rather than free text. Each member is pinned below with its four fields: id, state, date, form_type. Adding a member means adding a const block here and its id to the context.election enum in the same commit; tests/test_election_enum.py fails if the two disagree.",
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {"const": {"id": "presidential_2023", "state": null, "date": "2023-02-25", "form_type": "EC8A"}},
+          {"const": {"id": "governorship_ekiti_2022", "state": "Ekiti", "date": "2022-06-18", "form_type": "EC8A"}},
+          {"const": {"id": "governorship_osun_2022", "state": "Osun", "date": "2022-07-16", "form_type": "EC8A"}},
+          {"const": {"id": "mock_2023_02_04", "state": null, "date": "2023-02-04", "form_type": "EC8A"}},
+          {"const": {"id": "synthetic", "state": null, "date": null, "form_type": "EC8A"}},
+          {"const": {"id": "governorship_osun_2026", "state": "Osun", "date": "2026-08-15", "form_type": "EC8A"}}
+        ]
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["value", "state"],
+      "properties": {
+        "value": {"type": ["integer", "null"], "minimum": 0},
+        "value_words": {"type": ["string", "null"]},
+        "state": {"enum": ["PRESENT", "UNREAD", "ABSENT", "CONFLICT"]},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "ink": {"enum": ["print", "hand", "mixed"]},
+        "figure_word_agreement": {"type": ["boolean", "null"]},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"const": "PRESENT"}}},
+          "then": {"required": ["value", "bbox"], "properties": {"value": {"type": "integer"}}}
+        },
+        {
+          "if": {"properties": {"state": {"enum": ["UNREAD", "ABSENT"]}}},
+          "then": {"properties": {"value": {"const": null}}}
+        }
+      ]
+    }
+  }
+}

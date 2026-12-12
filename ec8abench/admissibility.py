@@ -88,7 +88,27 @@ __all__ = [
     "main",
 ]
 
-DEFAULT_SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "sheet_label.schema.json"
+def _default_schema_path() -> Path:
+    """Resolve the bundled schema, keeping the source-tree path as a fallback.
+
+    The schema ships inside the ``ec8abench`` package at
+    ``schema/sheet_label.schema.json`` so an installed wheel can validate
+    without a source checkout. ``importlib.resources`` is the primary
+    resolution; the repository-root ``schema/`` tree is kept as a fallback
+    for a checkout that predates the bundled copy.
+    """
+    try:
+        from importlib import resources
+
+        bundled = resources.files(__package__ or "ec8abench") / "schema" / "sheet_label.schema.json"
+        if bundled.is_file():
+            return Path(str(bundled))
+    except Exception:  # pragma: no cover - importlib.resources is stdlib on py39+
+        pass
+    return Path(__file__).resolve().parent.parent / "schema" / "sheet_label.schema.json"
+
+
+DEFAULT_SCHEMA = _default_schema_path()
 
 LABEL_KEYS = (
     "label_version", "created_at", "image", "quality", "fields",
