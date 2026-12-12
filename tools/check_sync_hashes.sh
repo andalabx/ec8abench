@@ -4,7 +4,7 @@
 # Hashes each file in docs/evidence/records and the same filename in
 # docs/evidence/records-full against the manifest pins. Exits 1 on any mismatch.
 set -u
-REPO="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
+REPO="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 MANIFEST="$REPO/docs/evidence/T862_SHA_MANIFEST.md"
 fail=0; count=0
 while IFS='|' read -r _ n path sha size fam _rest; do
