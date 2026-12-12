@@ -1,8 +1,23 @@
-# Development dependencies for building distributions with `make wheel`.
+# Development dependencies for `make wheel` and `make test` on a clean host.
 #
 # `make wheel` runs `python3 -m build --wheel --sdist`, so the build package
-# is the only tool that target needs. The build backend declared in
+# is the tool that target needs. The build backend declared in
 # pyproject.toml (setuptools>=77) is fetched into an isolated build
 # environment by build itself and does not need to be installed here.
-# Pinned exactly so a clean host reproduces the recorded build version.
+#
+# `make test` runs the unittest suite plus `make check-c3`, `make
+# check-c4`, `make check-trees` and `make check-scores`. check-c3
+# validates records with jsonschema (ec8abench/admissibility.py raises
+# "jsonschema is required for C3" when it is absent), and the image-byte
+# checks import Pillow. jsonschema and Pillow are the packages declared
+# as the `test` extra in pyproject.toml. They are pinned here so a clean
+# host reproduces the recorded versions.
+#
+# Pillow 11.3.0 and jsonschema 4.25.1 are the newest pins in this set
+# that install on every Python the project declares (>=3.9): Pillow
+# 11.3.0 ships cp39 to cp314 wheels and jsonschema 4.25.1 requires
+# Python >=3.9, whereas Pillow 13 needs >=3.11 and jsonschema 4.26
+# needs >=3.10. Each line is pinned exactly for reproducibility.
 build==1.6.1
+jsonschema==4.25.1
+Pillow==11.3.0

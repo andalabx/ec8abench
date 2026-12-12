@@ -23,18 +23,22 @@ runtime.
 
 ## Development
 
-`make wheel` builds the wheel and the sdist with `python3 -m build`, so a
-clean host needs the build package first. Install it from the pinned
-development requirements, then run the wheel target:
+`requirements-dev.txt` covers `make test` as well as `make wheel`. Install
+it from a clean venv, then run either target:
 
     pip install -r requirements-dev.txt
+    make test
     make wheel
 
 The first command installs `build==1.6.1`, the version recorded for the
-T876 proof. The second command writes both distributions to `dist/`. The
-build backend in `pyproject.toml` (`setuptools>=77`) is fetched into an
-isolated build environment by `build` itself, so it is not listed in
-`requirements-dev.txt`.
+T876 proof, plus the `jsonschema` and `Pillow` pins that `make test`
+needs. `make test` runs the unittest suite and then `check-c3`,
+`check-c4`, `check-trees` and `check-scores`; `check-c3` fails without
+`jsonschema`, so a file with only `build` in it cannot run `make test`
+on a clean host. The `make wheel` command writes both distributions to
+`dist/`. The build backend in `pyproject.toml` (`setuptools>=77`) is
+fetched into an isolated build environment by `build` itself, so it is
+not listed in `requirements-dev.txt`.
 
 ## Score the 20 fixtures
 
