@@ -1,9 +1,19 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores
+.PHONY: test score verify wheel clean scores check-scores check-c3
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+	$(MAKE) check-c3
+
+# T844: one C3 verdict per sentinel3 file. Iterates the 20 base records
+# and every .label.json sibling, prints one line per file, and exits
+# non-zero when a canonical artifact (a label sibling, or a base record
+# that passes C3 itself) fails C3 or is stale against its base record.
+# RECORDS_DIR overrides the default bench records directory.
+RECORDS_DIR ?=
+check-c3:
+	$(PYTHON) tools/check_c3.py $(if $(RECORDS_DIR),--records-dir $(RECORDS_DIR))
 
 score:
 	$(PYTHON) -m ec8abench.cli score
