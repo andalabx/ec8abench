@@ -1,0 +1,46 @@
+T879 evidence tools hardening 2026-12-12T13:46:03Z base=40f6dbf
+Scope: tools/check_c3.py, tools/check_c4.py, tools/check_sync_hashes.sh with --records-dir fixtures
+
+TRANSCRIPT 1: read-only (a) - before/after sha256 identical, tree=fixture records and docs/evidence/records
+[fixture-records] files=4 check_c3_exit=0 check_c4_exit=0 sha256_identical=True
+-- fixture before hashes --
+SENT3-01.json  c66d5e3b7b42dbe25442d813eeea436ec62642b167b28fbea7a32f85e44bf0de
+SENT3-02.json  fe03b382113695614cce6bab13231fb091a21932fe8f7d2fa5bb24bcb6debc37
+SENT3-05.json  2743fb3f322964618c6d8f31169796b4b1be8cde3706e5c9ed30d64dd02d2988
+SENT3-05.label.json  ce51d20a84415bb160bfda5d1ce55753475a68e432a14b7423738b9b4ff05424
+-- fixture after hashes --
+SENT3-01.json  c66d5e3b7b42dbe25442d813eeea436ec62642b167b28fbea7a32f85e44bf0de
+SENT3-02.json  fe03b382113695614cce6bab13231fb091a21932fe8f7d2fa5bb24bcb6debc37
+SENT3-05.json  2743fb3f322964618c6d8f31169796b4b1be8cde3706e5c9ed30d64dd02d2988
+SENT3-05.label.json  ce51d20a84415bb160bfda5d1ce55753475a68e432a14b7423738b9b4ff05424
+-- check_c3 tail: PASS 3/3 canonical artifacts pass C3
+-- check_c4 tail: PASS 3/3 sheets clean
+[repo records] files=32 check_c3_exit=0 check_c4_exit=0 sha256_identical=True
+-- records tree identical after both runs: True (32 files)
+[sync_hashes default] exit=0 records_identical=True records_full_identical=True last=RESULT PASS all 31 files match their pinned sha256 in both trees
+sync_hashes --records-dir fixture (hash check only, missing manifest rows expected) exit=1 fixture_identical=True (verified: fixture hashes unchanged after the run, same 4 hashes as TRANSCRIPT 1)
+
+TRANSCRIPT 2: symlink escape (b) - symlink inside records dir pointing outside tree
+fixture: /home/rivest/work/t879-fixture-records/SENT3-99.json -> /home/rivest/work/t879-outside/SENT3-99.json content={"sheet_id": "SENT3-99", "rows": [{"position": 9, "party": "ZZZ"}]}
+check_c3 exit=2 outside_content_read=False out: check-c3: error: refusing to follow symlink inside records directory: /home/rivest/work/t879-fixture-records/SENT3-99.json
+check_c3 traceback=False
+check_c4 exit=2 outside_content_read=False out: check-c4: error: refusing to follow symlink inside records directory: /home/rivest/work/t879-fixture-records/SENT3-99.json
+check_c4 traceback=False
+check_sync_hashes exit=2 outside_content_read=False out: check-sync-hashes: error: refusing to follow symlink inside records directory: /home/rivest/work/t879-fixture-records/SENT3-99.json
+check_sync_hashes traceback=False
+symlink removed; fixture files now ['SENT3-01.json', 'SENT3-02.json', 'SENT3-05.json', 'SENT3-05.label.json']
+
+TRANSCRIPT 3: bad --records-dir (c) - file, missing path, /etc each exit non-zero, one clean error line, no traceback
+check_c3 file=/home/rivest/work/t879-fixture-records/SENT3-01.json exit=2 lines=1 traceback=False :: check-c3: error: records directory is not a directory: /home/rivest/work/t879-fixture-records/SENT3-01.json
+check_c3 missing=/home/rivest/work/t879-fixture-records/no-such-dir exit=2 lines=1 traceback=False :: check-c3: error: records directory does not exist: /home/rivest/work/t879-fixture-records/no-such-dir
+check_c3 etc=/etc exit=2 lines=1 traceback=False :: check-c3: error: no .json records found in records directory: /etc
+check_c4 file=/home/rivest/work/t879-fixture-records/SENT3-01.json exit=2 lines=1 traceback=False :: check-c4: error: records directory is not a directory: /home/rivest/work/t879-fixture-records/SENT3-01.json
+check_c4 missing=/home/rivest/work/t879-fixture-records/no-such-dir exit=2 lines=1 traceback=False :: check-c4: error: records directory does not exist: /home/rivest/work/t879-fixture-records/no-such-dir
+check_c4 etc=/etc exit=2 lines=1 traceback=False :: check-c4: error: no .json records found in records directory: /etc
+check_sync_hashes file=/home/rivest/work/t879-fixture-records/SENT3-01.json exit=2 lines=1 traceback=False :: check-sync-hashes: error: records directory is not a directory: /home/rivest/work/t879-fixture-records/SENT3-01.json
+check_sync_hashes missing=/home/rivest/work/t879-fixture-records/no-such-dir exit=2 lines=1 traceback=False :: check-sync-hashes: error: records directory does not exist: /home/rivest/work/t879-fixture-records/no-such-dir
+check_sync_hashes etc=/etc exit=2 lines=1 traceback=False :: check-sync-hashes: error: no .json records found in records directory: /etc
+
+VERDICT
+(a) read-only: PASS. Every before/after sha256 comparison above is identical, including docs/evidence/records (32 files), records-full, and the fixture tree. (b) symlink escape: PASS. All three tools exit 2, name SENT3-99.json as a refused symlink, print no outside content, and show no traceback. (c) bad --records-dir: PASS. File, missing path, and /etc each exit 2 with exactly one clean error line and no traceback for all three tools.
+Fixes in this commit: check_c3.py and check_c4.py refuse a symlinked or non-directory or missing --records-dir, refuse any symlinked .json inside it or resolving outside it, refuse an empty (no-.json) tree such as /etc, and print one stderr error line with exit 2 (check_c4 no longer accepts a single file). check_sync_hashes.sh gains --records-dir validation with the same refusals and one-line errors, and validates REPO_DIR/manifest before reading. Tests: tests/test_t879_tools_hardening.py.

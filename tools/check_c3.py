@@ -116,12 +116,38 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     records = Path(args.records_dir)
+    if records.is_symlink():
+        print(f"check-c3: error: records directory is a symlink, refusing to follow it: {records}", file=sys.stderr)
+        return 2
+    if not records.exists():
+        print(f"check-c3: error: records directory does not exist: {records}", file=sys.stderr)
+        return 2
     if not records.is_dir():
-        print(f"check-c3: records directory does not exist: {records}")
-        print("check-c3: pass --records-dir <path>, RECORDS_DIR=<path> to make check-c3, or set EC8ABENCH_RECORDS_DIR")
+        print(f"check-c3: error: records directory is not a directory: {records}", file=sys.stderr)
+        return 2
+    try:
+        records_resolved = records.resolve(strict=True)
+    except OSError as exc:
+        print(f"check-c3: error: cannot resolve records directory {records}: {exc}", file=sys.stderr)
         return 2
 
-    paths = sorted(records.glob("*.json"))
+    paths = []
+    for path in sorted(records.glob("*.json")):
+        if path.is_symlink():
+            print(f"check-c3: error: refusing to follow symlink inside records directory: {path}", file=sys.stderr)
+            return 2
+        try:
+            resolved = path.resolve(strict=True)
+        except OSError as exc:
+            print(f"check-c3: error: cannot resolve {path}: {exc}", file=sys.stderr)
+            return 2
+        if records_resolved not in resolved.parents:
+            print(f"check-c3: error: refusing to follow path outside records directory: {path} -> {resolved}", file=sys.stderr)
+            return 2
+        paths.append(path)
+    if not paths:
+        print(f"check-c3: error: no .json records found in records directory: {records}", file=sys.stderr)
+        return 2
     base_count = 0
     label_count = 0
     canonical = 0
@@ -140,6 +166,9 @@ def main(argv=None):
         if is_label:
             stem = path.name[: -len(".label.json")]
             base_path = records / f"{stem}.json"
+            if base_path.is_symlink():
+                print(f"check-c3: error: refusing to follow symlink inside records directory: {base_path}", file=sys.stderr)
+                return 2
             if not base_path.is_file():
                 stale = f"stale: no base record {stem}.json beside it"
                 failed = True

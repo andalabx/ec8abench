@@ -14,14 +14,13 @@ reads files; it never writes to the records directory.
 The default records directory is the committed tree
 (docs/evidence/records in this repository), so `make check-c4` works
 on a clean clone with no machine-local bench path. Pass
---records-dir (or a single .json file) to check another directory,
+--records-dir to check another directory,
 for example the pre-fix label in a records-full evidence copy.
 
 Run it alone:
 
     make check-c4
     make check-c4 RECORDS_DIR=/path/to/records
-    python3 tools/check_c4.py --records-dir /path/to/SENT3-19.label.json
 """
 
 from __future__ import annotations
@@ -86,23 +85,42 @@ def main(argv=None):
     parser.add_argument(
         "--records-dir",
         default=os.environ.get("EC8ABENCH_RECORDS_DIR", str(DEFAULT_RECORDS)),
-        help="directory holding SENT3-NN.json records and .label.json siblings, "
-        "or a single .json file (default: committed docs/evidence/records)",
+        help="directory holding SENT3-NN.json records and .label.json siblings "
+        "(default: committed docs/evidence/records)",
     )
     args = parser.parse_args(argv)
 
     target = Path(args.records_dir)
-    if target.is_file():
-        paths = [target]
-    elif target.is_dir():
-        paths = sorted(target.glob("*.json"))
-        # The committed LABELS.md sibling and any non-record JSON are
-        # still counted as files only when they look like records; in
-        # practice the records directories holding SENT3 files contain
-        # no other .json, so globbing *.json is the record set.
-    else:
-        print(f"check-c4: records path does not exist: {target}")
-        print("check-c4: pass RECORDS_DIR=<path> or set EC8ABENCH_RECORDS_DIR")
+    if target.is_symlink():
+        print(f"check-c4: error: records directory is a symlink, refusing to follow it: {target}", file=sys.stderr)
+        return 2
+    if not target.exists():
+        print(f"check-c4: error: records directory does not exist: {target}", file=sys.stderr)
+        return 2
+    if not target.is_dir():
+        print(f"check-c4: error: records directory is not a directory: {target}", file=sys.stderr)
+        return 2
+    try:
+        target_resolved = target.resolve(strict=True)
+    except OSError as exc:
+        print(f"check-c4: error: cannot resolve records directory {target}: {exc}", file=sys.stderr)
+        return 2
+    paths = []
+    for path in sorted(target.glob("*.json")):
+        if path.is_symlink():
+            print(f"check-c4: error: refusing to follow symlink inside records directory: {path}", file=sys.stderr)
+            return 2
+        try:
+            resolved = path.resolve(strict=True)
+        except OSError as exc:
+            print(f"check-c4: error: cannot resolve {path}: {exc}", file=sys.stderr)
+            return 2
+        if target_resolved not in resolved.parents:
+            print(f"check-c4: error: refusing to follow path outside records directory: {path} -> {resolved}", file=sys.stderr)
+            return 2
+        paths.append(path)
+    if not paths:
+        print(f"check-c4: error: no .json records found in records directory: {target}", file=sys.stderr)
         return 2
 
     sheets = {}
