@@ -222,6 +222,11 @@ are quoted from a real run:
     schema/               sheet label JSON Schema
     docs/SCORING_SPEC.md  metric definitions
     tests/                unit tests
+    tools/                check scripts make test runs
+    docs/evidence/records/ 31 synced evidence files, plus LABELS.md
+    docs/evidence/records-full/ 31 synced evidence files; check-c3 reads this tree by default
+    Makefile              make test and wheel targets
+    requirements-dev.txt  pinned development installs make test and make wheel need
 
 ## Citation
 
