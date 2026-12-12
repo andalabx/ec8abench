@@ -164,16 +164,21 @@ The full definitions are in `docs/SCORING_SPEC.md`. In short:
 
     make test
 
-`make test` runs the unit tests and then `make check-c3`, `make check-c4`,
-`make check-scores` and `make check-sync`. The `make check-sync` step runs
-`tools/check_sync_hashes.sh` from the repository root and re-checks the 31
-evidence files pinned in `docs/evidence/T862_SHA_MANIFEST.md` in both records
-trees, so a stale pin fails the test run instead of shipping silently.
+`make test` runs seven steps in the order the Makefile defines them. The
+first step runs `python3 -m unittest discover -s tests -v`. The second step
+runs `make check-c3`. The third step runs `make check-c3-full`. The fourth
+step runs `make check-c4`. The fifth step runs `make check-trees`. The sixth
+step runs `make check-scores`. The seventh step runs `make check-sync`. The
+`make check-sync` step runs `tools/check_sync_hashes.sh` from the repository
+root and re-checks the 31 evidence files pinned in
+`docs/evidence/T862_SHA_MANIFEST.md` in both records trees, so a stale pin
+fails the test run instead of shipping silently.
 
-    python -m unittest discover -s tests
+    python3 -m unittest discover -s tests
 
-45 tests, standard library only. Ten image-byte checks skip unless the
-optional extra is installed:
+The unit test count is whatever `make test` prints, and this README does not
+state a literal count. Ten image-byte checks skip unless the optional extra
+is installed:
 
     pip install "ec8abench[test] @ git+https://github.com/andalabx/ec8abench"
 
