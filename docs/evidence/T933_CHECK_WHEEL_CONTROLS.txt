@@ -1,0 +1,26 @@
+T933 check-wheel evidence
+Base measured: main 0b4525d (landed on d0d490c)
+
+Green (make PYTHON=python3.12 check-wheel): exit 0
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/.hermes/cache/scratch/ec8abench-check-wheel.3bRZP7/venv/lib/python3.12/site-packages/ec8abench/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+PASS 20/20 canonical artifacts pass C3
+installed schema OK: /home/pierce/.hermes/cache/scratch/ec8abench-check-wheel.3bRZP7/venv/lib/python3.12/site-packages/ec8abench/schema/sheet_label.schema.json
+check-wheel PASS: wheel installed in fresh venv, check_c3 ran, schema/sheet_label.schema.json ships
+
+Red control: temp copy /home/pierce/work/ec8abench-t933-red with
+pyproject.toml package-data changed from
+  ec8abench = ["data/*.jsonl", "data/*.json", "schema/*.json"]
+to
+  ec8abench = ["data/*.jsonl", "data/*.json"]
+Note: MANIFEST.in global-include alone still ships the schema into the
+wheel, so check-wheel also guards the pyproject package-data declaration
+for schema/*.json and names schema/sheet_label.schema.json on failure.
+Exit: 2 (make Error 1)
+FAIL missing package-data for ec8abench/schema/sheet_label.schema.json (schema/sheet_label.schema.json): pyproject.toml must declare schema/*.json in [tool.setuptools.package-data]
+make: *** [Makefile:121: check-wheel] Error 1
+
+Full logs: /home/pierce/work/evidence_t933/check-wheel-green.log
+           /home/pierce/work/evidence_t933/check-wheel-red.log
+           /home/pierce/work/evidence_t933/make-test-land.log

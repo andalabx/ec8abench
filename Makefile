@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync check-labelkeys
+.PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync check-labelkeys check-wheel
 
 # T912: every check below also runs from an installed wheel as
 # python3 -m ec8abench.checks.<module> (check_c3, check_c4,
@@ -19,6 +19,7 @@ test:
 	$(MAKE) check-labelkeys
 	$(MAKE) check-scores
 	$(MAKE) check-sync
+	$(MAKE) check-wheel
 
 # T844: one C3 verdict per sentinel3 file. Iterates the 20 base records
 # and every .label.json sibling, prints one line per file, and exits
@@ -109,3 +110,32 @@ wheel:
 clean:
 	rm -rf build dist *.egg-info report.json
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+# T933: build sdist and wheel into a temp dir, install the wheel into a
+# fresh venv outside the repo, and run the packaged checks there. This
+# proves ec8abench/checks and schema/sheet_label.schema.json actually
+# ship, unlike tests/test_wheel_checks.py which imports the checkout.
+# The pyproject guard names schema/sheet_label.schema.json if the
+# package-data declaration is dropped (MANIFEST.in alone must not mask it).
+check-wheel:
+	@set -eu; \
+	ROOT=$$(pwd); \
+	TMP=$$(mktemp -d "$${TMPDIR:-/tmp}/ec8abench-check-wheel.XXXXXX"); \
+	trap 'rm -rf "$$TMP"' EXIT INT TERM; \
+	RECORDS_SRC="$(RECORDS_FULL_DIR)"; \
+	if [ -z "$$RECORDS_SRC" ]; then RECORDS_SRC="docs/evidence/records-full"; fi; \
+	case "$$RECORDS_SRC" in /*) ;; *) RECORDS_SRC="$$ROOT/$$RECORDS_SRC" ;; esac; \
+	cp -a "$$RECORDS_SRC" "$$TMP/records"; \
+	grep -Fq 'schema/*.json' "$$ROOT/pyproject.toml" || { echo "FAIL missing package-data for ec8abench/schema/sheet_label.schema.json (schema/sheet_label.schema.json): pyproject.toml must declare schema/*.json in [tool.setuptools.package-data]" >&2; exit 1; }; \
+	"$(PYTHON)" -m venv "$$TMP/venv"; \
+	VENV_PY="$$TMP/venv/bin/python3"; \
+	"$$VENV_PY" -m pip install -q --no-cache-dir build pillow jsonschema; \
+	"$$VENV_PY" -m build --sdist --wheel --outdir "$$TMP/dist" "$$ROOT"; \
+	WHEEL=$$(ls "$$TMP"/dist/*.whl); \
+	"$$VENV_PY" -m pip install -q --no-cache-dir "$$WHEEL"; \
+	mkdir -p "$$TMP/outside"; \
+	cd "$$TMP/outside"; \
+	PATH="$$TMP/venv/bin:$$PATH" python3 -c 'import sys; print("check-wheel python3:", sys.executable)'; \
+	PATH="$$TMP/venv/bin:$$PATH" python3 -m ec8abench.checks.check_c3 --records-dir "$$TMP/records" || { echo "FAIL running python3 -m ec8abench.checks.check_c3 --records-dir <copy> from installed wheel" >&2; exit 1; }; \
+	{ PATH="$$TMP/venv/bin:$$PATH" python3 -c 'from importlib import resources; p=resources.files("ec8abench").joinpath("schema/sheet_label.schema.json"); assert p.is_file(), "missing installed file: ec8abench/schema/sheet_label.schema.json (schema/sheet_label.schema.json)"; print("installed schema OK:", p)'; } || { echo "FAIL missing installed file: ec8abench/schema/sheet_label.schema.json (schema/sheet_label.schema.json)" >&2; exit 1; }; \
+	echo "check-wheel PASS: wheel installed in fresh venv, check_c3 ran, schema/sheet_label.schema.json ships"
