@@ -27,11 +27,16 @@ so the committed notes stay clean.
 
 The default trees are docs/evidence/records-full (committed here) and
 labels/sentinel3/records (the bench-repo tree this repo publishes
-from). A tree that does not exist on this host is skipped with a
-SKIP line, so a fresh clone still asserts everything it ships. Pass
---records-full-dir / --labels-dir, LABELS_DIR / RECORDS_FULL_DIR, or
-positional dirs to override, as the red control does. The script only
-reads files; it never writes to the trees.
+from). An explicitly passed --records-full-dir / --labels-dir or
+positional dir that does not exist is a refusal (exit 2 naming the
+directory), and a run that finds zero .label.json files anywhere is
+likewise a refusal (exit 2) rather than a vacuous pass. The one
+exception is the default labels tree absent on a fresh clone: it
+stays covered by the committed records-full siblings and is named in
+one REQUIRED-or-covered line. Pass --records-full-dir /
+--labels-dir, LABELS_DIR / RECORDS_FULL_DIR, or positional dirs to
+override, as the red control does. The script only reads files; it
+never writes to the trees.
 
 Run it alone:
 
@@ -314,25 +319,46 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
+    # Explicitness tracks provenance: a value from the command line or
+    # RECORDS_FULL_DIR / LABELS_DIR is REQUIRED (exit 2 when missing);
+    # the built-in defaults are covered when absent, but see the
+    # zero-file refusal below. Positional dirs are always explicit.
+    # The parser defaults already fold the env vars in, matching the
+    # patch semantics where env is explicit too.
+    explicit_records = args.records_full_dir is not None
+    explicit_labels = args.labels_dir is not None
+
+    covered = []
+    trees = []
     if args.dirs:
-        trees = [Path(d) for d in args.dirs]
+        trees = [(Path(d), True) for d in args.dirs]
     else:
-        trees = []
         first = args.records_full_dir or (str(DEFAULT_RECORDS_FULL) if DEFAULT_RECORDS_FULL else None)
         second = args.labels_dir or (str(DEFAULT_LABELS) if DEFAULT_LABELS else None)
         if first:
-            trees.append(Path(first))
+            trees.append((Path(first), explicit_records))
         if second:
-            trees.append(Path(second))
+            trees.append((Path(second), explicit_labels))
         if not trees:
             print("check-labelkeys: error: no tree given and no committed tree found (installed wheel); pass a positional DIR or --records-full-dir DIR", file=sys.stderr)
             return 2
 
+    # Refuse an explicitly named tree that cannot be read before any
+    # scanning. Exit 2 matches check_c3/check_c4/check_trees.
+    for tree, is_required in trees:
+        if is_required and not tree.is_dir():
+            print(
+                "check-labelkeys: error: required directory does not "
+                "exist: %s" % tree,
+                file=sys.stderr,
+            )
+            return 2
+
     files = 0
     hits_total = 0
-    for tree in trees:
+    for tree, is_required in trees:
         if not tree.is_dir():
-            print("SKIP %s (no such directory)" % tree)
+            covered.append(tree)
             continue
         for path in find_label_files(tree):
             files += 1
@@ -350,6 +376,23 @@ def main(argv=None):
                 )
             else:
                 print("%s keys=%d OK" % (path, count))
+
+    if covered:
+        for tree in covered:
+            print(
+                "REQUIRED-or-covered %s (no such directory; the %d "
+                "records-full siblings were checked instead)"
+                % (tree, files)
+            )
+
+    if files == 0:
+        checked = ", ".join(str(t) for t, _ in trees) or "(no trees)"
+        print(
+            "check-labelkeys: error: no .label.json files found in any "
+            "checked directory: %s" % checked,
+            file=sys.stderr,
+        )
+        return 2
 
     print("SUMMARY files=%d hits=%d" % (files, hits_total))
     return 1 if hits_total else 0
