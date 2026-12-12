@@ -1,0 +1,100 @@
+{
+ "sheet_id": "sentinel3/sheet_19",
+ "source_image": "labels/sentinel3/img/sheet_19.jpg",
+ "image_sha256": "026b8b29110cd50e3609f894512eb0b066ed48084051f73f399abf74f44cff50",
+ "image_size": [
+  3072,
+  4096
+ ],
+ "ticket": "T787",
+ "depth_behind": "T784",
+ "row_5": {
+  "position": 5,
+  "party": "ADP",
+  "votes": 1,
+  "state": "PRESENT",
+  "ink": "hand",
+  "bbox": [
+   896,
+   1888,
+   433,
+   77
+  ],
+  "note": "Position 5 cell measured from printed structure, never from ground truth. The IN FIGURES cell is bounded by the vertical rules x871-877 and x1356-1362 and by the horizontal rules measured in that column at y1842-1849 (top) and y1958-1966 (baseline). The fifth handwritten ink band in the column, y1889-1964, is this cell: the S/N and party columns read '5 ADP' across that band, with '4 ADC' above and '6 APC' below, so the band is position 5 and not a neighbour. Window x878-1355, y1850-1988 (478x139 px: the cell interior plus the rows under it, which prove the entry does not reach position 6). Tight box [896,1888,433,77]: 5865 mask px in 433x77, fill 0.176. FOUR-SIDES 0-INK PROOF, blue-ballpoint mask (B-R)>12 and (B-G)>8 and lum<185: left x895 over y1888-1964 ink 0; right x1329 over y1888-1964 ink 0; top y1887 over x896-1328 ink 0; bottom y1965 over x896-1328 ink 0 -- 0 ink on all four sides, the box is tight. The 3 px ring outside each side is also 0. Value: the cell holds the writer's dashed figure '-001-' (dash x896-958 y1936-1946, '00' x988-1135 y1901-1964, '1' x1181-1192 y1888-1953, dash x1252-1328 y1916-1926), and the IN WORDS cell of the same row reads ONE (ink x1477-1645, y1891-1957; tesseract --psm 8 'ONE'), so votes 1, state PRESENT. The flanking dashes are part of the transcribed figure, as on positions 3 and 4, and set the box width. Merge recorded: the two zero loops are inked across the printed baseline, so rows y1958-1964 of the box are the rule band; the rule is neutral print (|B-R|<16) and the ink mask drops it, and the pixel line under the box (y1965-1966) is that rule, not pen. Nothing of this row enters position 6: 0 blue ink in y1965-1988 and the sixth band starts at y1995. Supersedes the full-row union [873,2045,2021,25], which measured a strip of position 6's ink at y2045-2070, not this cell."
+ },
+ "supersedes": {
+  "file": "/home/hopkins/work/ec8abench-contrib/SENT3-19_rows_5_6.json",
+  "row_5": {
+   "position": 5,
+   "party": "ADP",
+   "votes": null,
+   "state": "UNREAD",
+   "ink": "hand",
+   "bbox": [
+    873,
+    2045,
+    2021,
+    25
+   ]
+  },
+  "why": "the old window was a full-width crop x873-2959 y2030-2189, which is position 6-7's ink, not position 5's cell; y2045-2070 is inside position 6's figures cell (band y1995-2079)"
+ },
+ "proof": {
+  "window": [
+   878,
+   1850,
+   478,
+   139
+  ],
+  "band": [
+   1889,
+   1964
+  ],
+  "cell_rules": {
+   "top": [
+    1842,
+    1849
+   ],
+   "baseline": [
+    1958,
+    1966
+   ],
+   "left": [
+    871,
+    877
+   ],
+   "right": [
+    1356,
+    1362
+   ]
+  },
+  "four_sides": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0,
+   "pass": true
+  },
+  "ring_3px": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  },
+  "ink_in_box": 5865,
+  "fill": 0.176,
+  "below_box_blue_ink": 0,
+  "words_cell": {
+   "extent": [
+    1477,
+    1891,
+    169,
+    67
+   ],
+   "ocr_psm8": "ONE"
+  }
+ },
+ "reproduce": "python3.12 docs/evidence/t787_measure_row5.py",
+ "value_read_from": "the printed IN WORDS cell of the same row (ink x1477-1645 y1891-1957, tesseract --psm 8 'ONE'); no answer key was opened",
+ "fold_note": "replace rows[4] of labels/sentinel3/records/SENT3-19.json with this object; row 6 and all other rows are untouched"
+}
