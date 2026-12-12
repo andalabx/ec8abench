@@ -7,16 +7,23 @@ and any answer-key hit, and exits non-zero on either hit:
 
   1. a key path containing groundtruth (case-insensitive, separators
      ignored), or a gt_*/gold* key segment naming the answer key; or
-  2. a row whose votes object is keyed by anything outside the seven
-     allowed keys (the canonical ROW_KEYS shape), or whose own keys
-     fall outside that allowed set.
+  2. any key path outside the strict allowlist of paths the schema
+     (schema/sheet_label.schema.json) permits, at any depth, so a
+     renamed answer key (verdictVotes, expectedVotes, ...) fails at
+     the top level and inside any subtree, not only inside rows; or
+  3. an answer-shaped string value, e.g. a note carrying an
+     "ANSWER KEY" marker or a JSON ground-truth payload.
 
 Key paths are dotted paths with list indices collapsed, so a file
-with fifteen rows still counts each distinct path once. The seven
-allowed keys are position, party, votes, state, bbox, ink, note (see
-ROW_KEYS in ec8abench/admissibility.py). A votes value that is an int
-or None carries no keys and cannot trip rule 2; a votes dict, as in
-groundTruthVotes, must be keyed only by allowed keys.
+with fifteen rows still counts each distinct path once. Rule 2 walks
+every path in the record: the top level, rows, and every nested
+subtree (context, fields, annotations, ...) must match
+ALLOWED_PATHS exactly (the one free-form subtree,
+transformations.params.*, is admitted). Rule 3 flags a string value that names the answer key
+(ANSWER KEY, ground-truth votes assignment, or a JSON payload keyed
+groundTruthVotes/gt/gold/verdictVotes); ordinary prose mentioning
+groundTruthVotes without an assignment or marker does not trip it,
+so the committed notes stay clean.
 
 The default trees are docs/evidence/records-full (committed here) and
 labels/sentinel3/records (the bench-repo tree this repo publishes
@@ -49,6 +56,144 @@ DEFAULT_LABELS = ROOT / "labels" / "sentinel3" / "records"
 # The seven allowed keys: the canonical row shape (ROW_KEYS).
 ALLOWED_KEYS = frozenset(
     ("position", "party", "votes", "state", "bbox", "ink", "note")
+)
+
+# Strict whole-file allowlist (rule 2, T907): every dotted key path
+# the label schema permits, enumerated from the committed
+# records-full tree (65 paths) plus the optional schema properties
+# no committed file uses yet. Any path outside this set, at any
+# depth, is a hit, so a renamed answer key cannot hide at the top
+# level or inside a non-row subtree (T901 finding 1).
+ALLOWED_PATHS = frozenset(
+    (
+        "filename",
+        "form_read",
+        "form_read.form_code",
+        "form_read.header_identified",
+        "form_read.read_at",
+        "form_read.rows_filled_observed",
+        "label_version",
+        "sheet_id",
+        "created_at",
+        "image",
+        "image.sha256",
+        "image.phash",
+        "image.width",
+        "image.height",
+        "image.bytes",
+        "image.mime",
+        "image.source_id",
+        "image.source_ref",
+        "image.retrieved_at",
+        "image.redactions",
+        "image.redactions.region",
+        "image.redactions.reason",
+        "context",
+        "context.election",
+        "context.state",
+        "context.lga",
+        "context.ward",
+        "context.pu_code",
+        "context.form_code",
+        "context.form_era",
+        "context.party_count_observed",
+        "context.revision_marker",
+        "quality",
+        "quality.band",
+        "quality.rotation_deg",
+        "quality.laplacian_variance",
+        "quality.mean_luminance",
+        "quality.clipped_fraction",
+        "quality.crop_fraction",
+        "quality.occlusions",
+        "fields",
+        "fields.accredited_voters",
+        "fields.accredited_voters.value",
+        "fields.accredited_voters.value_words",
+        "fields.accredited_voters.state",
+        "fields.accredited_voters.bbox",
+        "fields.accredited_voters.ink",
+        "fields.accredited_voters.figure_word_agreement",
+        "fields.accredited_voters.note",
+        "fields.total_valid",
+        "fields.total_valid.value",
+        "fields.total_valid.value_words",
+        "fields.total_valid.state",
+        "fields.total_valid.bbox",
+        "fields.total_valid.ink",
+        "fields.total_valid.figure_word_agreement",
+        "fields.total_valid.note",
+        "fields.rejected",
+        "fields.rejected.value",
+        "fields.rejected.value_words",
+        "fields.rejected.state",
+        "fields.rejected.bbox",
+        "fields.rejected.ink",
+        "fields.rejected.figure_word_agreement",
+        "fields.rejected.note",
+        "fields.total_cast",
+        "fields.total_cast.value",
+        "fields.total_cast.value_words",
+        "fields.total_cast.state",
+        "fields.total_cast.bbox",
+        "fields.total_cast.ink",
+        "fields.total_cast.figure_word_agreement",
+        "fields.total_cast.note",
+        "rows",
+        "rows.position",
+        "rows.party",
+        "rows.party_printed",
+        "rows.votes",
+        "rows.state",
+        "rows.bbox",
+        "rows.ink",
+        "rows.note",
+        "checks",
+        "checks.rows_sum_matches_total_valid",
+        "checks.valid_plus_rejected_matches_cast",
+        "checks.cast_within_accredited",
+        "status",
+        "annotations",
+        "annotations.annotator_id",
+        "annotations.pass",
+        "annotations.started_at",
+        "annotations.finished_at",
+        "annotations.minutes",
+        "annotations.tool_version",
+        "double_annotated",
+        "adjudication",
+        "adjudication.required",
+        "adjudication.adjudicator_id",
+        "adjudication.decided_at",
+        "adjudication.final_source",
+        "adjudication.disagreements",
+        "adjudication.disagreements.item",
+        "adjudication.disagreements.pass1",
+        "adjudication.disagreements.pass2",
+        "adjudication.disagreements.resolution",
+        "adjudication.disagreements.reason",
+        "transformations",
+        "transformations.type",
+        "transformations.params",
+        "transformations.donor_sheet_id",
+        "notes",
+    )
+)
+
+# transformations.params is a free-form object in the schema, so
+# descendants of it are admitted in allowlist_problems(); every
+# other path, including fields.<name> leaves, must match exactly.
+
+# Answer-shaped string values (rule 3, T901 finding 2): an explicit
+# ANSWER KEY marker, a ground-truth/gt/gold/verdict votes assignment,
+# or a JSON-style payload key. Plain prose that merely mentions
+# groundTruthVotes (the committed notes do) matches none of these.
+_ANSWER_VALUE_RE = re.compile(
+    r"answer\s*[-_ ]?key"
+    r"|ground\s*[-_]?\s*truth\s*(?:votes?)?\s*[:=]"
+    r"|(?:gt|gold|verdict|expected|reference)\s*[-_]?\s*votes?\s*[:=]"
+    r"|\"\s*(?:groundTruthVotes|ground_truth_votes|gt_?votes|goldVotes|verdictVotes|expectedVotes|referenceVotes)\s\"\s*:",
+    re.IGNORECASE,
 )
 
 # Answer-key naming, matched on any key segment of a dotted path.
@@ -91,31 +236,44 @@ def key_paths(obj, prefix=""):
     return paths
 
 
-def row_problems(data):
-    """Rule 2 hits: rows keyed outside the seven allowed keys, and
-    row votes objects keyed outside the seven allowed keys."""
+def allowlist_problems(paths):
+    """Rule 2 hits: every key path, at any depth, must be allowlisted.
+
+    transformations.params is the one free-form subtree in the
+    schema, so descendants of it are admitted; every other path,
+    including a renamed top-level verdictVotes, must match exactly.
+    """
     problems = []
-    rows = data.get("rows") if isinstance(data, dict) else None
-    if not isinstance(rows, list):
-        return problems
-    for index, row in enumerate(rows):
-        if not isinstance(row, dict):
+    for path in sorted(paths):
+        if path in ALLOWED_PATHS:
             continue
-        where = "rows[%d]" % index
-        stray = sorted(set(row) - ALLOWED_KEYS)
-        if stray:
+        if path.startswith("transformations.params"):
+            continue
+        problems.append("%s: path outside the allowed key paths" % path)
+    return problems
+
+
+def answer_value_problems(data):
+    """Rule 3 hits: answer-shaped string values, with the real path.
+
+    Walks every value (not only note fields) so the marker cannot
+    hide in any string. List indices are kept, e.g. rows[0].note.
+    """
+    problems = []
+
+    def walk(obj, where):
+        if isinstance(obj, dict):
+            for key, value in obj.items():
+                walk(value, "%s.%s" % (where, key) if where else str(key))
+        elif isinstance(obj, list):
+            for index, item in enumerate(obj):
+                walk(item, "%s[%d]" % (where, index))
+        elif isinstance(obj, str) and _ANSWER_VALUE_RE.search(obj):
             problems.append(
-                "%s: keys %s outside the seven allowed keys"
-                % (where, ", ".join(stray))
+                "%s: answer-shaped value (answer-key marker)" % where
             )
-        votes = row.get("votes")
-        if isinstance(votes, dict):
-            stray_votes = sorted(set(votes) - ALLOWED_KEYS)
-            if stray_votes:
-                problems.append(
-                    "%s.votes: keys %s outside the seven allowed keys"
-                    % (where, ", ".join(stray_votes))
-                )
+
+    walk(data, "")
     return problems
 
 
@@ -124,7 +282,8 @@ def scan_file(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     paths = key_paths(data)
     hits = sorted(p for p in paths if is_answer_key_path(p))
-    hits.extend(row_problems(data))
+    hits.extend(allowlist_problems(paths))
+    hits.extend(answer_value_problems(data))
     return len(paths), hits
 
 
