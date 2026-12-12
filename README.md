@@ -33,7 +33,8 @@ it from a clean venv, then run either target:
 The first command installs `build==1.6.1`, the version recorded for the
 T876 proof, plus the `jsonschema` and `Pillow` pins that `make test`
 needs. `make test` runs the unittest suite and then `check-c3`,
-`check-c4`, `check-trees` and `check-scores`; `check-c3` fails without
+`check-c4`, `check-trees`, `check-scores`, `check-c3-full` and
+`check-sync`; `check-c3` fails without
 `jsonschema`, so a file with only `build` in it cannot run `make test`
 on a clean host. The `make wheel` command writes both distributions to
 `dist/`. The build backend in `pyproject.toml` (`setuptools>=77`) is

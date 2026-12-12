@@ -6,7 +6,8 @@
 # environment by build itself and does not need to be installed here.
 #
 # `make test` runs the unittest suite plus `make check-c3`, `make
-# check-c4`, `make check-trees` and `make check-scores`. check-c3
+# check-c3-full`, `make check-c4`, `make check-trees`, `make
+# check-scores` and `make check-sync`. check-c3
 # validates records with jsonschema (ec8abench/admissibility.py raises
 # "jsonschema is required for C3" when it is absent), and the image-byte
 # checks import Pillow. jsonschema and Pillow are the packages declared
