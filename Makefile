@@ -7,6 +7,7 @@ test:
 	$(MAKE) check-c3
 	$(MAKE) check-c4
 	$(MAKE) check-trees
+	$(MAKE) check-scores
 
 # T844: one C3 verdict per sentinel3 file. Iterates the 20 base records
 # and every .label.json sibling, prints one line per file, and exits
@@ -45,6 +46,16 @@ verify:
 
 # docs/SCORES.md is generated: `make scores` rewrites it, `make check-scores`
 # proves the committed table still matches the fixtures and the published hash.
+# T875: check-scores is wired into `make test` (last, after check-trees) so a
+# stale table fails the suite. The two controls are distinct assertions in
+# tools/gen_scores.py --check: (a) a hand edit to one per-sheet number in
+# docs/SCORES.md is caught by the byte-identical regenerated-document
+# assertion (FAIL "docs/SCORES.md does not match the generator", with a diff
+# naming the sheet row, exit 1); (b) a change to the published gold bytes
+# without the table moving is caught by the published-constant hash
+# assertions (FAIL "sentinel3 gold sha256 ... != published ...", and for the
+# synthetic fixtures "aggregate sha256 ... != published ...", exit 1) even
+# though the regenerated table text may be unchanged.
 scores:
 	$(PYTHON) tools/gen_scores.py --write
 

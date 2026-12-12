@@ -72,6 +72,18 @@ class ScoreTableCheckTest(unittest.TestCase):
         self.assertEqual(len(digest), 64)
         self.assertEqual(run_check().returncode, 0)
 
+    def test_make_test_runs_check_scores(self):
+        # T875: `make test` must include check-scores, otherwise
+        # docs/SCORES.md can drift without any test failing.
+        with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as fh:
+            body = fh.read()
+        test_target = body.split("\ntest:\n", 1)[1].split("\nscore:")[0]
+        self.assertIn("$(MAKE) check-scores", test_target)
+        # Order: test -> check-c3 -> check-c4 -> check-trees -> check-scores.
+        order = [test_target.index(name) for name in (
+            "unittest discover", "check-c3", "check-c4", "check-trees", "check-scores")]
+        self.assertEqual(order, sorted(order))
+
 
 if __name__ == "__main__":
     unittest.main()

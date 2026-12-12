@@ -1,0 +1,331 @@
+T875 SCORES drift controls 2026-12-12T13:44:24Z base=40f6dbf4a3a091712cb54a095e24b02a715ea16d
+--- GREEN committed tree direct gen_scores.py --check ---
+$ python3 tools/gen_scores.py --check  (cwd=/home/pierce/work/ec8abench-T875)
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 (10931 bytes)
+  sentinel3 gold  a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+PASS  sentinel3 gold sha256 == published constant
+
+SCORECHECK PASS
+EXIT=0
+
+--- GREEN committed tree make check-scores ---
+$ make check-scores  (cwd=/home/pierce/work/ec8abench-T875)
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 (10931 bytes)
+  sentinel3 gold  a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+PASS  sentinel3 gold sha256 == published constant
+
+SCORECHECK PASS
+EXIT=0
+
+--- RED hand edit one per-sheet number SYN-013 Fields 0/4->1/4 in docs/SCORES.md ---
+$ python3 tools/gen_scores.py --check  (cwd=/home/pierce/work/ec8abench-T875)
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 (10931 bytes)
+  sentinel3 gold  a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+FAIL  docs/SCORES.md does not match the generator
+
+--- docs/SCORES.md (committed)
++++ docs/SCORES.md (regenerated)
+@@ -63,5 +63,5 @@
+ | SYN-011 | Benue | blurry | COMPLETE | COMPLETE | 2/4 | 4 | 1 | 1 | 0.800 | TN | 0.067 (9) |
+ | SYN-012 | Bauchi | rotated | COMPLETE | COMPLETE | 2/4 | 4 | 1 | 1 | 0.800 | TN | 0.067 (9) |
+-| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 1/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
++| SYN-013 | FCT | low_light | COMPLETE | INCOMPLETE | 0/4 | 0 | 0 | 5 | 0.000 | TN | n/a (0) |
+ | SYN-014 | Lagos | cropped | INCOMPLETE | INCOMPLETE | 3/3 | 4 | 0 | 0 | 1.000 | TN | 0.050 (7) |
+ | SYN-015 | Kano | sharp | INCOMPLETE | INCOMPLETE | 2/3 | 4 | 0 | 0 | 1.000 | TN | 0.043 (7) |
+
+SCORECHECK FAIL
+EXIT=1
+
+RESTORED docs/SCORES.md bytes identical=True
+--- GREEN after restore ---
+$ python3 tools/gen_scores.py --check  (cwd=/home/pierce/work/ec8abench-T875)
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 (10931 bytes)
+  sentinel3 gold  a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+PASS  sentinel3 gold sha256 == published constant
+
+SCORECHECK PASS
+EXIT=0
+
+TEMP COPY /home/pierce/.hermes/cache/scratch/ec8abench-T875-goldred2-1797083076
+gold sentinel3 before sha256=a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes)
+gold mutation: first '"state":"Osun"' -> '"state":"OsuX"' (one byte, JSON still valid; SCORES.md in copy untouched)
+gold sentinel3 after sha256=0a2984d4073b6b75387328153a3e1462d981379cb125a2119ada74edef89d49e (227379 bytes)
+SCORES.md in temp copy unchanged sha256=9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 vs main 9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93
+--- RED published gold bytes changed in TEMP COPY, SCORES.md untouched ---
+$ python3 tools/gen_scores.py --check  (cwd=/home/pierce/.hermes/cache/scratch/ec8abench-T875-goldred2-1797083076)
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        63f72719763c47c5e94d330ce1e31a3988965d5d98963ecdf243e1a97c22dee8 (10931 bytes)
+  sentinel3 gold  0a2984d4073b6b75387328153a3e1462d981379cb125a2119ada74edef89d49e (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+FAIL  sentinel3 gold sha256 0a2984d4073b6b75387328153a3e1462d981379cb125a2119ada74edef89d49e != published a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba
+FAIL  docs/SCORES.md does not match the generator
+
+--- docs/SCORES.md (committed)
++++ docs/SCORES.md (regenerated)
+@@ -137,5 +137,5 @@
+ ```
+ 
+-Gold file: `docs/evidence/gold/sentinel3.gold.jsonl` at commit `1ad6057141164dc98163cebc4af4e2d71e5aa680` (T868; T861 regenerated gold). Gold sha256: `a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba` (227379 bytes, 11 lines). The generator checks assertion 4 below against that sha256, so a drift in the published gold file fails `gen_scores.py --check` rather than silently moving the table.
++Gold file: `docs/evidence/gold/sentinel3.gold.jsonl` at commit `1ad6057141164dc98163cebc4af4e2d71e5aa680` (T868; T861 regenerated gold). Gold sha256: `0a2984d4073b6b75387328153a3e1462d981379cb125a2119ada74edef89d49e` (227379 bytes, 11 lines). The generator checks assertion 4 below against that sha256, so a drift in the published gold file fails `gen_scores.py --check` rather than silently moving the table.
+ 
+ ### 7.2 Per-sheet identity rows and total
+@@ -145,5 +145,5 @@
+ | Sheet | State | Row TP | Row FP | Row FN | Row F1 |
+ |---|---|---|---|---|---|
+-| SENT3-05 | Osun | 6 | 0 | 0 | 1.000 |
++| SENT3-05 | OsuX | 6 | 0 | 0 | 1.000 |
+ | SENT3-07 | Osun | 15 | 0 | 0 | 1.000 |
+ | SENT3-08 | Osun | 15 | 0 | 0 | 1.000 |
+
+SCORECHECK FAIL
+EXIT=1
+
+TEMP COPY removed /home/pierce/.hermes/cache/scratch/ec8abench-T875-goldred2-1797083076 exists=False
+--- GREEN full make test (includes check-scores last, with T875 wiring test) ---
+$ make test  (cwd=/home/pierce/work/ec8abench-T875)
+python3 -m unittest discover -s tests -v
+make check-c3
+make[1]: Entering directory '/home/pierce/work/ec8abench-T875'
+python3 tools/check_c3.py 
+SENT3-01.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-02.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-03.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-04.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-05.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-05.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-06.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-07.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-07.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-08.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-08.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-09.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-09.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-10.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-10.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-11.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-11.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-12.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-13.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-14.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-15.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-15.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-16.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-16.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-17.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-17.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-18.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-19.json C3 FAIL non-canonical schema-invalid: 10 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-19.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SENT3-20.json C3 FAIL non-canonical schema-invalid: 34 error(s); 9 of 11 required blocks absent (label_version, sheet_id, created_at, image, context, quality, fields, checks, status)
+SENT3-20.label.json C3 PASS canonical full label record: schema-valid against /home/pierce/work/ec8abench-T875/schema/sheet_label.schema.json (0 errors)
+SUMMARY files=31 base=20 labels=11 canonical=20 canonical_failed=0
+PASS 20/20 canonical artifacts pass C3
+make[1]: Leaving directory '/home/pierce/work/ec8abench-T875'
+make check-c4
+make[1]: Entering directory '/home/pierce/work/ec8abench-T875'
+python3 tools/check_c4.py 
+SENT3-01 C4 PASS files=SENT3-01.json rows=15
+SENT3-02 C4 PASS files=SENT3-02.json rows=15
+SENT3-03 C4 PASS files=SENT3-03.json rows=15
+SENT3-04 C4 PASS files=SENT3-04.json rows=15
+SENT3-05 C4 PASS files=SENT3-05.json,SENT3-05.label.json rows=30
+SENT3-06 C4 PASS files=SENT3-06.json rows=15
+SENT3-07 C4 PASS files=SENT3-07.json,SENT3-07.label.json rows=30
+SENT3-08 C4 PASS files=SENT3-08.json,SENT3-08.label.json rows=30
+SENT3-09 C4 PASS files=SENT3-09.json,SENT3-09.label.json rows=30
+SENT3-10 C4 PASS files=SENT3-10.json,SENT3-10.label.json rows=30
+SENT3-11 C4 PASS files=SENT3-11.json,SENT3-11.label.json rows=30
+SENT3-12 C4 PASS files=SENT3-12.json rows=15
+SENT3-13 C4 PASS files=SENT3-13.json rows=15
+SENT3-14 C4 PASS files=SENT3-14.json rows=15
+SENT3-15 C4 PASS files=SENT3-15.json,SENT3-15.label.json rows=30
+SENT3-16 C4 PASS files=SENT3-16.json,SENT3-16.label.json rows=30
+SENT3-17 C4 PASS files=SENT3-17.json,SENT3-17.label.json rows=30
+SENT3-18 C4 PASS files=SENT3-18.json rows=15
+SENT3-19 C4 PASS files=SENT3-19.json,SENT3-19.label.json rows=30
+SENT3-20 C4 PASS files=SENT3-20.json,SENT3-20.label.json rows=30
+SUMMARY files=31 sheets=20 failed=0
+PASS 20/20 sheets clean
+make[1]: Leaving directory '/home/pierce/work/ec8abench-T875'
+make check-trees
+make[1]: Entering directory '/home/pierce/work/ec8abench-T875'
+python3 tools/check_trees.py  
+SENT3-01.json SAME records records-full
+SENT3-02.json SAME records records-full
+SENT3-03.json SAME records records-full
+SENT3-04.json SAME records records-full
+SENT3-05.json SAME records records-full
+SENT3-05.label.json SAME records records-full
+SENT3-06.json SAME records records-full
+SENT3-07.json SAME records records-full
+SENT3-07.label.json SAME records records-full
+SENT3-08.json SAME records records-full
+SENT3-08.label.json SAME records records-full
+SENT3-09.json SAME records records-full
+SENT3-09.label.json SAME records records-full
+SENT3-10.json SAME records records-full
+SENT3-10.label.json SAME records records-full
+SENT3-11.json SAME records records-full
+SENT3-11.label.json SAME records records-full
+SENT3-12.json SAME records records-full
+SENT3-13.json SAME records records-full
+SENT3-14.json SAME records records-full
+SENT3-15.json SAME records records-full
+SENT3-15.label.json SAME records records-full
+SENT3-16.json SAME records records-full
+SENT3-16.label.json SAME records records-full
+SENT3-17.json SAME records records-full
+SENT3-17.label.json SAME records records-full
+SENT3-18.json SAME records records-full
+SENT3-19.json SAME records records-full
+SENT3-19.label.json SAME records records-full
+SENT3-20.json SAME records records-full
+SENT3-20.label.json SAME records records-full
+LABELS.md ONLY records whitelisted
+SUMMARY shared=31 differ=0 only_records=1 only_records_full=0 unlisted=0
+PASS 31/31 shared files identical
+make[1]: Leaving directory '/home/pierce/work/ec8abench-T875'
+make check-scores
+make[1]: Entering directory '/home/pierce/work/ec8abench-T875'
+python3 tools/gen_scores.py --check
+score-table check
+  fixtures        20 gold, 20 pred records
+  aggregate       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  published       f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6
+  per-sheet sums  61/77 fields, TP/FP/FN 87/6/10, cal n 165
+  document        9024e7afa7c5b5719decf18b946c69e39c9f1b34f0e93ced1160bcf6fc59af93 (10931 bytes)
+  sentinel3 gold  a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba (227379 bytes, 11 lines)
+  sentinel rows   TP/FP/FN 137/0/2 F1 0.992754
+PASS  aggregate sha256 == published constant
+PASS  ec8abench verify accepts the bundled report
+PASS  per-sheet rows reconcile with the aggregate
+PASS  docs/SCORES.md is byte-identical to the regenerated table
+PASS  sentinel3 gold sha256 == published constant
+
+SCORECHECK PASS
+make[1]: Leaving directory '/home/pierce/work/ec8abench-T875'
+
+[stderr]
+test_complete_record_passes_schema_and_c2 (test_c2_contract.C2ContractTest.test_complete_record_passes_schema_and_c2) ... ok
+test_complete_record_with_second_pass_also_passes (test_c2_contract.C2ContractTest.test_complete_record_with_second_pass_also_passes)
+A two-pass record is the real target; the contract is per pass. ... ok
+test_each_omitted_field_fails_c2_and_names_it (test_c2_contract.C2ContractTest.test_each_omitted_field_fails_c2_and_names_it) ... ok
+test_omitted_annotator_id_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_annotator_id_fails_c2) ... ok
+test_omitted_finished_at_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_finished_at_fails_c2) ... ok
+test_omitted_pass_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_pass_fails_c2) ... ok
+test_omitted_row_bbox_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_row_bbox_fails_c2) ... ok
+test_omitted_started_at_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_started_at_fails_c2) ... ok
+test_omitted_tool_version_fails_c2 (test_c2_contract.C2ContractTest.test_omitted_tool_version_fails_c2) ... ok
+test_schema_file_declares_the_six_required_items (test_c2_contract.C2ContractTest.test_schema_file_declares_the_six_required_items) ... ok
+test_blank_party_rows_do_not_collide (test_check_c4.CheckC4Test.test_blank_party_rows_do_not_collide) ... ok
+test_duplicate_position_fails (test_check_c4.CheckC4Test.test_duplicate_position_fails) ... ok
+test_every_base_and_label_file_prints_one_line_per_sheet (test_check_c4.CheckC4Test.test_every_base_and_label_file_prints_one_line_per_sheet) ... ok
+test_green_corrected_label_exits_zero (test_check_c4.CheckC4Test.test_green_corrected_label_exits_zero) ... ok
+test_read_only_over_records (test_check_c4.CheckC4Test.test_read_only_over_records) ... ok
+test_red_duplicate_party_names_positions_12_and_13_both_sdp (test_check_c4.CheckC4Test.test_red_duplicate_party_names_positions_12_and_13_both_sdp) ... ok
+test_green_identical_trees_with_labels_md_only_in_records (test_check_trees.CheckTreesTest.test_green_identical_trees_with_labels_md_only_in_records) ... ok
+test_read_only_over_both_trees (test_check_trees.CheckTreesTest.test_read_only_over_both_trees) ... ok
+test_red_mutated_shared_file_names_it (test_check_trees.CheckTreesTest.test_red_mutated_shared_file_names_it) ... ok
+test_unlisted_records_full_only_file_fails (test_check_trees.CheckTreesTest.test_unlisted_records_full_only_file_fails) ... ok
+test_unlisted_records_only_file_fails (test_check_trees.CheckTreesTest.test_unlisted_records_only_file_fails) ... ok
+test_bins_below_two_exits_two (test_cli.ArgumentsTest.test_bins_below_two_exits_two) ... ok
+test_custom_pair_scores (test_cli.ArgumentsTest.test_custom_pair_scores) ... ok
+test_gold_without_pred_exits_two (test_cli.ArgumentsTest.test_gold_without_pred_exits_two) ... ok
+test_unknown_command_exits_two (test_cli.ArgumentsTest.test_unknown_command_exits_two) ... ok
+test_default_command_is_score (test_cli.BundledScoreTest.test_default_command_is_score) ... ok
+test_json_matches_recorded_report_bytes (test_cli.BundledScoreTest.test_json_matches_recorded_report_bytes) ... ok
+test_out_writes_the_recorded_bytes (test_cli.BundledScoreTest.test_out_writes_the_recorded_bytes) ... ok
+test_score_with_no_arguments_exits_zero_and_prints_recorded_hash (test_cli.BundledScoreTest.test_score_with_no_arguments_exits_zero_and_prints_recorded_hash) ... ok
+test_verify_detects_drift (test_cli.BundledScoreTest.test_verify_detects_drift) ... ok
+test_verify_passes (test_cli.BundledScoreTest.test_verify_passes) ... ok
+test_rejects_all_unread_placeholder (test_degenerate_pred.DegeneratePredGuardTest.test_rejects_all_unread_placeholder)
+The exact T329 fingerprint: every field UNREAD on every sheet. ... ok
+test_rejects_constant_pred_and_accepts_varied_pred (test_degenerate_pred.DegeneratePredGuardTest.test_rejects_constant_pred_and_accepts_varied_pred) ... ok
+test_duplicate_gold_sheet_rejected (test_known_result.InputValidationTest.test_duplicate_gold_sheet_rejected) ... ok
+test_string_values_with_separators_accepted (test_known_result.InputValidationTest.test_string_values_with_separators_accepted) ... ok
+test_unread_is_not_arithmetic_failure (test_known_result.InputValidationTest.test_unread_is_not_arithmetic_failure) ... ok
+test_arithmetic (test_known_result.KnownResultTest.test_arithmetic) ... ok
+test_calibration (test_known_result.KnownResultTest.test_calibration) ... ok
+test_completeness (test_known_result.KnownResultTest.test_completeness) ... ok
+test_deterministic (test_known_result.KnownResultTest.test_deterministic) ... ok
+test_field_exact_match (test_known_result.KnownResultTest.test_field_exact_match) ... ok
+test_independent_recount_agrees (test_known_result.KnownResultTest.test_independent_recount_agrees) ... ok
+test_missing_prediction_is_reported_not_crashed (test_known_result.KnownResultTest.test_missing_prediction_is_reported_not_crashed) ... ok
+test_row_f1 (test_known_result.KnownResultTest.test_row_f1) ... ok
+test_twenty_records (test_known_result.KnownResultTest.test_twenty_records) ... ok
+test_blank_row_may_omit_bbox_but_not_invent_one (test_row_shape_blank.RowShapeTest.test_blank_row_may_omit_bbox_but_not_invent_one) ... ok
+test_blank_row_needs_no_bbox_or_ink (test_row_shape_blank.RowShapeTest.test_blank_row_needs_no_bbox_or_ink) ... ok
+test_blank_row_still_needs_note (test_row_shape_blank.RowShapeTest.test_blank_row_still_needs_note) ... ok
+test_ink_hand_is_still_an_extra_key (test_row_shape_blank.RowShapeTest.test_ink_hand_is_still_an_extra_key) ... ok
+test_present_row_still_needs_bbox_and_ink (test_row_shape_blank.RowShapeTest.test_present_row_still_needs_bbox_and_ink) ... ok
+test_adjudicator_cannot_be_an_annotator (test_schema.SchemaTest.test_adjudicator_cannot_be_an_annotator) ... ok
+test_arithmetic_fail_without_false_check_fails (test_schema.SchemaTest.test_arithmetic_fail_without_false_check_fails) ... ok
+test_assert_valid_raises (test_schema.SchemaTest.test_assert_valid_raises) ... ok
+test_complete_with_unread_fails (test_schema.SchemaTest.test_complete_with_unread_fails) ... ok
+test_conflict_needs_words (test_schema.SchemaTest.test_conflict_needs_words) ... ok
+test_double_annotation_needs_two_distinct_annotators (test_schema.SchemaTest.test_double_annotation_needs_two_distinct_annotators) ... ok
+test_example_is_valid (test_schema.SchemaTest.test_example_is_valid) ... ok
+test_incomplete_requires_null_checks (test_schema.SchemaTest.test_incomplete_requires_null_checks) ... ok
+test_present_without_bbox_fails (test_schema.SchemaTest.test_present_without_bbox_fails) ... ok
+test_schema_file_parses_and_has_defs (test_schema.SchemaTest.test_schema_file_parses_and_has_defs) ... ok
+test_unknown_band_fails (test_schema.SchemaTest.test_unknown_band_fails) ... ok
+test_check_passes_on_a_clean_tree (test_score_table.ScoreTableCheckTest.test_check_passes_on_a_clean_tree) ... ok
+test_check_reports_drift_when_the_table_is_edited (test_score_table.ScoreTableCheckTest.test_check_reports_drift_when_the_table_is_edited) ... ok
+test_make_test_runs_check_scores (test_score_table.ScoreTableCheckTest.test_make_test_runs_check_scores) ... ok
+test_restored_table_still_hashes_to_the_published_bytes (test_score_table.ScoreTableCheckTest.test_restored_table_still_hashes_to_the_published_bytes) ... ok
+test_table_records_the_published_aggregate_hash (test_score_table.ScoreTableCheckTest.test_table_records_the_published_aggregate_hash) ... ok
+test_template_carries_no_literal_metric_values (test_score_table.ScoreTableCheckTest.test_template_carries_no_literal_metric_values) ... ok
+test_gold_loads_eleven_lines_eleven_sheets_and_manifest_sha (test_sentinel3_gold_loadable.Sentinel3GoldLoadableTest.test_gold_loads_eleven_lines_eleven_sheets_and_manifest_sha) ... ok
+test_every_source_resolves_and_hashes (test_sentinel3_gold_manifest_portable.Sentinel3GoldManifestPortableTest.test_every_source_resolves_and_hashes) ... ok
+test_line_bytes_sum_and_gold_sha_pinned (test_sentinel3_gold_manifest_portable.Sentinel3GoldManifestPortableTest.test_line_bytes_sum_and_gold_sha_pinned) ... ok
+test_no_machine_local_paths (test_sentinel3_gold_manifest_portable.Sentinel3GoldManifestPortableTest.test_no_machine_local_paths) ... ok
+test_source_commit_bytes_match_when_git_available (test_sentinel3_gold_manifest_portable.Sentinel3GoldManifestPortableTest.test_source_commit_bytes_match_when_git_available) ... ok
+test_regeneration_is_byte_identical (test_sentinel3_gold_regenerates.Sentinel3GoldRegeneratesTest.test_regeneration_is_byte_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 1.725s
+
+OK
+
+EXIT=0
