@@ -11,7 +11,8 @@ docs/SCORES.md, so a hand edit to the published table is detectable.
 
   1. the aggregate report hashes to AGGREGATE_SHA256 (the published constant);
   2. the per-sheet rows sum to the aggregate row counts (one implementation);
-  3. the regenerated document is byte-identical to the committed one.
+  3. the regenerated document is byte-identical to the committed one;
+  4. the published sentinel3 gold file hashes to SENTINEL_GOLD_SHA256.
 
 Exit status: 0 all green, 1 drift, 2 bad invocation. No network, no model
 calls, standard library only.
@@ -36,12 +37,15 @@ from ec8abench.scoring import load_jsonl, score, to_json  # noqa: E402
 DATA = os.path.join(ROOT, "ec8abench", "data")
 GOLD = os.path.join(DATA, "synthetic_20.gold.jsonl")
 PRED = os.path.join(DATA, "synthetic_20.pred.jsonl")
+SENTINEL_GOLD = os.path.join(ROOT, "docs", "evidence", "gold", "sentinel3.gold.jsonl")
 TEMPLATE = os.path.join(ROOT, "docs", "SCORES.template.md")
 TARGET = os.path.join(ROOT, "docs", "SCORES.md")
 
 # Published constants. These are the assertions the check makes; they are not
 # computed, or the check would only ever compare the generator with itself.
 AGGREGATE_SHA256 = "f5e8f22001e956d93fa55064b83119c25e7933d236b49d103ca84fa63ae1d2b6"
+SENTINEL_GOLD_SHA256 = "a5e0182ee1293dfb75d37036a8a00e9d20c2bb2f642d5b06dd84cb1809e849ba"
+SENTINEL_GOLD_COMMIT = "1ad6057141164dc98163cebc4af4e2d71e5aa680"
 
 # Provenance facts recorded when the table was first published (T539). They are
 # inputs, not derivations: the install commit is the commit the numbers came
@@ -111,6 +115,31 @@ def per_sheet_rows(golds, preds):
     return rows, totals
 
 
+def sentinel_identity_rows():
+    """Score each published-gold sheet against itself; return (rows, totals, digest, raw)."""
+    with open(SENTINEL_GOLD, "rb") as fh:
+        raw = fh.read()
+    digest = sha256_hex(raw)
+    golds = load_jsonl(SENTINEL_GOLD)
+    rows = []
+    tp = fp = fn = 0
+    for gold in golds:
+        rep = score([gold], [gold], bins=10, strict=True)
+        r = rep["rows"]
+        rows.append("| %s | %s | %d | %d | %d | %.3f |" % (
+            gold["sheet_id"], gold["context"]["state"], r["tp"], r["fp"], r["fn"], r["f1"]))
+        tp += r["tp"]
+        fp += r["fp"]
+        fn += r["fn"]
+    f1 = 2 * tp / (2 * tp + fp + fn) if tp else 0.0
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    totals = {"tp": tp, "fp": fp, "fn": fn, "f1": f1,
+              "precision": precision, "recall": recall,
+              "digest": digest, "bytes": len(raw), "lines": len(golds)}
+    return rows, totals
+
+
 def verify_block():
     """Run `ec8abench verify`; return (stdout without trailing newline, passed)."""
     proc = subprocess.run(
@@ -139,6 +168,7 @@ def render():
     cal = report["calibration"]
 
     sheet_rows, totals = per_sheet_rows(golds, preds)
+    sentinel_rows, sentinel = sentinel_identity_rows()
     parties = sorted(rows["per_party"], key=lambda p: (-rows["per_party"][p]["f1"], p))
     party_line = ", ".join("%s %.3f" % (p, rows["per_party"][p]["f1"]) for p in parties)
 
@@ -204,6 +234,17 @@ def render():
         "VERIFY_BLOCK": verify_text,
         "NO_ECE_SHEET": no_ece[0] if no_ece else "none",
         "DOC_SHA256": "",
+        "GOLD_COMMIT": SENTINEL_GOLD_COMMIT,
+        "GOLD_SHA256": sentinel["digest"],
+        "GOLD_BYTES": "%d" % sentinel["bytes"],
+        "GOLD_LINES": "%d" % sentinel["lines"],
+        "SENTINEL_PER_SHEET_TABLE": "\n".join(sentinel_rows),
+        "SENTINEL_TP": "%d" % sentinel["tp"],
+        "SENTINEL_FP": "%d" % sentinel["fp"],
+        "SENTINEL_FN": "%d" % sentinel["fn"],
+        "SENTINEL_F1": "%.6f" % sentinel["f1"],
+        "SENTINEL_PRECISION": "%.6f" % sentinel["precision"],
+        "SENTINEL_RECALL": "%.6f" % sentinel["recall"],
     }
 
     with open(TEMPLATE, encoding="utf-8") as fh:
@@ -257,6 +298,7 @@ def main(argv=None) -> int:
     report = score(preds, golds, bins=10, strict=True)
     digest = sha256_hex(to_json(report).encode("utf-8"))
     _, totals = per_sheet_rows(golds, preds)
+    _, sentinel = sentinel_identity_rows()
 
     text, verify_ok = render()
 
@@ -273,6 +315,9 @@ def main(argv=None) -> int:
     diff = ""
     if digest != AGGREGATE_SHA256:
         failures.append("aggregate sha256 %s != published %s" % (digest, AGGREGATE_SHA256))
+    if sentinel["digest"] != SENTINEL_GOLD_SHA256:
+        failures.append("sentinel3 gold sha256 %s != published %s"
+                        % (sentinel["digest"], SENTINEL_GOLD_SHA256))
     failures.extend(reconcile(report, totals))
     if not verify_ok:
         failures.append("ec8abench verify reported failures")
@@ -300,6 +345,10 @@ def main(argv=None) -> int:
           % (("%d/%d" % (totals["correct"], totals["n"])),
              ("%d/%d/%d" % (totals["tp"], totals["fp"], totals["fn"])), totals["cal_n"]))
     print("  document        %s (%d bytes)" % (sha256_hex(text.encode("utf-8")), len(text)))
+    print("  sentinel3 gold  %s (%d bytes, %d lines)" %
+          (sentinel["digest"], sentinel["bytes"], sentinel["lines"]))
+    print("  sentinel rows   TP/FP/FN %d/%d/%d F1 %.6f" %
+          (sentinel["tp"], sentinel["fp"], sentinel["fn"], sentinel["f1"]))
 
     if failures:
         for f in failures:
@@ -317,6 +366,7 @@ def main(argv=None) -> int:
     print("PASS  ec8abench verify accepts the bundled report")
     print("PASS  per-sheet rows reconcile with the aggregate")
     print("PASS  docs/SCORES.md is byte-identical to the regenerated table")
+    print("PASS  sentinel3 gold sha256 == published constant")
     print("")
     print("SCORECHECK PASS")
     return 0
