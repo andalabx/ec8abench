@@ -1,0 +1,62 @@
+T904 label manifest byte pins without jsonschema 2026-12-12T14:43:32Z base=d95dde4
+Scope: tests/test_label_manifest.py. The four byte-pinning assertions (row count, on-disk set, size, sha256) move to LabelManifestBytesTest with no skip. The check_c3 verdict assertion moves to LabelManifestCheckC3Test under @unittest.skipIf(jsonschema is None). check_c3 is imported inside that test, because ec8abench/__init__.py imports scoring and the module import must not fail or skip on a stdlib-only clone. LabelManifestTamperRedControlTest is the red control: it copies the tree, tampers it, and runs the module in a subprocess where a sitecustomize.py on PYTHONPATH raises ImportError for jsonschema, then asserts exit 1. The child sets T904_MANIFEST_RED_CONTROL_CHILD so the red control does not recurse.
+
+Blocker proof: `python3 -c "import jsonschema"` with the sitecustomize blocker on PYTHONPATH exits 1. The same import without the blocker succeeds on this host, so the child runs are genuinely stdlib-only.
+
+OLD FILE (base d95dde4), jsonschema blocked, tampered trees. All three exit 0. This is the T899 hole reproduced.
+T904 transcript mode=old
+python=3.14.9 repo=/home/liskov/work/t904-work rows=11 first=docs/evidence/records/SENT3-05.label.json
+blocker proof: import jsonschema exit=1 (expected 1)
+  tamper: last byte of docs/evidence/records/SENT3-05.label.json XOR 0x01
+case=flipped-byte-in-published-label exit=0
+  | Ran 2 tests in 0.000s
+  | OK (skipped=2)
+  tamper: removed row for SENT3-05.label.json
+case=row-dropped-from-LABELS.md exit=0
+  | Ran 2 tests in 0.000s
+  | OK (skipped=2)
+  tamper: added docs/evidence/records/EXTRA99.label.json
+case=extra-label-json-on-disk exit=0
+  | Ran 2 tests in 0.000s
+  | OK (skipped=2)
+case=clean-tree-blocked exit=0
+  | Ran 2 tests in 0.000s
+  | OK (skipped=2)
+
+NEW FILE (T904), jsonschema blocked, tampered trees. All three exit 1. The clean tree exits 0 with the verdict test skipped.
+T904 transcript mode=new
+python=3.14.9 repo=/home/liskov/work/t904-work rows=11 first=docs/evidence/records/SENT3-05.label.json
+blocker proof: import jsonschema exit=1 (expected 1)
+  tamper: last byte of docs/evidence/records/SENT3-05.label.json XOR 0x01
+case=flipped-byte-in-published-label exit=1
+  |  : docs/evidence/records/SENT3-05.label.json: sha256 mismatch
+  | Ran 4 tests in 0.003s
+  | FAILED (failures=1, skipped=2)
+  tamper: removed row for SENT3-05.label.json
+case=row-dropped-from-LABELS.md exit=1
+  | AssertionError: 10 != 11 : expected 11 manifest rows, parsed 10
+  | Ran 4 tests in 0.002s
+  | FAILED (failures=2, skipped=2)
+  tamper: added docs/evidence/records/EXTRA99.label.json
+case=extra-label-json-on-disk exit=1
+  | 'EXTRA99.label.json' : published .label.json files on disk differ from LABELS.md rows
+  | Ran 4 tests in 0.002s
+  | FAILED (failures=1, skipped=2)
+case=clean-tree-blocked exit=0
+  | test_manifest_rows_parse (tests.test_label_manifest.LabelManifestBytesTest.test_manifest_rows_parse) ... ok
+  | test_manifest_check_c3_verdicts (tests.test_label_manifest.LabelManifestCheckC3Test.test_manifest_check_c3_verdicts) ... skipped "jsonschema not installed (pip install '.[test]')"
+  | test_tampered_trees_exit_1_without_jsonschema (tests.test_label_manifest.LabelManifestTamperRedControlTest.test_tampered_trees_exit_1_without_jsonschema) ... skipped 'child run of the T904 red control'
+  | Ran 4 tests in 0.002s
+  | OK (skipped=2)
+
+NEW FILE, jsonschema present, full module: `python3 -m unittest discover -s tests -p test_label_manifest.py -v` exits 0.
+test_manifest_matches_published_bytes (test_label_manifest.LabelManifestBytesTest.test_manifest_matches_published_bytes) ... ok
+test_manifest_rows_parse (test_label_manifest.LabelManifestBytesTest.test_manifest_rows_parse) ... ok
+test_manifest_check_c3_verdicts (test_label_manifest.LabelManifestCheckC3Test.test_manifest_check_c3_verdicts) ... ok
+test_tampered_trees_exit_1_without_jsonschema (tests.test_label_manifest.LabelManifestTamperRedControlTest.test_tampered_trees_exit_1_without_jsonschema) ... ok
+Ran 4 tests in 0.584s
+OK
+
+Full suite with jsonschema present: `python3 -m unittest discover -s tests` exits 0, Ran 90 tests, OK.
+
+Result: flipped-byte exit=1, row-dropped exit=1, extra-file exit=1, clean-tree-blocked exit=0. The old file gave exit=0 on all three tamper cases.
