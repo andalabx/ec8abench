@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync
+.PHONY: test score verify wheel clean scores check-scores check-c3 check-c3-full check-c4 check-trees check-sync check-labelkeys
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -8,6 +8,7 @@ test:
 	$(MAKE) check-c3-full
 	$(MAKE) check-c4
 	$(MAKE) check-trees
+	$(MAKE) check-labelkeys
 	$(MAKE) check-scores
 	$(MAKE) check-sync
 
@@ -57,6 +58,18 @@ check-trees:
 # fails make test instead of shipping silently.
 check-sync:
 	tools/check_sync_hashes.sh
+
+# T882: prove the published label siblings carry no answer key. Walks
+# every .label.json in docs/evidence/records-full and in
+# labels/sentinel3/records, prints one line per file with its key
+# count and any answer-key hit, and exits non-zero on a groundtruth /
+# gt / gold key path or on a row keyed outside the seven allowed keys
+# (position, party, votes, state, bbox, ink, note). Wired into make
+# test beside check-trees. LABELS_DIR and RECORDS_FULL_DIR override
+# the defaults, so the red control can point this target at a temp
+# copy instead of the committed tree.
+check-labelkeys:
+	$(PYTHON) tools/check_labels_nokey.py $(if $(RECORDS_FULL_DIR),--records-full-dir $(RECORDS_FULL_DIR)) $(if $(LABELS_DIR),--labels-dir $(LABELS_DIR))
 
 score:
 	$(PYTHON) -m ec8abench.cli score
