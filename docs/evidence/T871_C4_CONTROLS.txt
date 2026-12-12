@@ -1,0 +1,99 @@
+T871 C4 controls 2026-12-12T13:15:24Z rebased-on=1ad6057
+38018f16912432c91b59dfa5b1ffd13af34fa507a5a5c9b154ef0ec06a77bd1a  /home/liskov/work/t866-compose/docs/evidence/records-full/SENT3-19.label.json
+21b494eb7ee2412ff81154a276402253049cae16929710eb353e48ad14604eec  /home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-19.label.json
+--- RED pre-fix label (single file) ---
+SENT3-19 C4 FAIL files=SENT3-19.label.json duplicate party SDP at positions 12, 13 (SENT3-19.label.json)
+SUMMARY files=1 sheets=1 failed=1
+FAIL sheets failed: SENT3-19
+RED_EXIT=1
+--- GREEN corrected label (single file) ---
+SENT3-19 C4 PASS files=SENT3-19.label.json rows=15
+SUMMARY files=1 sheets=1 failed=0
+PASS 1/1 sheets clean
+GREEN_EXIT=0
+--- RED whole records-full dir via make ---
+python3 tools/check_c4.py --records-dir /home/liskov/work/t866-compose/docs/evidence/records-full
+SENT3-01 C4 PASS files=SENT3-01.json rows=15
+SENT3-02 C4 PASS files=SENT3-02.json rows=15
+SENT3-03 C4 PASS files=SENT3-03.json rows=15
+SENT3-04 C4 PASS files=SENT3-04.json rows=15
+SENT3-05 C4 PASS files=SENT3-05.json,SENT3-05.label.json rows=30
+SENT3-06 C4 PASS files=SENT3-06.json rows=15
+SENT3-07 C4 PASS files=SENT3-07.json,SENT3-07.label.json rows=30
+SENT3-08 C4 PASS files=SENT3-08.json,SENT3-08.label.json rows=30
+SENT3-09 C4 PASS files=SENT3-09.json,SENT3-09.label.json rows=30
+SENT3-10 C4 PASS files=SENT3-10.json,SENT3-10.label.json rows=30
+SENT3-11 C4 PASS files=SENT3-11.json,SENT3-11.label.json rows=30
+SENT3-12 C4 PASS files=SENT3-12.json rows=15
+SENT3-13 C4 PASS files=SENT3-13.json rows=15
+SENT3-14 C4 PASS files=SENT3-14.json rows=15
+SENT3-15 C4 PASS files=SENT3-15.json,SENT3-15.label.json rows=30
+SENT3-16 C4 PASS files=SENT3-16.json,SENT3-16.label.json rows=30
+SENT3-17 C4 PASS files=SENT3-17.json,SENT3-17.label.json rows=30
+SENT3-18 C4 PASS files=SENT3-18.json rows=15
+SENT3-19 C4 FAIL files=SENT3-19.json,SENT3-19.label.json duplicate party SDP at positions 12, 13 (SENT3-19.json); duplicate party SDP at positions 12, 13 (SENT3-19.label.json)
+SENT3-20 C4 PASS files=SENT3-20.json,SENT3-20.label.json rows=30
+SUMMARY files=31 sheets=20 failed=1
+FAIL sheets failed: SENT3-19
+make: *** [Makefile:26: check-c4] Error 1
+RED_MAKE_EXIT=2
+--- GREEN whole corrected records dir via make ---
+python3 tools/check_c4.py --records-dir /home/pierce/work/naijaocr-bench/labels/sentinel3/records
+SENT3-01 C4 PASS files=SENT3-01.json rows=15
+SENT3-02 C4 PASS files=SENT3-02.json rows=15
+SENT3-03 C4 PASS files=SENT3-03.json rows=15
+SENT3-04 C4 PASS files=SENT3-04.json rows=15
+SENT3-05 C4 PASS files=SENT3-05.json,SENT3-05.label.json rows=30
+SENT3-06 C4 PASS files=SENT3-06.json rows=15
+SENT3-07 C4 PASS files=SENT3-07.json,SENT3-07.label.json rows=30
+SENT3-08 C4 PASS files=SENT3-08.json,SENT3-08.label.json rows=30
+SENT3-09 C4 PASS files=SENT3-09.json,SENT3-09.label.json rows=30
+SENT3-10 C4 PASS files=SENT3-10.json,SENT3-10.label.json rows=30
+SENT3-11 C4 PASS files=SENT3-11.json,SENT3-11.label.json rows=30
+SENT3-12 C4 PASS files=SENT3-12.json rows=15
+SENT3-13 C4 PASS files=SENT3-13.json rows=15
+SENT3-14 C4 PASS files=SENT3-14.json rows=15
+SENT3-15 C4 PASS files=SENT3-15.json,SENT3-15.label.json rows=30
+SENT3-16 C4 PASS files=SENT3-16.json,SENT3-16.label.json rows=30
+SENT3-17 C4 PASS files=SENT3-17.json,SENT3-17.label.json rows=30
+SENT3-18 C4 PASS files=SENT3-18.json rows=15
+SENT3-19 C4 PASS files=SENT3-19.json,SENT3-19.label.json rows=30
+SENT3-20 C4 PASS files=SENT3-20.json,SENT3-20.label.json rows=30
+SUMMARY files=31 sheets=20 failed=0
+PASS 20/20 sheets clean
+GREEN_MAKE_EXIT=0
+--- COMMITTED default make check-c4 (post-T868, green) ---
+python3 tools/check_c4.py 
+SENT3-01 C4 PASS files=SENT3-01.json rows=15
+SENT3-05 C4 PASS files=SENT3-05.json,SENT3-05.label.json rows=30
+SENT3-07 C4 PASS files=SENT3-07.json,SENT3-07.label.json rows=30
+SENT3-08 C4 PASS files=SENT3-08.json,SENT3-08.label.json rows=30
+SENT3-09 C4 PASS files=SENT3-09.label.json rows=15
+SENT3-10 C4 PASS files=SENT3-10.json,SENT3-10.label.json rows=30
+SENT3-11 C4 PASS files=SENT3-11.label.json rows=15
+SENT3-12 C4 PASS files=SENT3-12.json rows=15
+SENT3-13 C4 PASS files=SENT3-13.json rows=15
+SENT3-14 C4 PASS files=SENT3-14.json rows=15
+SENT3-15 C4 PASS files=SENT3-15.label.json rows=15
+SENT3-16 C4 PASS files=SENT3-16.json,SENT3-16.label.json rows=30
+SENT3-17 C4 PASS files=SENT3-17.json,SENT3-17.label.json rows=30
+SENT3-19 C4 PASS files=SENT3-19.label.json rows=15
+SENT3-20 C4 PASS files=SENT3-20.label.json rows=15
+SUMMARY files=21 sheets=15 failed=0
+PASS 15/15 sheets clean
+COMMITTED_EXIT=0
+--- unit tests ---
+test_blank_party_rows_do_not_collide (tests.test_check_c4.CheckC4Test.test_blank_party_rows_do_not_collide) ... ok
+test_duplicate_position_fails (tests.test_check_c4.CheckC4Test.test_duplicate_position_fails) ... ok
+test_every_base_and_label_file_prints_one_line_per_sheet (tests.test_check_c4.CheckC4Test.test_every_base_and_label_file_prints_one_line_per_sheet) ... ok
+test_green_corrected_label_exits_zero (tests.test_check_c4.CheckC4Test.test_green_corrected_label_exits_zero) ... ok
+test_read_only_over_records (tests.test_check_c4.CheckC4Test.test_read_only_over_records) ... ok
+test_red_duplicate_party_names_positions_12_and_13_both_sdp (tests.test_check_c4.CheckC4Test.test_red_duplicate_party_names_positions_12_and_13_both_sdp) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.491s
+
+OK
+UNIT_EXIT=0
+38018f16912432c91b59dfa5b1ffd13af34fa507a5a5c9b154ef0ec06a77bd1a  /home/liskov/work/t866-compose/docs/evidence/records-full/SENT3-19.label.json
+21b494eb7ee2412ff81154a276402253049cae16929710eb353e48ad14604eec  /home/pierce/work/naijaocr-bench/labels/sentinel3/records/SENT3-19.label.json
