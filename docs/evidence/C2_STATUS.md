@@ -18,7 +18,7 @@ Amended 2026-12-12T08:20Z under T803. The sheet 14 line below is the checker ver
 
 | sheet | C2 | C3 | bytes | sha256 |
 | --- | --- | --- | --- | --- |
-| SENT3-01 | FAIL | PASS | 6334 | `5c91d0afbb074ef1` |
+| SENT3-01 | FAIL | PASS | 6512 | `593f08586b3b0c45` |
 | SENT3-02 | PASS | PASS | 10525 | `fe03b38211369561` |
 | SENT3-03 | FAIL | PASS | 6141 | `b89fc31f961fdfae` |
 | SENT3-04 | PASS | PASS | 7055 | `bd99b50f2e1a44ea` |
@@ -41,7 +41,7 @@ Amended 2026-12-12T08:20Z under T803. The sheet 14 line below is the checker ver
 
 ## Open C2 failures, with the failing field as the checker reported it
 
-- **SENT3-01**: positions 2-5, 7-15: missing note
+- **SENT3-01**: positions 7-15: missing note
 - **SENT3-03**: positions 2-3, 7-14: missing note
 - **SENT3-06**: positions 1, 4-6, 14-15: missing note
 - **SENT3-19**: positions 1-4, 15: missing ink; carries ink_hand, not a canonical key; positions 13-14: carries ink_hand, not a canonical key
