@@ -52,3 +52,11 @@ same filename in records-full/ and with the source file at landing time.
 | 31 | docs/evidence/records/SENT3-20.label.json | 4bd6b5e3c562738925dcd7ea24aa8523f9b14174d347a68691493634d18b3455 | 30679 | label |
 
 31 files: 20 base, 11 label. SENT3-19 base is f6f5f185384f and its label is 21b494eb7ee2.
+
+Ticket T914 added rows 32 and 33 for the two red-control proofs committed
+in `docs/evidence/T908_RED_CONTROLS.txt` and
+`docs/evidence/T909_LABEL_KEY_SHAPES.md`.
+They are evidence documents, not synced record files, so `make check-sync`
+still checks the 31 records/*.json pins above.
+| 32 | docs/evidence/T908_RED_CONTROLS.txt | 6bf72a52446e48846b9ff4ecff436727be3731673dae1568e123010d9a0c5595 | 2562 | evidence |
+| 33 | docs/evidence/T909_LABEL_KEY_SHAPES.md | 74a736ef26df31985111663f17d37ee3054b6f91b0d87d84429c71393760f1d2 | 8620 | evidence |

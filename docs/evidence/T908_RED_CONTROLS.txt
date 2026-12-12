@@ -1,0 +1,66 @@
+T908 red controls, trimmed from T908-transcript.txt (2026-12-12T15:03:19Z HEAD=9effea8077a784f331ac05404953a8ec4c714602 green=green-baseline.log exit 0, 93 tests OK).
+Each step keeps one verbatim block: tamper, command, exit code and first failure line.
+
+===== red-unittest.log =====
+```
+TAMPER: notes prepend in SENT3-05.label.json
+$ python3.12 -m unittest discover -s tests -v
+EXIT=1
+test_symlink_inside_repo_but_outside_root_refused (test_check_trees_escape.CheckTreesEscapeTest.test_symlink_inside_repo_but_outside_root_refused) ... FAIL
+```
+
+===== red-check-c3.log =====
+```
+TAMPER: delete status from SENT3-05.label.json
+$ make PYTHON=python3.12 RECORDS_DIR=/home/pierce/work/evidence_t908/tmp/check-c3-records-full check-c3
+EXIT=2
+FAIL canonical artifacts failed: SENT3-05.label.json
+```
+
+===== red-check-c3-full.log =====
+```
+TAMPER: delete status from SENT3-05.label.json
+$ make PYTHON=python3.12 RECORDS_FULL_DIR=/home/pierce/work/evidence_t908/tmp/check-c3-full-records-full check-c3-full
+EXIT=2
+FAIL canonical artifacts failed: SENT3-05.label.json
+```
+
+===== red-check-c4.log =====
+```
+TAMPER: rows[1].party AA->A in SENT3-01.json
+$ make PYTHON=python3.12 RECORDS_DIR=/home/pierce/work/evidence_t908/tmp/check-c4-records check-c4
+EXIT=2
+SENT3-01 C4 FAIL files=SENT3-01.json duplicate party A at positions 1, 2 (SENT3-01.json)
+```
+
+===== red-check-trees.log =====
+```
+TAMPER: append newline to records/SENT3-01.json only
+$ make PYTHON=python3.12 RECORDS_DIR=/home/pierce/work/evidence_t908/tmp/check-trees-records RECORDS_FULL_DIR=/home/pierce/work/evidence_t908/tmp/check-trees-records-full check-trees
+EXIT=2
+FAIL differ: SENT3-01.json
+```
+
+===== red-check-labelkeys.log =====
+```
+TAMPER: add groundTruthVotes=0 to rows[0] of SENT3-05.label.json
+$ make PYTHON=python3.12 RECORDS_FULL_DIR=/home/pierce/work/evidence_t908/tmp/check-labelkeys-records-full check-labelkeys
+EXIT=2
+/home/pierce/work/evidence_t908/tmp/check-labelkeys-records-full/SENT3-05.label.json keys=66 HIT rows.groundTruthVotes; rows[0]: keys groundTruthVotes outside the seven allowed keys
+```
+
+===== red-check-scores.log =====
+```
+TAMPER: SCORES.md 20->21 sheets scored
+$ make PYTHON=python3.12 check-scores
+EXIT=2
+FAIL  docs/SCORES.md does not match the generator
+```
+
+===== red-check-sync.log =====
+```
+TAMPER: append newline to records/SENT3-01.json
+$ make PYTHON=python3.12 check-sync
+EXIT=2
+DIFF docs/evidence/records/SENT3-01.json got=035ab601e821c6816ef79913f3dd2f755ff23bc70006a75b5cba376ce3f3447c want=c66d5e3b7b42dbe25442d813eeea436ec62642b167b28fbea7a32f85e44bf0de
+```
